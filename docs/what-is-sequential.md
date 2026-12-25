@@ -142,7 +142,7 @@ The judge's summary keeps page paths and short labels, such as visible click tex
 
 ## Find your way around the app
 
-The Brief is the first page of a project. The left rail shows, from the top: the project switcher, Ask or jump, Brief, Problems, People, Analyse, Changes and Settings. [Cases and fixes](/docs/findings) explains Problems › Cases.
+The Brief is the first page of a project. The left rail shows, from the top: the project switcher, Ask or jump, Brief, Problems, People, Analyse, Changes and Settings. If the Journal timeline is on for your organisation, Journal shows too, above Settings ([The Journal timeline](/docs/journal#the-journal-timeline)). [Cases and fixes](/docs/findings) explains Problems › Cases.
 
 ### The Brief
 

@@ -14,6 +14,18 @@ A note has one of three kinds:
 
 Open **Problems › Journal** to see the notes of a project. If **Journal** is in your menu, open it there and click **All notes**. A case page shows the notes about that case under **Notes**.
 
+## The Journal timeline
+
+The timeline is on only for some organisations. If **Journal** is in your menu, you have it. It puts the notes, cases, fix checks and releases of a project on one line of days. You see the last 28 days first, and up to 90 days at a time. Days are in UTC. When Sequential cannot show one of these parts, the page says so.
+
+- **Find something:** search the notes, or add a filter, for example Kind, Person or Status.
+- **Group by** Writer or Topic. A topic is a case. On a phone, Writer reads Day.
+- **Open an item:** click it. Its details show what belongs to it, such as the case, the release and the notes that name it.
+- **Releases** are together, by day. When a day shows only a number, click the number to see its releases.
+- **All notes** opens the list of notes.
+
+Two things on the same day do not mean that one caused the other. The timeline does not show notes that were deleted or that expired. For each release, it shows only the newest result of a case's fix check.
+
 ## Who can read and write
 
 - Every role can read notes. You see a note only when your role lets you read what the note needs.
