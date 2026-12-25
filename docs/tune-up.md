@@ -106,7 +106,8 @@ The Brief can show the card "Next in Tune-up", in For you, until the project has
 - It shows one step: your next step, with why it helps, its progress and one main button.
 - Where your agent can help, it also has "Ask your agent".
 - It shows only when all of these are true: the setup checklist does not show, the project has data, Tune-up is below level 4, Tune-up is not hidden, the card is not hidden, and there is a step that you can do.
-- From 26 November 2026, while an invitation, Add your name or the setup checklist shows, the step is one line, for example "Next in Tune-up: Calibrate one question · Worth watching: 5 of 20 checks · Open". Open shows the whole card.
+- From 25 December 2026, the step does not show on the Brief while a setup checklist, or its one line, shows. Before, it was one line under the checklist.
+- From 26 November 2026, while an invitation or Add your name shows, the step is one line, for example "Next in Tune-up: Calibrate one question · Worth watching: 5 of 20 checks · Open". Open shows the whole card.
 - From 26 November 2026, the card and the line also wait out the project's first week, as the ring does: from 7 days after the project was made, or as soon as you open Settings › Judge › Questions in this browser.
 - From 14 December 2026, once the project has a case, open or fixed, the step is always one line, under Needs you, not in For you, for example "Next in Tune-up: Calibrate one question · Worth watching: 5 of 20 checks · Open". Open shows the whole card there. While the Brief is still reading the cases, the step does not show.
 - "Hide" on the card hides the card in this browser. The ring stays.

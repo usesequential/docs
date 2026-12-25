@@ -189,6 +189,8 @@ From 26 November 2026, an owner, admin or member sees the question "How will you
 
 "By hand" finishes onboarding on the Brief. The Brief then shows the checklist "Finish setting up" at the top, with four steps: Send your sessions, Watch 3 recordings, Open a heatmap and Build a funnel. It shows, for example, "2 of 4 done". "With my AI agent" keeps the setup checklist as it is.
 
+From 25 December 2026, the Brief shows only the checklist that you chose. When you open the Brief and the project has an open case, Needs you comes before the checklist. The checklist is then one line below it, for example "Finish setting up: 1 of 4 done · Open". Open shows the whole checklist there, with the question "How will you use Sequential?" if you have not answered it yet. With no open case, the checklist is at the top. Its place does not change while you stay on the Brief.
+
 Each checklist has a line under it to switch to the other: "Using an agent after all? Show the agent steps." and "Doing it by hand after all? Show the by-hand steps."
 
 Watch 3 recordings is done when you open 3 different sessions that have a recording, in this browser. Open a heatmap is done when you open a heatmap in this browser. Build a funnel is done when the project has a saved funnel. Send your sessions is done as in the setup checklist.

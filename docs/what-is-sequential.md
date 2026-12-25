@@ -146,7 +146,7 @@ The Brief is the first page of a project. The left rail shows, from the top: the
 
 ### The Brief
 
-From 26 November 2026, the Brief starts with For you: what you can do at your own pace, in one place. It holds an invitation to join another organisation, Add your name, the setup checklist and, until the project has its first case, one Tune-up step. From 14 December 2026, once the project has a case, open or fixed, the step is one line under Needs you instead. The heading For you shows only when one of them is there.
+From 26 November 2026, the Brief starts with For you: what you can do at your own pace, in one place. It holds an invitation to join another organisation, Add your name, the setup checklist and, until the project has its first case, one Tune-up step. From 14 December 2026, once the project has a case, open or fixed, the step is one line under Needs you instead. From 25 December 2026, while the project has an open case, the setup checklist is one line under Needs you, and the Tune-up step waits until setup is done or hidden. The heading For you shows only when one of them is there.
 
 Under For you, Ask about this week asks the judge about the sessions of this week: today and the 6 days before. See [Ask](/docs/ask).
 
