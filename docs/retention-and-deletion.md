@@ -204,7 +204,7 @@ When Sequential deletes an identity link, the visitor's anonymous id is no longe
 
 > **Some project settings are not applied**
 >
-> **Properties dropped** and **Properties hashed**, under **Data and your team**, say "Saved; nothing applies it yet." **The settings that apply, as JSON** shows them as `property_denylist` and `property_hash`, and the IP option as `ip`. Sequential does not remove or hash any property. From 26 November 2026, it applies **IP addresses** to events received from then on. See the IP addresses row in [Limits today](/docs/privacy-overview#limits-today).
+> No setting drops or hashes properties that you name. A project that saved such lists earlier sees them under **Data and your team**, marked "not used". **The settings that apply, as JSON** shows them as `property_denylist` and `property_hash`, and the IP option as `ip`. From 26 November 2026, Sequential applies **IP addresses** to events received from then on. See the IP addresses row in [Limits today](/docs/privacy-overview#limits-today).
 
 ## Archive or delete a project
 

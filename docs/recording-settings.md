@@ -20,7 +20,7 @@
 | Record every production session, but only a tenth of staging. | Share of sessions recorded. Each project has its own rate. |
 | Leave out very short visits, such as bounces. | Shortest session kept (default 2 seconds). A value of 0 turns it off. |
 | Keep pages such as checkout out of recordings. | Never record these pages, on the web only. List both `/checkout` and `/checkout/**` ([URL patterns](#url-patterns)). A replay can include about one second of an excluded page after an in-app move. |
-| Keep app screens out of recordings. | The list Never record these app screens is saved, but nothing applies it today. These screens are still recorded. |
+| Keep app screens out of recordings. | There is no setting for single app screens. To record nothing from your apps, turn off iOS and Android under Record on. |
 | Keep one element out of recordings. | Add `data-rr-block` to the element. Both presets block it. |
 
 ## Change a setting
@@ -55,7 +55,7 @@ For a change that asks for the slug, a box opens: "This records more than before
 |---|---|
 | Stop masking inputs, stop masking all text, or turn text masking off. A move from Strict to Balanced counts. | The slug |
 | Remove anything from Blocked elements, or turn on Record canvas. | The slug |
-| Remove an entry from Never record these pages or Never record these app screens. | The slug |
+| Remove an entry from Never record these pages. | The slug |
 | Turn on JavaScript errors, Console output or Network requests, add a console level, or turn on Console message text. | The slug |
 | Add a name to Query values kept, or remove a pattern from Requests ignored. | The slug |
 | Turn off Remove query values. The list says "query values in page addresses will be stored as sent". | The slug |
@@ -129,7 +129,7 @@ This table gives each control's default and what applies it: server or recorder.
 | Recorder | Sequential's web recorder applies it, or your app's SDK on mobile. The server does not check it again. |
 | Server, and the recorder | The server also applies your current DevTools settings to every upload. |
 
-These settings are saved, but nothing applies them today: Recordings at the same time, Session budget, When the budget is used up, Never record these app screens, Properties dropped, Properties hashed and Allowed app ids ([Limits in detail](#limits-in-detail)).
+These settings are saved, but nothing applies them today: Recordings at the same time, Session budget and When the budget is used up. A project with older saved app screen names, app ids or property rules sees them marked "not used" ([Limits in detail](#limits-in-detail)).
 
 ### Recording, platforms, sampling and session caps in detail
 
@@ -311,18 +311,13 @@ Settings that apply nothing yet. They are saved, but nothing applies them today:
 | Recordings at the same time | 50 | — | Limits not applied yet, and upload timing | "Saved; nothing applies it yet." |
 | Session budget | No budget | — | Limits not applied yet, and upload timing | "Saved; nothing applies it yet." |
 | When the budget is used up | "Tell us" | — | Limits not applied yet, and upload timing | "Saved; nothing applies it yet." |
-| Never record these app screens | Empty | iOS and Android | — | "These screens are still recorded. Saved; nothing applies it yet." |
-| Properties dropped | — | — | Property rules not applied yet | "Saved; nothing applies it yet." |
-| Properties hashed | — | — | Property rules not applied yet | "Saved; nothing applies it yet." |
-| Allowed app ids | — | — | Who may send data | "Bundle or application ids, exactly. Any iOS or Android app with your key can still send. Saved; nothing applies it yet." |
 
 From 26 November 2026, **IP addresses**, under **Data and your team**, applies. **Stored** keeps the full address, **Shortened** keeps an IPv4 address’s first three parts or an IPv6 address’s first three groups, and **Dropped** keeps none. It applies to events received from then on, and earlier events keep their full address until their retention period ends. See the IP addresses row in [Limits today](/docs/privacy-overview#limits-today).
 
 From 7 January 2027, **User agent and browser facts**, under **Data and your team**, applies. It is on for every project unless you turn it off. On, Sequential stores with each event the browser's user agent, the form factor, whether the page opened inside a social app, the width of the browser window as a range, and the main language of the page and of the browser. Off, it stores none of these, and it also drops the user agent that a PostHog SDK sends. It applies to events received from then on: events stored before keep their values until their retention period ends. See the Events row in [What Sequential collects](/docs/privacy-overview#what-sequential-collects).
 
-- Nothing reads the first three settings in this table (Recordings at the same time, Session budget and When the budget is used up), so they do not limit how many sessions record at once. To control volume, use Share of sessions recorded and the session caps.
-- Never record these app screens takes screen names, as your iOS or Android app reports them. Nothing applies the list to mobile recordings today. Its help says: "Screen names as your iOS or Android app reports them. These screens are still recorded. Saved; nothing applies it yet."
-- Allowed app ids: Sequential takes data from any iOS or Android app that sends your key. Its help says: "Bundle or application ids, exactly. Any iOS or Android app with your key can still send. Saved; nothing applies it yet."
+- Nothing reads the three settings in this table (Recordings at the same time, Session budget and When the budget is used up), so they do not limit how many sessions record at once. To control volume, use Share of sessions recorded and the session caps.
+- Four older lists do nothing: Saved app screen names, Saved app ids, Saved properties to drop and Saved properties to hash. Each one shows only in a project that has values in it, with "(not used)" after its name. Owners and admins can remove the values. That does not change what Sequential records, accepts or stores.
 
 The page lists match the path only: `/checkout/**` does not match `/checkout` itself, and a pattern with a domain, such as `https://example.com/checkout`, never matches ([URL patterns](#url-patterns)). Requests ignored matches the full address: a path-only pattern such as `/health` never matches. Use `https://api.example.com/health` or `**/health` ([DevTools captures](#devtools-captures)).
 

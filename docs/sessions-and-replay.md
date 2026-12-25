@@ -205,7 +205,7 @@ Before 3 December 2026, the Steps tab was called What they did. Steps lists the 
 
 - Filter it with the chips (Pages, Clicks, Gestures, Forms, Custom, Identify, Frustration) or with search. Gestures shows only in a session with a mobile gesture. Each chip shows how many events it holds.
 - Frustration holds rage clicks, dead clicks and errors.
-- Each row has New funnel from this event. Hold the pointer on the row, or move to it with the keyboard, and click the funnel icon. Analyse › Funnels opens with the event as step 1: its name, or its type when it has no name. The dates are the UTC day of the event, with the day before and the day after, and end today at the latest. Then pick step 2.
+- Each row, except an on-screen message or a form error, has New funnel from this event. Hold the pointer on the row, or move to it with the keyboard, and click the funnel icon. Analyse › Funnels opens with the event as step 1: its name, or its type when it has no name. The dates are the UTC day of the event, with the day before and the day after, and end today at the latest. Then pick step 2.
 - The list opens with every chip on except Identify.
 - The search box, "Search events", keeps the rows with every word that you type, in their line, page or event name.
 - All and a number, such as "All +12", also shows the low-signal events. Hold the pointer on it to read "Also the low-signal events (scroll, hover, focus and the like)". These are the events of the System class ([Events](/docs/events)).

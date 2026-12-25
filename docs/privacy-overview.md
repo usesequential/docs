@@ -27,7 +27,7 @@ Read this before you describe Sequential in a privacy notice or security questio
 | IP addresses | Sequential stores the full IP address of each visitor with every event, unless the project's IP addresses setting says otherwise. From 26 November 2026, the setting can shorten it, an IPv4 address to its first three parts (203.0.113.0) and an IPv6 address to its first three groups, or drop it, for events received from then on. Earlier events keep their full address until their retention period ends. After a switch to dropping, the last-seen address of a person or an account in People shows the earlier address until their next event. From 27 November 2026, that event clears it. With no new event, the earlier address stays until the end of the retention period. Sequential still finds the country from the full address. The setting covers visitors' addresses only: the addresses of your team in the audit log stay as they are. Sequential's load balancer also keeps a log of each request, with its address, for 7 days. Its content delivery network keeps a log of each load of the Sequential SDK script, with the address, the page that loaded it and the browser's user agent, for 30 days. |
 | Property values | If a property holds an email, name or phone number, Sequential usually stores it as you sent it. An email or a card number becomes `[redacted]` in element text (from 18 October 2026) and in error text (from 11 December 2026). Names and phone numbers stay there too. |
 | Page URLs in recordings | From 18 November 2026, a web recording keeps each page's domain and full path in every preset. Its query values follow **Remove query values**. An email address, a JWT, a credential or a card number becomes `[redacted]`, and a secret, such as a long random token, `[token]`. Recordings from before 18 November 2026 keep the address as it was stored then. |
-| Settings not applied | **Recordings at the same time**, **Never record these app screens**, **Allowed app ids** and some other settings do nothing yet. In the app, each says "Saved; nothing applies it yet." Do not describe them as controls. |
+| Settings not applied | **Recordings at the same time**, **Session budget** and **When the budget is used up** do nothing yet. In the app, each says "Saved; nothing applies it yet." No setting keeps single app screens out of recordings, limits which apps send data, or drops or hashes properties that you name. Older saved lists for these show as "not used". Do not describe any of them as controls. |
 
 ### Erasure, properties and page URLs
 
@@ -59,14 +59,12 @@ Read this before you describe Sequential in a privacy notice or security questio
 ### Settings that Sequential saves but does not apply
 
 - In **Settings** › **Recording & data**, **Recordings at the same time** limits nothing. The page says "Saved; nothing applies it yet." It says the same of **Session budget** and **When the budget is used up**.
-- **Never record these app screens** does nothing yet. Sequential does not send this list to any SDK. Its help says: "Screen names as your iOS or Android app reports them. These screens are still recorded. Saved; nothing applies it yet."
 - The project's settings also hold these:
   - an events retention period and a replay retention period. The answer shows the organisation's periods, and Sequential applies them. You cannot change them: a change of either gets 409 `retention_set_by_organisation`, and Sequential saves nothing. Only Sequential support can change them, for the organisation.
   - an option to shorten or drop IP addresses
-  - lists of properties to drop or hash
-  - allowed origins and app bundle ids
+  - allowed origins
 
-  In the app, the property lists are under **Property rules not applied yet**, and the IP option is **IP addresses**, in its own block. The bundle ids are **Allowed app ids**, and the allowed origins are **Allowed sites**. Both are under **Who may send data**. Owners and admins set them. Sequential applies the allowed origins: when the list is not empty, a browser on another site cannot send data. See [Organisations and projects](/docs/organisations-and-projects). From 26 November 2026, Sequential applies the IP option, as the IP addresses row above says. It does not apply the property lists or the bundle ids yet. **Allowed app ids** says: "Bundle or application ids, exactly. Any iOS or Android app with your key can still send. Saved; nothing applies it yet."
+  In the app, the IP option is **IP addresses**, in its own block. The allowed origins are **Allowed sites**, under **Who may send data**. Owners and admins set them. Sequential applies the allowed origins: when the list is not empty, a browser on another site cannot send data. See [Organisations and projects](/docs/organisations-and-projects). From 26 November 2026, Sequential applies the IP option, as the IP addresses row above says. Older projects can also hold lists of app screens, app ids, and properties to drop or hash. Sequential applies none of them. The app shows such a list only when it has values, marked "not used".
 
 ## What Sequential collects
 
