@@ -12,7 +12,7 @@ A note has one of three kinds:
 - **Hypothesis**: a likely cause.
 - **Outcome**: what came of a change.
 
-Open **Problems › Notes** to see the notes of a project. A case page shows the notes about that case under **Notes**.
+Open **Problems › Journal** to see the notes of a project. If **Journal** is in your menu, open it there and click **All notes**. A case page shows the notes about that case under **Notes**.
 
 ## Who can read and write
 
@@ -22,10 +22,10 @@ Open **Problems › Notes** to see the notes of a project. A case page shows the
 
 ## Write a note
 
-1. Open **Problems › Notes**, or a case, and click **Write a note**.
-2. Choose the kind of note, and write one line.
-3. Under **About**, name up to 3 cases or releases. On a case page, the case is already there.
-4. For an observation or a hypothesis, you can add a [prediction](#predictions).
+1. Open the notes of the project, or a case, and click **Write a note**.
+2. Write one line.
+3. Under **About**, name a case or a release. On a case page, the case is already there.
+4. Optionally, click **Add details**. There you can choose the kind of note, name up to 3 cases or releases, and add a [prediction](#predictions) to an observation or a hypothesis. If you choose no kind, the note is an observation.
 5. Click **Save note**.
 
 Leave ids and your users' personal data out of the text. Sequential refuses a text with something that looks like an id.
