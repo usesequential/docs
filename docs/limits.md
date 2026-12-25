@@ -300,7 +300,7 @@ Background judging is on by default for each project. It runs only while the pro
 
 ### Background judging in detail
 
-- A session with fewer than 3 events that the judge can read (System events and unknown event types do not count): Problems › Judged sessions lists it under Not judged yet, "Too short (under 3 events), not read yet, or the judge could not read them."
+- A session with fewer than 3 events that the judge can read (System events and unknown event types do not count): Problems › Judged sessions lists it under Not judged yet, "Too short (under 3 events that count), not read yet, or the judge could not read them."
 - Sessions taken per check: 500 per project. The rest wait for the next check.
 - Events the judge reads: lower-priority events are, for example, custom events and plain clicks. A judgment made from fewer events ranks like a full one.
 

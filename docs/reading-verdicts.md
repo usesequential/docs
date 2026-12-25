@@ -98,7 +98,7 @@ Result: You can check the new reading with Right or Wrong, as any other reading.
 | Judge again | Judge again asks for a fresh answer only after a reading made on this page. After a fresh answer from Judge again, the session gets the next fresh answer 10 minutes later at the earliest. Before then, the line says "This is the reading made at …: a session can be judged again 10 minutes after its last fresh reading." |
 | What it sends | Your browser builds a digest from the session's events that "Steps" loads, whatever its search or chips show: the event lines and a few session facts. It sends no custom-event properties, no error counts and no user id field. The server scans the text again before the judge reads it. See [AI and third parties](/docs/ai-and-third-parties). |
 | Moments | The moments of the new reading count on the player's timeline. Each moment that can play is a button. |
-| Events needed | The judge needs at least 3 events that it reads. With fewer, the page says "Judging on demand needs 3 events the judge reads; this session has fewer." |
+| Events needed | The judge needs at least 3 events that it reads. With fewer, the page says "Judging on demand needs 3 events that count; this session has fewer." |
 
 ### Messages from Judge this recording now
 

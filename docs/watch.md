@@ -89,7 +89,7 @@ In each lane, the session with the highest [attention score](#how-the-attention-
 | Struggled | The person struggled, or clicked in anger (rage clicks or dead clicks). A session with an error or a failed request where the person did not struggle is also here. |
 | The AI reading is unsure | The judge could not tell what the person came to do, or how the session ended. No [signal](/docs/judgments) of the judge fired. |
 | Minor | The other judged sessions. Nothing broke and nobody struggled much. The lane starts folded. |
-| Not judged yet | The sessions that the judge did not read. The lane says "Too short (under 3 events), not read yet, or the judge could not read them." The lane starts folded. |
+| Not judged yet | The sessions that the judge did not read. The lane says "Too short (under 3 events that count), not read yet, or the judge could not read them." The lane starts folded. |
 
 Click the heading of a lane to fold or unfold it.
 
@@ -284,13 +284,13 @@ The sentence under How counted ▾ counts the sessions of the last 7 days. For e
 
 | Message | Where | What it means | What to do |
 |---|---|---|---|
-| "N visits were too short to judge (under 3 events)." | — | These sessions have fewer than 3 events that the judge can read (System events and unknown event types do not count). The judge does not read them. | — |
-| "N visits were too short to judge (under 3 events) or had an event in the last 30 minutes." | — | These sessions are too short, or their last event was less than 30 minutes ago. | — |
+| "N visits were too short to judge (under 3 events that count)." | — | These sessions have fewer than 3 events that the judge can read (System events and unknown event types do not count). The judge does not read them. | — |
+| "N visits were too short to judge (under 3 events that count) or had an event in the last 30 minutes." | — | These sessions are too short, or their last event was less than 30 minutes ago. | — |
 | "N sessions are waiting to be read. The judge reads a session about 30 minutes after its last event." | — | These sessions are ready for the judge. Sequential checks every 5 minutes. | — |
 | "The judge could not read N sessions. Sequential does not try them again." | — | The judge returned an error for these sessions. They stay in the lane Not judged yet. | — |
 | "Judging is off for this project, so new sessions are not judged." | — | See [When background judging is off](#when-background-judging-is-off). | — |
-| "N visits are not judged: too short (under 3 events), not read yet, or the judge could not read them." | — | Sequential could not count the reasons just now. | — |
-| "N visits are not judged: too short (under 3 events) or not read yet." | — | Sequential could not read which sessions wait for the judge. | — |
+| "N visits are not judged: too short (under 3 events that count), not read yet, or the judge could not read them." | — | Sequential could not count the reasons just now. | — |
+| "N visits are not judged: too short (under 3 events that count) or not read yet." | — | Sequential could not read which sessions wait for the judge. | — |
 
 ## FAQ
 
