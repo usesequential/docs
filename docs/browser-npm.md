@@ -67,7 +67,7 @@ For the script tag warning, see [If the script tag is also on the page](#if-the-
 
 ## Options
 
-Each option does the same as a tag attribute of the [Sequential SDK](/docs/sequential).
+Each option does the same for the SDK as a tag attribute of the [Sequential SDK](/docs/sequential). For a recorder tag on the same page, see [Consent](#consent).
 
 ### All options and their tag attributes
 
@@ -80,21 +80,32 @@ Each option does the same as a tag attribute of the [Sequential SDK](/docs/seque
 | `autocapture: false` | `data-autocapture="false"` | No automatic page views, clicks, form submits, rage clicks or dead clicks. |
 | `identityText: false` | `data-identity-text="off"` | Click text that names the signed-in person is no longer withheld. Without this option, that text is withheld. |
 | `contextCookieDomain` | `data-context-cookie-domain` | `Domain=` for the context cookie `__sq_ctx`. |
+| `cookie` | `data-cookie` | From version 1.1.0. `false` (`"off"`) keeps the anonymous id on the page's host only, not shared with your other subdomains. |
+| `cookieDomain` | `data-cookie-domain` | From version 1.1.0. The domain of the visitor cookie (`__sq_id_` and your project's code), such as `shop.com`. |
 
 ## Consent
 
 For a site that waits for consent, start every visitor opted out, and call `optIn()` when the visitor agrees:
 
-```ts
+```js
 const sequential = init({ key: 'sq_sequential_…', api: 'https://api.usesequential.com', optOut: true });
 
-consentBanner.onAccept(() => sequential.optIn());
+// Call this when the visitor agrees, and on each page where they have already agreed.
+function startSequential(user) {
+  sequential.optIn(); // always first
+  if (user && user.id) { // the person who is signed in to your site: use the field that holds their id
+    sequential.identify(String(user.id));
+    if (user.companyId) sequential.account(user.companyId); // only if you use accounts
+  }
+}
 ```
+
+With `data-opt-out` or `optOut: true`, `identify()`, `account()` and `capture()` do nothing before the visitor agrees, and the SDK does not send these calls later. So call `identify()` and `account()` after `optIn()`. Without that, a signed-in visitor who agrees stays anonymous. The same calls again on the next page send nothing new. Call `sequential.reset()` when a person signs out. Without it, the next visitor in that browser counts as that person until `identify()` names somebody else, and stays in that person’s account until `account()` names another one.
 
 - Before opt-in, and while a visitor is opted out, the SDK stores no id, no session value and no cookie on the device. With the option `optOut: true`, it stores nothing.
 - The method `optOut()` deletes the ids that the SDK stored. It keeps one key, `__sq_opt`, which holds only the visitor's choice, so the opt-out stays in force on the next pages. `optIn()` deletes it.
 
-The option `optOut: true` does the same as the tag attribute `data-opt-out`: see [Consent in the Sequential SDK](/docs/sequential#consent).
+For the SDK, the option `optOut: true` does the same as the tag attribute `data-opt-out`: see [Consent in the Sequential SDK](/docs/sequential#consent). If the page also loads the recorder with its own script tag (`/rec/recorder.js/…`), remove that tag, because the SDK loads the recorder itself, or add `data-opt-out` to it. Without that, the recorder can record before your visitor agrees, and you can lose recordings of visitors who agree. From version 1.2.3, the package holds a recorder that starts after it. With that version, a recorder that was already running stops within about a second in a visible tab. In a tab that has been in the background for some minutes, it can take about a minute, or longer if the browser pauses the tab. If `optIn()` comes before the recorder has stopped, it goes on, and it also sends what it recorded before your visitor agreed. If the recorder has already stopped, it does not start again on that page.
 
 See [Privacy overview](/docs/privacy-overview) for the full consent steps.
 

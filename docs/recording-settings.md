@@ -59,6 +59,7 @@ For a change that asks for the slug, a box opens: "This records more than before
 | Turn on JavaScript errors, Console output or Network requests, add a console level, or turn on Console message text. | The slug |
 | Add a name to Query values kept, or remove a pattern from Requests ignored. | The slug |
 | Turn off Remove query values. The list says "query values in page addresses will be stored as sent". | The slug |
+| Turn on User agent and browser facts again. The list says "Stores the browser's user agent with each event, and from it the form factor and whether the page opened inside a social app." | The slug |
 | Lower Attribute values: from "Masked" to another choice. A move from Strict to Balanced counts. | The slug |
 | Turn on Heatmaps. | A question of its own: "Turn on heatmaps for …?" |
 | A new Allowed sites list that refuses sites which sent data recently. | A question of its own: "Refuse events from these sites?" |
@@ -128,7 +129,7 @@ This table gives each control's default and what applies it: server or recorder.
 | Recorder | Sequential's web recorder applies it, or your app's SDK on mobile. The server does not check it again. |
 | Server, and the recorder | The server also applies your current DevTools settings to every upload. |
 
-These settings are saved, but nothing applies them today: Recordings at the same time, Session budget, When the budget is used up, Never record these app screens, Properties dropped, Properties hashed, IP addresses and Allowed app ids ([Limits in detail](#limits-in-detail)).
+These settings are saved, but nothing applies them today: Recordings at the same time, Session budget, When the budget is used up, Never record these app screens, Properties dropped, Properties hashed and Allowed app ids ([Limits in detail](#limits-in-detail)).
 
 ### Recording, platforms, sampling and session caps in detail
 
@@ -146,7 +147,7 @@ Record sessions stops all recording at once, without a code change. For example,
 
 Pages that are already open keep running the recorder that they loaded. Sequential stores nothing that they send. When you archive a project, Sequential also turns recording off.
 
-Record on chooses where the project records. Sequential refuses uploads from a platform whose box under Record on is off. React Native and Flutter apps have no box of their own. They record while iOS or Android is on, and they never get a line of their own under the version line.
+Record on chooses where the project records. Sequential refuses uploads from a platform whose box under Record on is off. React Native and Flutter apps have no box of their own. From 23 December 2026, they record only while both iOS and Android are on, because their recordings do not say which system the phone runs. They never get a line of their own under the version line.
 
 Under Record on, the page says what reaches an app: "iOS and Android apps are sent these switches, the share recorded, the shortest session, and whether to send console logs and network timing; the app's SDK decides what else it captures. What an app sends is then filtered by the console and network settings under What a recording carries and by Attribute values, and refused past Largest recording."
 
@@ -198,11 +199,11 @@ When a person moves within your app:
 
 ### Masking presets
 
-Masking level chooses how much of each page you can see in a replay. Masking happens in the person's browser, before anything is sent. The masking level does not reach the mobile SDKs (iOS, Android): an app sets its masking in its own code. See [Mobile apps](/docs/mobile#ios-swift). From 6 November 2026, under Masking level, the page says "These settings do not reach the mobile SDKs (iOS, Android). Set masking in the app code. Default image masking can make an app replay all black.", with the link Masking in apps →. It does not show this when only the web recorder has read the settings of the project. From 8 November 2026, the note has parts. A row "Images" says "Default image masking can make an app replay all black." Under it, the line "These settings do not reach the mobile SDKs (iOS, Android). Set masking in the app code." always shows. Then come the link Masking in apps → and "Read the full text ▾", which holds the whole note. Members and viewers see the whole note open.
+Masking level chooses how much of each page you can see in a replay. Masking happens in the person's browser, before anything is sent. The masking level does not reach the mobile SDKs (iOS, Android, React Native, Flutter): an app sets its masking in its own code. See [Mobile apps](/docs/mobile). From 6 November 2026, under Masking level, the page says "These settings do not reach the mobile SDKs (iOS, Android, React Native, Flutter). Set masking in the app code. Default image masking can make an app replay all black.", with the link Masking in apps →. Until 23 December 2026, it named only iOS and Android. It does not show this when only the web recorder has read the settings of the project. From 8 November 2026, the note has parts. A row "Images" says "Default image masking can make an app replay all black." Under it, the line "These settings do not reach the mobile SDKs (iOS, Android, React Native, Flutter). Set masking in the app code." always shows. Then come the link Masking in apps → and "Read the full text ▾", which holds the whole note. Members and viewers see the whole note open.
 
 | Masking level | What it does |
 |---|---|
-| Strict (default) | Masks all text and every input. Blocks images, SVG, video, audio, iframes and embeds. Masks attribute values, except structure, id references and known state values. From 18 November 2026, it does not change addresses: they keep their full path, as under Balanced. You see the layout and where people clicked, not what they read. |
+| Strict (default) | Masks all text and every input. Blocks images, SVG, video, audio, iframes and embeds. Masks attribute values, except structure, id references and known state values. From 19 November 2026, it replaces an element id with a number, such as `sqid-3`, if the id has any character other than letters, digits, `_` and `-`. From 18 November 2026, it does not change addresses: they keep their full path, as under Balanced. You see the layout and where people clicked, not what they read. |
 | Balanced | Masks every input. Masks text only inside elements with the `data-sq-mask` or `data-sq-private` attribute or the `sq-mask` class. Records images and SVG. Still blocks video, audio, iframes and embeds. Records attribute values and the full page address as they are. |
 | Custom | Any other combination. |
 
@@ -252,7 +253,7 @@ Redaction: Sequential replaces these with `[redacted]`:
 - JWTs
 - Bearer and Basic credentials
 - email addresses
-- card numbers
+- card numbers of 15 or 16 digits that pass a Luhn check
 - values under names like `password` or `token`
 
 No rule catches a name, a postal address or a one-time link in a log line.
@@ -278,13 +279,13 @@ Sequential collects heatmap data for a sample of recorded web sessions: where vi
 
 ### How the heatmap switch works
 
-Workbench › Heatmaps shows its click counts and scroll depth ([Heatmaps](/docs/sessions-and-replay#heatmaps)).
+Analyse › Heatmaps shows its click counts and scroll depth ([Heatmaps](/docs/sessions-and-replay#heatmaps)).
 
 The Heatmaps box turns heatmap data on or off. In Settings › Recording & data › What a recording carries, it says: "Clicks and scroll depth from a sample of recorded sessions. Needs recording on." The recorder loads the heatmap code only while it is on, and the server stores heatmap data only while it is on.
 
 - Heatmap data is on by default for each project that records websites.
 - From 15 October 2026, the switch also covers agents. With heatmap data off, `list_heatmap_pages` and `get_heatmap` answer `off`, with the reason.
-- Only owners and admins can change the switch. Members and viewers see it read-only. While heatmap data is off, Workbench › Heatmaps says "Turn them on in project settings."
+- Only owners and admins can change the switch. Members and viewers see it read-only. While heatmap data is off, Analyse › Heatmaps says "Turn them on in project settings."
 - Turning it on asks first. When you save, a box asks "Turn on heatmaps for …?" and says what is counted and who sees the page picture. Nothing is saved until you click Turn on. Turning it off asks nothing. For the full text, see [Turn heatmap data on or off](/docs/privacy-overview#turn-heatmap-data-on-or-off).
 - From 8 November 2026, the question lists what is counted and kept: Counts, From, Stored, Page address, Session ids, Kept for, Page picture and Agents. The old text is under Read the full text ▾. For the words of each row, see [Turn heatmap data on or off](/docs/privacy-overview#turn-heatmap-data-on-or-off).
 - The switch saves with the form. It saves when you click Save changes, with your other changes. The Audit log records it as `project.config_changed`.
@@ -298,7 +299,7 @@ The Heatmaps box turns heatmap data on or off. In Settings › Recording & data 
 ## Limits
 
 - A modified recorder can bypass recorder-only settings. So can anyone who sends data with your project's public replay key.
-- These settings apply per project, not per person. For a person's consent choice, see [Sequential SDK](/docs/sequential), or add the recorder's tag only after the person consents ([Session replay (web)](/docs/session-replay)).
+- These settings apply per project, not per person. For a person’s consent choice, see [Sequential SDK](/docs/sequential), or, for the recorder tag on its own, see [the recorder’s opt-out](/docs/privacy-overview#with-posthog-mixpanel-amplitude-or-pendo).
 - Replays stop playing first, and the files go later ([Limits in detail](#limits-in-detail)).
 
 ### Limits in detail
@@ -311,10 +312,13 @@ Settings that apply nothing yet. They are saved, but nothing applies them today:
 | Session budget | No budget | — | Limits not applied yet, and upload timing | "Saved; nothing applies it yet." |
 | When the budget is used up | "Tell us" | — | Limits not applied yet, and upload timing | "Saved; nothing applies it yet." |
 | Never record these app screens | Empty | iOS and Android | — | "These screens are still recorded. Saved; nothing applies it yet." |
-| Properties dropped | — | — | Property and IP rules not applied yet | "Saved; nothing applies it yet." |
-| Properties hashed | — | — | Property and IP rules not applied yet | "Saved; nothing applies it yet." |
-| IP addresses | — | — | Property and IP rules not applied yet | "Saved; nothing applies it yet." |
+| Properties dropped | — | — | Property rules not applied yet | "Saved; nothing applies it yet." |
+| Properties hashed | — | — | Property rules not applied yet | "Saved; nothing applies it yet." |
 | Allowed app ids | — | — | Who may send data | "Bundle or application ids, exactly. Any iOS or Android app with your key can still send. Saved; nothing applies it yet." |
+
+From 26 November 2026, **IP addresses**, under **Data and your team**, applies. **Stored** keeps the full address, **Shortened** keeps an IPv4 address’s first three parts or an IPv6 address’s first three groups, and **Dropped** keeps none. It applies to events received from then on, and earlier events keep their full address until their retention period ends. See the IP addresses row in [Limits today](/docs/privacy-overview#limits-today).
+
+From 7 January 2027, **User agent and browser facts**, under **Data and your team**, applies. It is on for every project unless you turn it off. On, Sequential stores with each event the browser's user agent, the form factor, whether the page opened inside a social app, the width of the browser window as a range, and the main language of the page and of the browser. Off, it stores none of these, and it also drops the user agent that a PostHog SDK sends. It applies to events received from then on: events stored before keep their values until their retention period ends. See the Events row in [What Sequential collects](/docs/privacy-overview#what-sequential-collects).
 
 - Nothing reads the first three settings in this table (Recordings at the same time, Session budget and When the budget is used up), so they do not limit how many sessions record at once. To control volume, use Share of sessions recorded and the session caps.
 - Never record these app screens takes screen names, as your iOS or Android app reports them. Nothing applies the list to mobile recordings today. Its help says: "Screen names as your iOS or Android app reports them. These screens are still recorded. Saved; nothing applies it yet."

@@ -9,12 +9,13 @@
 > - In the path and in the query, it replaces an email address, a JWT, a `Bearer` or `Basic` credential and a card number with `[redacted]`. It drops the `#fragment`. Sequential drops the whole `user:pass@` part of a URL. From 27 October 2026, this also holds when the password contains an `@`. From 9 October 2026, it keeps a hash route, such as `#/orders`. See **Hash routes** below.
 > - It stores a secret in the path, the hash route or a query value as `[token]`, such as the token in a sign-in link. See **Secrets** below.
 > - An owner or admin can turn on **Remove query values** for a project, in **Settings** › **Recording & data** › **Data and your team** › **Page addresses**. Then Sequential keeps only the attribution parameters, campaign labels and ad-click ids, and replaces every other query value with `[redacted]`. Before 18 November 2026, this was the rule for every project.
+> - From 3 December 2026, the value of an ad click id, such as `gclid`, reads as `[click-id]` in Workbench, to agents and on the API. Sequential still stores the value. See **Click ids in what you see** below.
 > - From 18 November 2026, web recordings and DevTools follow the same rules. See **Page URLs in recordings**, below.
 > - Sequential does not clean events that it stored earlier. Events stored before 18 November 2026 keep their query values as `[redacted]`.
 
 ## What it is for
 
-A page URL shows where a person was in your app, and the campaign that brought them. From 18 November 2026, Sequential keeps it readable, so that you can filter, group and replay by the real address.
+A page URL shows where a person was in your app, and the campaign that brought them. From 18 November 2026, Sequential keeps it readable, so that you can filter, group and replay by the real address. From 3 December 2026, the value of an ad click id reads as `[click-id]` when you filter and group. See **Click ids in what you see** below.
 
 A URL can also carry an email address, a password-reset token or a session id. Sequential removes the values that it can recognise by their shape: email addresses, JWTs, `Bearer` and `Basic` credentials, card numbers and long random tokens. It cannot recognise a name, a phone number, a customer number or a short token. If your query values can hold such values, turn on **Remove query values**. Keep such values out of your paths.
 
@@ -42,7 +43,7 @@ From 9 October 2026, Sequential keeps the route of a hash-routed page in the sto
 - This applies to SDKs that send the full page address, such as PostHog, and to URLs in properties. The Sequential SDK sends the route too, from 9 October 2026.
 - Events stored before 9 October 2026 keep their URL without the route.
 - A filter or a funnel step with **URL** **is** `https://example.com/app` does not find the later events of a page that has a route. Pick the URL with the route from the value list.
-- From 9 October 2026, the **Rage & dead clicks** tile on the **Brief** shows the pages of a hash-routed app one route at a time, for example `/app#/orders/:id`. In Workbench › **Sessions**, so do **Entry page** and the count in **Pages**. A bare `#/` or `#!/` is the same page as the address without it.
+- From 9 October 2026, in Analyse › **Sessions**, **Entry page** and the count in **Pages** show the pages of a hash-routed app one route at a time, for example `/app#/orders/:id`. A bare `#/` or `#!/` is the same page as the address without it.
 - Cases, their verification and the AI judge still group pages by the path, without the route. So do the session summaries that agents get from `get_session` and `get_session_full`. See [Cases and fixes](/docs/findings).
 
 ## Secrets
@@ -53,6 +54,19 @@ From 11 October 2026, Sequential stores a secret in a link as `[token]`, for new
 - It applies the rule to the page URL and the referrer of an event, to a property value that is a URL, and to a property value that starts with `/`, such as `$pathname`.
 - It applies the rule to the page address of a web or mobile recording, with every masking setting, and to the page of a JavaScript error or a failed request.
 - Data that Sequential stored before 11 October 2026 keeps its secrets.
+
+## Click ids in what you see
+
+From 3 December 2026, Sequential still stores the value of an ad click id, but it does not show the value. In Workbench, to agents and on the API, the value reads as `[click-id]`. The parameter name stays. For example, Sequential stores `/landing?gclid=Cj0KCQjw` as sent, and shows `/landing?gclid=[click-id]`.
+
+- These keys are click ids: `gclid`, `gbraid`, `wbraid`, `dclid`, `gad_source`, `fbclid`, `msclkid`, `ttclid`, `twclid`, `li_fat_id`, `rdt_cid` and `igshid`. The values of `_fbc`, `fbc`, `_gl`, `yclid`, `epik` and `sccid` also read as `[click-id]`. These six are not attribution parameters.
+- A property with the name of one of these keys reads as `[click-id]` too. This is also true when the name starts with `$`, `initial_`, `$initial_`, `utm_` or `first_`, such as `$initial_gclid`.
+- `gad_campaignid` is not a click id. Its value stays readable as the Google Ads campaign.
+- This applies to the page URL, the referrer, URL properties, pages and routes, the entry page and the latest page in Sessions, the top pages of a user, judged friction by page, search results, breakdowns and suggested values. A page from an address with no `?`, such as `/landing&msclkid=…`, shows as `/landing&msclkid=[click-id]`.
+- In a breakdown or a value list, values that differ only in a click id are one value, with exact counts. Other lists show `[click-id]` but do not join rows. So two rows can show the same text, for example two pages in the pages of a session.
+- A filter on URL, Referrer, Page, `$page` or a property with a click-id name compares the shown text. A filter with the real value of a click id finds nothing. A filter with `[click-id]` finds the events, for example URL contains `gclid=[click-id]`.
+- Your data export keeps the values as stored. Recordings also keep them, and so does a recording that an agent opens with `open_replay`.
+- A case title and the text of a case in the app keep the value. In the fix brief that Sequential sends to your webhook or to GitHub, the value reads as `[click-id]`, in the title too.
 
 ## Where it applies
 
@@ -74,14 +88,14 @@ From 18 November 2026, with **Remove query values** off, unless the row says oth
 
 ## What this means for your reports
 
-- **From 18 November 2026, pages also differ by query.** Sequential stores `/search?q=shoes` and `/search?q=boots` as two URLs. With **Remove query values** on, or in events stored before 18 November 2026, they are the same URL. If a query value matters in that case, send it as an event property. See [Send custom events](/docs/custom-events).
+- **From 18 November 2026, pages also differ by query.** Sequential stores `/search?q=shoes` and `/search?q=boots` as two URLs. With **Remove query values** on, or in events stored before 18 November 2026, they are the same URL. If a query value matters in that case, send it as an event property. See [Send custom events](/docs/custom-events). From 3 December 2026, URLs that differ only in the value of a click id are one URL in a breakdown or a value list, such as `/landing?gclid=[click-id]`.
 - **In a hash-routed app, events stored before 9 October 2026 have no route.** Sequential stored `https://app.example.com/#/settings/billing` as `https://app.example.com/`. From that date, it keeps the route. See **Hash routes** above.
 - **Use the lower-case `utm_*` campaign parameters.** With **Remove query values** on, Sequential redacts your own referral codes, such as `?ref=partner42`, and any other parameter, such as `utm_keyword`.
 - **Keep personal data out of paths and query values.** Sequential replaces only values shaped like an email address, JWT, credential or card number, and secrets. It stores numeric ids, usernames and search text as sent.
 
 > **Page URLs in recordings**
 >
-> From 18 November 2026, a web recording keeps the domain and the full path of the page address, in every masking preset. Every other address on your own site in the recording does the same. A file that the player loads, such as an image, a script, a video, a font, a stylesheet or an icon, also keeps its full path on another site. A link, a form address, a frame or another reference that points to another site keeps only its domain, such as `https://www.linkedin.com`. A `javascript:` link is stored empty. In a `mailto:` link, the email address is stored as `[redacted]`, and the query follows **Remove query values**. Under **Strict**, the address is masked and the query is dropped. In a `tel:`, `sms:` or `callto:` link, the number is masked, one █ per character, under every masking setting. The query follows **Remove query values**: kept as sent, or only the attribution parameters with every other value `[redacted]`. The `#fragment` is dropped, except an element id, such as `#section-2`, or a hash route, such as `#/settings`. A `#access_token=…` fragment is never kept. `;` parameters are dropped. A stored event keeps a hash route, but not an element id.
+> From 18 November 2026, a web recording keeps the domain and the full path of the page address, in every masking preset. Every other address on your own site in the recording does the same. A file that the player loads, such as an image, a script, a video, a font, a stylesheet or an icon, also keeps its full path on another site. A link, a form address, a frame or another reference that points to another site keeps only its domain, such as `https://www.linkedin.com`. A `javascript:` link is stored empty. In a `mailto:` link, the email address is stored as `[redacted]`, and the query follows **Remove query values**. Under **Strict**, the address is masked and the query is dropped. In a `tel:`, `sms:` or `callto:` link, the number is masked, one █ per character, under every masking setting. The query follows **Remove query values**: kept as sent, or only the attribution parameters with every other value `[redacted]`. The `#fragment` is dropped, except an element id, such as `#section-2`, or a hash route, such as `#/settings`. A `#access_token=…` fragment is never kept. From 19 November 2026, under Strict, a fragment that names an element id with any character other than letters, digits, `_` and `-` becomes a number, such as `#sqid-3`, as the id itself does ([Masking and redaction](/docs/masking-and-redaction)). `;` parameters are dropped. A stored event keeps a hash route, but not an element id.
 >
 > With every masking setting, an email address, a JWT, a credential or a card number in an address is stored as `[redacted]`, and a secret as `[token]`. A short or readable secret can still pass. If a page has secrets in its URL, keep it out of recordings. Add its path to **Never record these pages**, under **Recording** in **Settings** › **Recording & data**. See [Masking and redaction](/docs/masking-and-redaction).
 >
@@ -114,7 +128,7 @@ Sequential replaces a query value or a path segment when the value looks like on
 - a `Bearer` or `Basic` credential
 - a 15- or 16-digit card number that passes the standard checksum
 
-Sequential keeps card numbers of other lengths.
+Sequential keeps card numbers of other lengths, and a card number joined to other digits with nothing between them.
 
 | Sent | Stored |
 |---|---|
@@ -147,7 +161,7 @@ Sequential cleans the referrer too. Its name in filters is **Referrer**. It is t
 
 ### Why ad-click ids are kept
 
-Of the attribution parameters, ad-click ids come closest to identifying a person. The ad or social platform can link a click id to a person. Sequential cannot. Ad attribution does not work without these ids, so Sequential keeps them.
+Of the attribution parameters, ad-click ids come closest to identifying a person. The ad or social platform can link a click id to a person. Sequential cannot. Ad attribution does not work without these ids, so Sequential keeps them. From 3 December 2026, Sequential shows their values only as `[click-id]`. See **Click ids in what you see**.
 
 ### Parameters that are not on the list, such as mc_eid
 
@@ -172,7 +186,7 @@ Sequential cleans the page URL and referrer from every source in the same way. T
 
 Sequential cleans a URL in an event, visitor or account property only when the value starts with `http://`, `https://`, `ws://` or `wss://`. See "URLs inside event properties" below.
 
-Sequential stores an email address, a name or a phone number in a property exactly as you send it. From 18 October 2026, element text is the exception: an email in it becomes `[redacted]`. See [Privacy at a glance](/docs/privacy-overview#what-sequential-removes-automatically).
+Sequential usually stores an email address, a name or a phone number in a property exactly as you send it. An email in its usual form becomes `[redacted]` in element text (from 18 October 2026), in error text (from 11 December 2026) and in a value that is a URL. See [Privacy at a glance](/docs/privacy-overview#what-sequential-removes-automatically).
 
 ### URLs inside event properties
 

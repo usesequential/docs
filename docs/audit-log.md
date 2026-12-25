@@ -24,7 +24,7 @@
 | claude.ai connections | Allow, the completed connection, a disconnect, each connection that Sequential ends, and each disconnect that the connected app reports. A Deny does not show in your log |
 | Project settings | Recording settings, the background judging switch and changes to the questions |
 | Cases | Fix links added and removed, the first hand-off of each case, hand-offs to an agent, and the settings of Where hand-offs go |
-| Saved views | Saving, renaming and deleting a saved view. Also each funnel put on or taken off Simple view |
+| Saved views | Saving, renaming and deleting a saved view. Also each funnel pinned to Brief for everyone, or unpinned |
 | Account | Rarely in your log: most account actions (sign-in, sign-out, password changes and resets, and two-factor codes) never reach your organisation's log. Do not use the log as a sign-in history. See [Why do sign-ins rarely appear?](#account-actions-and-sign-ins) |
 
 Every action code, its sentence and the fields it stores are in [Action codes and stored fields](#action-codes-and-stored-fields).
@@ -69,7 +69,7 @@ Use the audit log to find who changed something, and when. For example:
 
 - Replays of the sign-up form show what people type. See [How do I find who changed the recording settings?](#find-who-changed-the-recording-settings)
 - A contractor has admin access. Who invited them, and with which role? See [How do I find who invited whom?](#find-who-invited-whom)
-- Evidence shows different sessions this week. Did someone edit the questions? See [How do I find who changed the questions?](#find-who-changed-the-questions)
+- Problems › Judged sessions shows different sessions this week. Did someone edit the questions? See [How do I find who changed the questions?](#find-who-changed-the-questions)
 - PostHog events stopped. Did someone revoke the key, or archive the project?
 
 ## What the log does not show
@@ -197,6 +197,7 @@ Before 13 October 2026, the log also recorded a retention exemption for one proj
 | `project.updated` | Someone saves the name, slug or environment under Settings › Recording & data › The project | "changed the name of the project Checkout" |
 | `project.archived`, `project.unarchived` | Someone archives or restores the project, or Sequential support archives or restores the project | "archived the project Checkout" or "restored the project Checkout" |
 | `project.deleted` | Someone deletes a project | "deleted the project Checkout". From 27 October 2026, the entry also stores how the teammate confirmed the delete: an authenticator code, a backup code, a passkey or a recent sign-in |
+| `project.journal_entry_written`, `project.journal_entry_edited`, `project.journal_entry_history_deleted`, `project.journal_entry_confirmed`, `project.journal_entry_deleted` | Someone writes, edits, confirms or deletes a note in the app, or removes the words of its earlier versions. The entry never holds the text. Notes that agents write, edit or delete make no entry | "wrote a note in the project Checkout", "edited a note in the project Checkout", "removed the earlier words of a note in the project Checkout", "confirmed a note in the project Checkout" or "deleted a note from the project Checkout" |
 | `project.retention_cap_exempt_changed` | Before 13 October 2026, Sequential support exempted the events of one project, or ended the exemption. The actor is "Sequential support" | "recorded “retention cap exempt changed” for a project" |
 
 Exports
@@ -227,7 +228,7 @@ Access tokens and releases
 | `access_token.unorphaned` | The token's creator got their access back before the 7 days ended, and the daily check removed the mark | "noted that an access token’s creator has access again", after "Sequential" |
 | `access_token.adopted` | An owner or admin adopts a token whose creator lost access, with Adopt… under Settings › Agents & tokens or with the API, and becomes its creator | "took over the access token “CI”, whose creator lost access" |
 | `release.created` | Someone records a release. From a CI job's access token, no teammate is the actor. From 10 November 2026, when a person posts a release, or an agent records one with an access token marked for an agent or with an agent connection, that person is the actor: for a token, the person who made it, and for a connection, the person who connected it | "marked a release". From a CI token, after the token, for example "The access token “CI” marked a release." Else after the person, for example "Ana Novak marked a release." |
-| `release.finding_named` | From 9 November 2026: an owner or admin names a case in a release, under Releases that name this case on the case page. From 10 November 2026, also once for each case that an agent adds to a release it records again, with the person who made its token, or who connected it, as the actor | "named a case in a release" |
+| `release.finding_named` | From 9 November 2026: an owner or admin names a case in a release, with Name a release on the case page. From 10 November 2026, also once for each case that an agent adds to a release it records again, with the person who made its token, or who connected it, as the actor | "named a case in a release" |
 | `release.finding_unnamed` | From 9 November 2026: an owner or admin removes a case from a release on the case page | "removed a case from a release" |
 | `release.retracted` | From 10 November 2026: an owner or admin retracts a release on its page in Changes | "retracted a release" |
 
@@ -235,8 +236,8 @@ claude.ai connections
 
 | Action code | Recorded when | Reads as |
 |---|---|---|
-| `oauth.consent_granted` | Someone presses Allow on the consent page to connect claude.ai, and Sequential creates the connection | "allowed an agent to connect" |
-| `oauth.default_project_changed` | From 1 November 2026: the teammate who made a connection to all projects of an organisation chooses another default project under Agents. The entry keeps the old and the new project id | "recorded “default project changed” for agent connections" |
+| `oauth.consent_granted` | Someone presses the Allow button on the consent page to connect claude.ai, and Sequential creates the connection | "allowed an agent to connect" |
+| `oauth.default_project_changed` | From 1 November 2026: the teammate who made a connection to all projects of an organisation chooses another default project under Settings › Connected agents. The entry keeps the old and the new project id | "recorded “default project changed” for agent connections" |
 | `oauth.token_issued` | claude.ai finishes the connection. No teammate is the actor | "finished connecting", after the agent connection, for example "The agent connection “…” finished connecting." |
 | `oauth.grant_revoked` | Sequential ends a connection: its teammate lost access, changed or reset their password, or a sign-in code of the connection was used twice | "ended an agent connection" |
 | `oauth.refresh_reuse_detected` | An old renewal credential of a connection was used again, so Sequential ended the connection. No teammate is the actor | "ended an agent connection whose refresh token was used twice" |
@@ -248,17 +249,20 @@ A token with `findings:link` can add fix links.
 
 | Action code | Recorded when | Reads as |
 |---|---|---|
-| `finding.handed_off` | The first time a case is handed off: someone clicks Copy brief or Write a GitHub issue yourself on the case, or a token reads the case or its fix brief. Later hand-offs make no entry | "copied a case’s brief" (Copy brief), "opened a GitHub issue from a case" (Write a GitHub issue yourself) or "fetched a case’s brief" (a token) |
+| `finding.handed_off` | The first time a case is handed off: someone clicks Copy brief or Write a GitHub issue yourself on the case, or a token that holds `findings:link` gets its fix brief with the `get_fix_brief` tool (over MCP or POST `/api/agent/get_fix_brief`). From 7 December 2026, reading a case or its brief with GET `/api/findings/:n` or `/api/findings/:n/brief` does not hand it off. Later hand-offs make no entry | "copied a case’s brief" (Copy brief), "opened a GitHub issue from a case" (Write a GitHub issue yourself) or "fetched a case’s brief" (a token) |
 | `finding.link_added` | Someone, or a token with `findings:link`, adds a fix link. Adding a link that is already there makes no entry | "linked a fix to a case" |
 | `finding.link_removed` | Someone removes a fix link. A token cannot remove one | "removed a fix link from a case" |
-| `finding.mute_rule_created`, `finding.mute_rule_updated`, `finding.mute_rule_deleted` | From 4 November 2026: someone makes, changes or removes a mute rule | "recorded “mute rule created” for a case", and the same with "updated" or "deleted" |
+| `finding.analysis_started` | [Code analysis](/docs/code-analysis): someone clicks **Analyse with the code**, or Sequential starts an automatic analysis. Then the actor is Sequential | "started a code analysis of case F-12", or "started a code analysis of case F-12 automatically" |
+| `finding.analysis_done`, `finding.analysis_failed` | A code analysis ends. The actor is Sequential. No entry holds a file name or a line of the agent | "finished a code analysis of case F-12" or "could not finish a code analysis of case F-12" |
+| `finding.analysis_deleted` | Someone clicks **Delete all analyses** and Sequential deletes something | "deleted the code analysis of case F-12" |
+| `finding.mute_rule_created`, `finding.mute_rule_updated`, `finding.mute_rule_deleted` | From 4 November 2026: someone makes, changes or removes a mute rule. From 20 November 2026, an agent connection can make or remove one | From 21 November 2026: "made a mute rule", "changed a mute rule" or "removed a mute rule". Before, "recorded “mute rule created” for a case", and the same with "updated" or "deleted" |
 | `finding.review_suggested` | From 5 November 2026: an agent suggests that a case is noise, not a problem or a duplicate | "suggested a case is noise", and so on |
 | `finding.review_applied` | From 5 November 2026: an agent confirms a case, or dismisses it while Let agents dismiss cases is on | "confirmed a case is a problem" or "dismissed a case as noise", and so on |
 | `finding.review_accepted`, `finding.review_kept_open` | From 5 November 2026: a teammate clicks Accept or Keep open on an agent's suggestion | "accepted an agent’s verdict on a case" or "kept a case open against an agent’s verdict" |
 | `finding.review_declined` | From 5 November 2026: a teammate clicks Keep muted on an agent's “real” on a muted case | "recorded “review declined” for a case" |
 | `session.reading_reviewed` | From 5 November 2026: an agent says whether the judge's reading of a session was right or wrong | "said the judge’s reading of a session was right" or "… was wrong" |
-| `finding.kept_open`, `finding.keep_open_removed` | From 4 November 2026: someone clicks Keep in Open or Let rules apply on a case. A click that changes nothing makes no entry | "recorded “kept open” for a case" or "recorded “keep open removed” for a case" |
-| `finding.dispatched` | An owner or admin clicks Hand to an agent or Copy brief for an agent on a case | "sent a case to the webhook", "tried to send a case to the webhook, which did not accept it", "took a case’s brief to paste to an agent" or "took a case’s brief for a GitHub issue" |
+| `finding.kept_open`, `finding.keep_open_removed` | From 4 November 2026: someone clicks Exempt from mute rules or Let mute rules apply on a case. Before 23 November 2026, these were Keep in Open and Let rules apply. A click that changes nothing makes no entry | "recorded “kept open” for a case" or "recorded “keep open removed” for a case" |
+| `finding.dispatched` | An owner or admin hands a case off with Hand to an agent, or with Copy brief on a project with no agent webhook | "sent a case to the webhook", "tried to send a case to the webhook, and the hand-off failed", "took a case’s brief to paste to an agent" or "took a case’s brief for a GitHub issue" |
 | `finding.draft_requested` | An agent asks for a draft fix with the tool `request_fix_draft` (a token with `findings:draft`). No teammate is the actor | "asked for a fix draft" |
 | `finding.draft_approved` | An owner or admin approves an agent's request on the case | "approved a fix draft", then what happened to the case, for example "approved a fix draft and sent the case to the webhook" |
 | `finding.draft_declined` | An owner or admin declines an agent's request | "declined a fix draft" |
@@ -270,9 +274,9 @@ Project settings and the questions
 | Action code | Recorded when | Reads as |
 |---|---|---|
 | `project.config_changed` | Someone saves the settings under Settings › Recording & data, or Sequential support changes the project settings | "changed the settings of the project Checkout" |
-| `project.rubric_changed` | Someone saves the questions on the Questions page | "edited the judge’s questions in the project Checkout" |
-| `project.rubric_reset` | Someone resets the questions to the default on the Questions page | "reset the judge’s questions in the project Checkout" |
-| `project.rubric_restored` | Someone brings back an earlier version of the questions on the Questions page | "brought back an earlier version of the judge’s questions in the project Checkout" |
+| `project.rubric_changed` | Someone saves the questions in Settings › Judge › Questions | "edited the judge’s questions in the project Checkout" |
+| `project.rubric_reset` | Someone resets the questions to the default in Settings › Judge › Questions | "reset the judge’s questions in the project Checkout" |
+| `project.rubric_restored` | Someone brings back an earlier version of the questions in Settings › Judge › Questions | "brought back an earlier version of the judge’s questions in the project Checkout" |
 | `project.rubric_proposed` | A teammate, or an agent with an access token, proposes an edit to the questions. The entry stores counts and ids, never the text | "proposed an edit to the judge’s questions in the project Checkout" |
 | `project.rubric_proposal_refused` | Sequential refuses the text of a proposed edit at one of its checks. The entry stores the check, never the text | "had a proposed edit to the judge’s questions refused in the project Checkout" |
 | `project.rubric_proposal_applied` | Someone applies a proposed edit to the questions | "applied a proposed edit to the judge’s questions in the project Checkout" |
@@ -283,10 +287,10 @@ Saved views
 | Action code | Recorded when | Reads as |
 |---|---|---|
 | `project.saved_view_created` | Someone saves a view | "saved the funnel “Sign-ups” as a view in the project Checkout" |
-| `project.saved_view_updated` | Someone renames a saved view | "changed the saved funnel “Sign-ups” in the project Checkout" |
+| `project.saved_view_updated` | Someone renames a saved view or saves it. A save that changes nothing also writes an entry, marked unchanged |"changed the saved funnel “Sign-ups” in the project Checkout" |
 | `project.saved_view_deleted` | Someone deletes a saved view | "deleted the saved funnel “Sign-ups” from the project Checkout" |
-| `project.saved_view_pinned_simple` | Someone pins a saved funnel to the Simple view with Pin to the Simple view on Workbench › Funnels, or through the API. See [Simple view](/docs/simple-view). | "put the saved funnel “Sign-ups” on the simple view of the project Checkout" |
-| `project.saved_view_unpinned_simple` | Someone unpins a saved funnel with Unpin from the Simple view on Workbench › Funnels, or through the API. See [Simple view](/docs/simple-view). | "took the saved funnel “Sign-ups” off the simple view of the project Checkout" |
+| `project.saved_view_pinned_simple` | Someone pins a saved funnel to Brief for everyone in the project, with Pin to Brief for everyone in Analyse › Funnels, or through the API. See [Pins](/docs/what-is-sequential#pins). | "pinned the saved funnel “Sign-ups” to Brief for everyone in the project Checkout" |
+| `project.saved_view_unpinned_simple` | Someone unpins a saved funnel with Unpin from Brief for everyone in Analyse › Funnels, or through the API. See [Pins](/docs/what-is-sequential#pins). | "unpinned the saved funnel “Sign-ups” from Brief for everyone in the project Checkout" |
 
 Changes timeline
 
@@ -360,7 +364,7 @@ The app does not show these values. Each entry stores them.
 - `access_token.created`: `project_id`, `name` and `scopes`. A token that can write organisation-wide changes also has `changes_org_wide` `true`. From 23 October 2026, it also has `step_up`, the proof that Sequential checked: `recent_sign_in` for a sign-in on this device in the last hour, or `totp` or `backup` for a code. `access_token.adopted` has `step_up` too.
 - `access_token.revoked`: `project_id`, `name`, `scopes` and `kind`. `kind` is `pat` for the tokens that you create, and `oauth` for a claude.ai connection. A revocation by Sequential support also has `kind`. From 20 October 2026, a token that the daily check revokes 7 days after its mark also has `reason`: `access_lost:` and why, for example `access_lost:member`.
 - `access_token.orphaned`: `project_id` and `reason` (`user_deleted`, `org`, `member` or `role`). `access_token.unorphaned`: `project_id`, `reason` `access_restored` and `was`, the old reason. `access_token.adopted`: `project_id`, `name`, `scopes` and `was`, and `changes_org_wide` `true` for such a token.
-- `oauth.consent_granted`: `client_id`, `redirect_host`, `project_id`, `grant_id`, `scopes`, `preset`, `role`, `feedback_auto` and `step_up`. `role` is the teammate's role in the organisation when they pressed Allow. `feedback_auto` is `true` only when the teammate let the agent send feedback without asking. `step_up` is the second factor that the teammate entered before Allow: `totp` for a code from the authenticator app, or `backup` for a backup code. It is `unknown` when Sequential could not read the factor. From 23 October 2026, for a teammate without two-factor authentication, it is `recent_sign_in`: the teammate signed in on this device in the last hour. Entries from before that day have `not_enrolled` for such a teammate. Entries from before 19 October 2026 have `totp_or_backup` for both kinds of code.
+- `oauth.consent_granted`: `client_id`, `redirect_host`, `project_id`, `grant_id`, `scopes`, `preset`, `role`, `feedback_auto` and `step_up`. `role` is the teammate's role in the organisation when they pressed the Allow button. `preset` is `default` when the connection can ask the judge (Full access, Read and ask, or Custom with "Ask the judge" ticked), and `no_ask` otherwise. `feedback_auto` is `true` only when the teammate let the agent send feedback without asking. `step_up` is the second factor that the teammate entered before Allow: `totp` for a code from the authenticator app, or `backup` for a backup code. It is `unknown` when Sequential could not read the factor. From 23 October 2026, for a teammate without two-factor authentication, it is `recent_sign_in`: the teammate signed in on this device in the last hour. Entries from before that day have `not_enrolled` for such a teammate. Entries from before 19 October 2026 have `totp_or_backup` for both kinds of code.
 - `oauth.grant_revoked`, `oauth.refresh_reuse_detected` and `oauth.revoked_by_client`: `project_id`, `kind`, `reason` and `client_id`. When the connected app ends only one of its access credentials, `oauth.revoked_by_client` also has `token_kind`.
 - These entries never hold the token itself.
 - `release.created` from a CI token: `token_id`, `project_id`, `version`, `environment` and `commit_sha`. From 10 November 2026, also `released_at`, `finding_ids`, `source` (`token`) and `previous`: the release as it was stored before, or null. The entry has no teammate as actor. From 13 November 2026, `previous` no longer holds the earlier title and notes. In their place it has `has_title` and `has_notes` (`true` or `false`), with `released_at`, `commit_sha`, `finding_ids`, `created_by` and `source` as before, and `retracted_at` and `retracted_by` when the release was retracted. Entries from before that day keep the texts.
@@ -380,8 +384,8 @@ The app does not show these values. Each entry stores them.
 - `organization.retention_cap_exempt_changed` and `project.retention_cap_exempt_changed`: `retention_cap_exempt` and `previous`, each `true` or `false`.
 - `dispatch_target.updated`: `project_id` and `enabled`. `dispatch_target.rotated`: `project_id` and `generation`. Neither holds the webhook address or the secret.
 - From a token, a case entry starts with "Sequential", for example "Sequential linked a fix to a finding."
-- `project.saved_view_created`, `project.saved_view_updated` and `project.saved_view_deleted`: `kind`, `name` and `project_id`, then `before` and `after`. `kind` is `filter`, `funnel`, `flow`, `retention` or `sessions`. `before` and `after` hold the name, the conditions or steps and the version, as raw JSON. A save has no `before` and a delete has no `after`. So the log keeps the conditions of a deleted item, including any values in them.
-- `project.saved_view_pinned_simple` and `project.saved_view_unpinned_simple`: `kind`, `name`, `project_id` and `previous_id`. `previous_id` is the id of the funnel that was on Simple view before. The entry has only its id, not its name.
+- `project.saved_view_created`, `project.saved_view_updated` and `project.saved_view_deleted`: `kind`, `name` and `project_id`, then `before` and `after`. For a save that changed nothing, `project.saved_view_updated` also has `unchanged: true`, and `before` and `after` hold the same name, conditions or steps and version. `kind` is `filter`, `funnel`, `flow`, `retention` or `sessions`. `before` and `after` hold the name, the conditions or steps and the version, as raw JSON. A save has no `before` and a delete has no `after`. So the log keeps the conditions of a deleted item, including any values in them.
+- `project.saved_view_pinned_simple` and `project.saved_view_unpinned_simple`: `kind`, `name`, `project_id` and `previous_id`. `previous_id` is the id of the funnel that was pinned to Brief for everyone before. The entry has only its id, not its name.
 
 See [Cases and fixes](/docs/findings).
 
@@ -460,7 +464,7 @@ How invitations work: [Sign-up and invitations](/docs/sign-up-and-invitations).
 
 4. Click **Show older entries** until you reach that time.
 
-5. To see which questions changed, open **Questions** and read **History**.
+5. To see which questions changed, open **Settings › Judge › Questions** and read **History**.
 
    Result: Each line names the version, when, the questions added, removed or reworded, and who changed it.
 

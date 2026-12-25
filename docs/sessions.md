@@ -1,6 +1,6 @@
 # Sessions and session ids
 
-> A session is all events with the same session id, plus the recording filed under that id. Your SDK sets the id. Replays, Evidence and Ask need it.
+> A session is all events with the same session id, plus the recording filed under that id. Your SDK sets the id. Replays, Problems › Judged sessions and Ask need it.
 
 > **In short**
 >
@@ -14,7 +14,7 @@
 
 A session is one visit, as your analytics SDK defines it. For example: a person opens your pricing page, starts a trial, invites a teammate and leaves. That is one session.
 
-Sequential groups events by the session id that each event carries. It files recordings under the same value. These features work per session and depend on the id: [Evidence](/docs/watch), Workbench › Sessions and Ask. Workbench › Sessions has one row per id. On the session page, What they did and The judge's reading also depend on it.
+Sequential groups events by the session id that each event carries. It files recordings under the same value. These features work per session and depend on the id: [Problems › Judged sessions](/docs/watch), Analyse › Sessions and Ask. Analyse › Sessions has one row per id. On the session page, Steps and AI reading also depend on it.
 
 Sequential judges a session one time only. Background judging needs a session id and at least 3 events that are not System events. The session also needs 30 minutes with no new event, and its last event in the past 7 days. All the conditions: [What a session needs to be judged](#what-a-session-needs-to-be-judged).
 
@@ -63,6 +63,14 @@ Your SDK decides when a session ends and a new id starts.
 | Mixpanel | The `$session_id` super property. If you do not register your own, the session uses the recorder's id. Then a tab that stays open all day is one session. |
 | An id that the recorder created | No idle limit. The id lasts as long as the tab. |
 
+### Why the session count can be higher than in other tools
+
+Another analytics tool can show fewer sessions for the same site and week. These rules of Sequential can make its count higher:
+
+- A session for each browser tab. With the Sequential SDK, each browser tab keeps its own session. A visitor who opens three products in new tabs has three sessions. A tool that joins the tabs of one visit counts one.
+- Sessions with one event count. For example, a visitor opens a page and closes it at once. The agent tool `get_overview` gives their number as `bounced_sessions`. The judge never reads them, because it needs at least 3 events that are not System events.
+- Sequential refuses only traffic that says that it is automated: a user agent of a bot, a crawler, a headless browser or a tool such as curl, a request from the crawler addresses of Facebook or Apple, and a request that is marked as a preview. Such a request gets 403 `Bot traffic not allowed`. A bot that looks like a normal browser is counted. Sequential has no other bot filter, no bot flag and no filter for sessions without interaction.
+
 ### Sampling and early stops
 
 Each browser tab has one sampling decision per session id. So in one tab, a session never has some pages kept and others dropped.
@@ -80,7 +88,7 @@ A recorded session can also stop early:
 
 ## Check your sessions
 
-1. In the rail, click **Workbench**.
+1. In the rail, click **Analyse**.
 
 2. Click **Sessions**.
 
@@ -96,8 +104,8 @@ Done when: the row reads "Ready", with a play mark. This means that a recording 
 >
 > If your own code forwards the events, do not change the session id. The events and the recording must use exactly the same id. When the ids differ:
 >
-> - In Workbench › Sessions, the Recording column of the events' session reads "None".
-> - On Evidence, its card reads "No recording".
+> - In Analyse › Sessions, the Recording column of the events' session reads "None".
+> - In Problems › Judged sessions, its card reads "No recording".
 > - The recording gets no row, because no event carries its id.
 >
 > Why the ids can differ: [Common problems](#common-problems).
@@ -108,18 +116,18 @@ Done when: the row reads "Ready", with a play mark. This means that a recording 
 |---|---|---|---|
 | "None" | Recording column | Sequential has no recording under that id, or the recording expired and Sequential removed its index. | — |
 | "Processing" | Recording column | A recording exists. A row that shows "Processing" is asked again near the time when the recording should be ready. | — |
-| "Expired" | Recording column | A recording exists. If Sequential has an index of its recording, and the session is older than the replay period of the project, the row shows "Expired". | — |
+| "Expired" | Recording column | The replay period that the recording was kept under has ended, so Sequential removed the recording. A row with no recording state also shows "Expired" when Sequential has an index of its recording and the session is older than the project's replay period. | — |
 | "Unplayable" | Recording column | A recording exists. "Unplayable" means that Sequential never received the full recording, so the player cannot play it. | — |
 | "Not known" | Recording column, with "Sequential did not send the state of this recording with the list. The player asks for it when you open the session." | A row shows this when it gets no state with the list. | — |
-| "No recording" | An Evidence card | On Evidence, a card shows the state of the recording in place of its moment. | — |
+| "No recording" | A session card in Problems › Judged sessions | In Problems › Judged sessions, a card shows the state of the recording in place of its moment. | — |
 | "Sequential has the recording of this session, but no event of the site or app carries its id. So this page has no session details and no judge’s reading for it." | The session page, above the player | The ids do not match. Its session page still plays the recording. | — |
 | "This session is not here." | The session page | Shown only when Sequential has no events and no recording for the id. | — |
 
 The sessions of each page get their state with the page. If the read of the states fails or takes too long, a row gets no state. A row also gets none when Sequential finds no part of the recording near the dates of the list.
 
-In Evidence, Workbench › Sessions and on a person's page, the app then asks Sequential for the state of such a row, and the row changes when the answer comes. Ask results and the sample sessions of a case get their state with the answer.
+In Problems › Judged sessions, Analyse › Sessions and on a person's page, the app then asks Sequential for the state of such a row, and the row changes when the answer comes. Ask results and the sample sessions of a case get their state with the answer.
 
-### What a row on Workbench › Sessions shows
+### What a row in Analyse › Sessions shows
 
 For the columns, see [Find and replay sessions](/docs/sessions-and-replay). The list shows no session id.
 
@@ -127,23 +135,23 @@ The time, the Duration and the Pages of a row count only the events in your wind
 
 ### More checks in a replay
 
-1. To see the events of a session in Workbench › Events, open the full page of the session.
+1. To see the events of a session in Analyse › Events, open the full page of the session.
 2. Click **All events of this session**.
 3. Look at the address of the full page. It is `/sessions/` and then the session id.
-4. Check What they did under the player. For a session with a recording, it lists the events that your SDK sent from 5 minutes before the recording starts to 5 minutes after it ends. It shows at most the first 2,000. For a session without a recording, the list comes from search: the newest 1,000 events of the session in the last 30 days, at most.
+4. Check Steps under the player. For a session with a recording, it lists the events that your SDK sent from 5 minutes before the recording starts to 5 minutes after it ends. It shows at most the first 2,000. For a session without a recording, the list comes from search: the newest 1,000 events of the session in the last 30 days, at most.
 
 ## Events without a session
 
-If an event arrives with no session id, Sequential stores it with an empty id. The event still counts as an event on Workbench › Events, Funnels, Flows and Retention, and on People. But the empty id is never a session:
+If an event arrives with no session id, Sequential stores it with an empty id. The event still counts as an event in Analyse › Events, Funnels, Flows and Retention, and on People. But the empty id is never a session:
 
 | Effect | What happens |
 |---|---|
-| Not in the list | Evidence, Workbench › Sessions and the agent tool `list_sessions` never show a row for it. |
-| Not counted as a session | The visits column on People, such as "Visits, 7 days", and the Sessions column on Workbench › Accounts do not count it. |
+| Not in the list | Problems › Judged sessions, Analyse › Sessions and the agent tool `list_sessions` never show a row for it. |
+| Not counted as a session | The visits column on People, such as "Visits, 7 days", and the Sessions column in People › Accounts do not count it. |
 | No replay link | Sequential cannot match it to a recording. |
-| Never judged | Evidence, Ask and background judging skip it. |
+| Never judged | Problems › Judged sessions, Ask and background judging skip it. |
 
-To find these events, open Workbench › Events and filter on Session id with "is not set (not in a session)".
+To find these events, open Analyse › Events and filter on Session id with "is not set (not in a session)".
 
 ### Why an event has no session id
 
@@ -155,7 +163,7 @@ An Amplitude `session_id` of -1 is not an event without a session: see the FAQ.
 
 ## What a session needs to be judged
 
-Background judging is the source of the judgments on Evidence. It picks up a session only if all these conditions are true:
+Background judging is the source of the judgments in Problems › Judged sessions. It picks up a session only if all these conditions are true:
 
 - It has a session id.
 - It has at least 3 events that are not System events.
@@ -165,7 +173,7 @@ Background judging is the source of the judgments on Evidence. It picks up a ses
 
 If more events arrive later under the same id, Sequential does not add them to the judgment. This is important for ids that last a long time, such as the recorder's own id.
 
-Background judging is on by default. Owners and admins turn it off or on under Settings › Recording & data › Judging, with "Judge new sessions automatically" ([Evidence: the sessions worth a look](/docs/watch)).
+Background judging is on by default. Owners and admins turn it off or on under Settings › Recording & data › Judging, with "Judge new sessions automatically" ([Problems › Judged sessions: the sessions worth a look](/docs/watch)).
 
 ### When the judgment arrives
 
@@ -198,7 +206,7 @@ For other problems, see [Troubleshooting](/docs/troubleshooting).
 
 ## Limits
 
-- Workbench › Sessions loads 50 sessions at a time. Evidence also loads 50 at a time ([Find and replay sessions](/docs/sessions-and-replay#limits)).
+- Analyse › Sessions loads 50 sessions at a time. Problems › Judged sessions also loads 50 at a time ([Find and replay sessions](/docs/sessions-and-replay#limits)).
 - Ask reads at most 2,000 sessions. It takes the newest 2,000 of the last 7 days, and ignores the rest.
 
 ## FAQ
@@ -210,7 +218,7 @@ Some sessions have 3 or more events, but fewer than 3 that are not System events
 ### What do Ask and the judge's reading need?
 
 - Ask looks only at sessions with a session id and at least 3 events of any kind. Of those in the last 7 days, it takes the newest 2,000.
-- The judge's reading on the session page shows the judgment from background judging. It does not need a recording. For a session with fewer than 3 events, it says "The judge reads sessions with 3 events or more." Before the judge reads a session, it says "This one has no reading yet."
+- AI reading on the session page shows the judgment from background judging. It does not need a recording. For a session with fewer than 3 events, it says "The judge reads sessions with 3 events or more." Before the judge reads a session, it says "This one has no reading yet."
 
 More: [Judgments](/docs/judgments).
 
@@ -237,11 +245,11 @@ More about Mixpanel: [Mixpanel](/docs/mixpanel).
 
 Amplitude uses a `session_id` of -1 to mark events outside a session. Sequential does not treat these events as events without a session. It stores -1 like any other id.
 
-- All such events, from all users, form one session in Workbench › Sessions, with the session id -1.
+- All such events, from all users, form one session in Analyse › Sessions, with the session id -1.
 - Unlike events without a session id, this is a session. Sequential can judge it, and Ask can return it.
 - If you send Amplitude events yourself, do not send `session_id` at all. Do not send -1.
 
-To check your site, look for the session -1. In Workbench › Events, add the filter Session id is `-1`.
+To check your site, look for the session -1. In Analyse › Events, add the filter Session id is `-1`.
 
 ## Related pages
 

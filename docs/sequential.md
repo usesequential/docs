@@ -27,12 +27,15 @@ Paste it once into your site's `<head>`. In a single-page app, add it once, to t
 <!-- Sequential · analytics and session replay -->
 <script>
 (function(w){if(w.sequential)return;var q=[],s=w.sequential={_q:q},
+x=w.__sq_err={e:[]},h=x.h=function(v){if(x.e.length<20&&!o())x.e.push([Date.now(),v])},
+o=function(){try{if(w.localStorage.getItem('__sq_opt')=='1')return 1}catch(e){}if(w.__lxReplayOptedOut)return 1;try{if(w.document.querySelector('script[data-opt-out]'))return 1}catch(e){}for(var i=q.length;i--;){if(q[i][0]=='optIn')return 0;if(q[i][0]=='optOut')return 1}return 0},
 m=['capture','identify','account','register','unregister','reset','optOut','optIn','captureException'];
 for(var i=0;i<m.length;i++)(function(n){s[n]=function(){q.push([n,arguments])}})(m[i]);
+if(w.addEventListener){w.addEventListener('error',h);w.addEventListener('unhandledrejection',h)}
 s.flush=function(){q.push(['flush',arguments]);return typeof Promise=='function'?Promise.resolve():{then:function(f){if(f)f()}}}})(window);
 </script>
 <!-- Optional: add data-release="<your app version>" to the tag below to put the build on every event. -->
-<script async src="https://cdn.usesequential.com/sdk/sequential/v1/sequential.js"
+<script async src="https://cdn.usesequential.com/sdk/sequential/v1/sequential.min.js"
         data-key="YOUR_SEQUENTIAL_INGEST_KEY"
         data-api="https://api.usesequential.com"></script>
 ```
@@ -80,7 +83,7 @@ If the person has no Sequential key yet, create a trial for them. Do not leave a
 
 3. Look for requests to the API URL (`data-api`) that answer 2xx.
 
-Done when: In Sequential, step 3 of the project setup says "It works" when the first event arrives. Then your source's line on Settings › Setup says "receiving". The first event can take up to about a minute to appear.
+Done when: In Sequential, step 3 of the project setup says "It works" once what your source sent shows in Sequential. Then your source's line on Settings › Setup says "receiving". The first event can take up to about a minute to appear.
 
 ### If it does not work
 
@@ -126,18 +129,21 @@ Paste this code into the tag. It sets `window.sequentialConfig` with your key an
 <script>
 window.sequentialConfig = { key: 'YOUR_SEQUENTIAL_INGEST_KEY', api: 'https://api.usesequential.com' };
 (function(w){if(w.sequential)return;var q=[],s=w.sequential={_q:q},
+x=w.__sq_err={e:[]},h=x.h=function(v){if(x.e.length<20&&!o())x.e.push([Date.now(),v])},
+o=function(){try{if(w.localStorage.getItem('__sq_opt')=='1')return 1}catch(e){}if(w.__lxReplayOptedOut)return 1;try{if(w.document.querySelector('script[data-opt-out]'))return 1}catch(e){}for(var i=q.length;i--;){if(q[i][0]=='optIn')return 0;if(q[i][0]=='optOut')return 1}return 0},
 m=['capture','identify','account','register','unregister','reset','optOut','optIn','captureException'];
 for(var i=0;i<m.length;i++)(function(n){s[n]=function(){q.push([n,arguments])}})(m[i]);
+if(w.addEventListener){w.addEventListener('error',h);w.addEventListener('unhandledrejection',h)}
 s.flush=function(){q.push(['flush',arguments]);return typeof Promise=='function'?Promise.resolve():{then:function(f){if(f)f()}}}})(window);
 </script>
-<script async src="https://cdn.usesequential.com/sdk/sequential/v1/sequential.js"></script>
+<script async src="https://cdn.usesequential.com/sdk/sequential/v1/sequential.min.js"></script>
 ```
 
-Fire the tag once per page, on every page. For consent, fire it only after consent.
+Fire the tag once per page, on every page. A Custom HTML tag gives the SDK its settings in `window.sequentialConfig`, and that has no `data-opt-out`. So the SDK cannot wait for consent by itself: enforce consent in Google Tag Manager, and fire the tag only after the visitor agrees. See [Fire the tag only after consent](https://github.com/usesequential/examples/tree/main/google-tag-manager#fire-the-tag-only-after-consent).
 
 ### Tag template for Google Tag Manager
 
-Sequential’s template was submitted for review to Google’s Community Template Gallery on 18 October 2026. Until Google accepts it, import it by hand from [usesequential/gtm-template](https://github.com/usesequential/gtm-template). Its README lists the fields, the import steps and consent.
+Sequential’s template is in Google’s Community Template Gallery as "Sequential - analytics and session replay". To add it, in Google Tag Manager click **Templates**, then **Search Gallery** in the **Tag Templates** section, and search for Sequential. Click the template, then **Add to workspace**, and **Add** after you review its permissions. You can also import it by hand from [usesequential/gtm-template](https://github.com/usesequential/gtm-template). Its README lists the fields, the import steps and consent.
 
 The template:
 
@@ -198,7 +204,7 @@ This tag replaces both. When moving an app over:
 | `sequential.account(id, traits)` | Sets the account, such as a company or a workspace, that the person acts for. After the call, every event carries the account id. Accounts lists the account. FAQ: [ids and traits](#what-ids-and-traits-does-sequential-account-accept), [calls before the script loads](#why-does-sequential-account-fail-before-the-script-loads). |
 | `sequential.reset()` | Starts a new anonymous id and forgets the account. It also removes the properties that you added with `register()`, so call `register()` again after it. Call `reset()` on sign-out. |
 | `sequential.captureException(error, props)` | Records an error. Uncaught errors are not captured automatically, so call it where your app handles errors. |
-| `sequential.flush()` | Sends what is queued now and returns a promise. |
+| `sequential.flush()` | Tries to send what is queued now, and returns a promise. The promise resolves also when the events did not arrive, so it does not prove that Sequential has them. |
 | `sequential.optOut()`, `sequential.optIn()` | See [Consent](#consent). |
 
 For an app with a build step, the same SDK is also an npm package with types: see [Install the browser SDK with npm](/docs/browser-npm). With the script tag, in a TypeScript app, read it through `window` with a narrow local type rather than adding a global declaration file.
@@ -229,6 +235,8 @@ Each `$pageview` has `$nav`, which tells how the page was reached:
 
 The `load` page view also has `$load_type`: `navigate`, `reload`, `back_forward`, `prerender` or `unknown`.
 
+From 16 December 2026, in the snippet from the CDN, and from version 1.2.1 of `@usesequential/browser`, the page view that a move back or forward through the browser's history makes also has `$nav_dir` in Chromium-based browsers, which Sequential recognises by two features, not by the user agent: `back` or `forward`, or empty when the browser does not say which. With a direction, it also has `$nav_user`: `true` when the person used the browser's Back or Forward, and `false` when the page's own script moved through the history, for example `history.back()`. This page view is `pop`, also when your router answers the move with `replaceState`; when the router answers it with `pushState`, it is `push`, with the same `$nav_dir` and `$nav_user`. Every other page view, and every page view in Safari, in any browser on iOS or in Firefox, has neither. Version 1.2.0 of the snippet, served from 14 December 2026, 20:48 UTC, until 1.2.1 replaced it on 16 December 2026 at about 10:00 UTC, also sent them in other browsers that have the Navigation API, among them Safari and the browsers on iOS, where they could be wrong. 1.2.1 was also served for about 30 minutes on 15 December 2026, from about 20:55 to 21:25 UTC. Pages that had already loaded a version kept sending what it sends until they were reloaded. Each event's `$lib_version` says which version sent it.
+
 ## Rage clicks and dead clicks
 
 The SDK also finds clicks that get no response, and sends them as `$rageclick` and `$deadclick` events. Sequential stores them as rage clicks and dead clicks, the same as these events from other SDKs, and [Cases](/docs/findings) use them. `data-autocapture="false"` turns off both.
@@ -258,7 +266,7 @@ Dead clicks:
 
 For both: the SDK counts only clicks with the main mouse button and no modifier key (Ctrl, Cmd, Shift or Alt). Both need `MutationObserver` in the browser. Without it, the SDK sends neither.
 
-Clicks that a script makes: from 18 November 2026, the SDK records a click that a script makes (`el.click()` or `dispatchEvent`) only while the person acts: while the page has user activation, or for 1 second after the person's own tap, pointer release or key press. So a tap that the page sends again as its own click, for example with FastClick, is recorded. A script that clicks on a timer from page load is not: no `$click` and no dead click. The SDK also sends at most 5 `$click` events for one element in one second. Sequential knows the element by its selector. This limit does not apply to rage clicks and dead clicks.
+Clicks that a script makes (`el.click()` or `dispatchEvent`): from 23 November 2026, in the snippet from the CDN, and from version 1.0.6 of `@usesequential/browser` (24 November 2026), the SDK records such a click only when it forwards the person's own tap, pointer release or key press: on the element that the person touched or on an element that contains it, within 1 second, and once for each press. The SDK notes the press before the handlers on the page's elements run. So a key or tap handler that clicks an element with `role="button"` at once is recorded. When the person's own click comes first, it uses the press, and a script's click after it is not recorded. A tap that a library such as FastClick forwards from a `<label>` to its form control sends no click. A script that clicks on a timer, or in a loop while the person scrolls, is not recorded: no `$click` and no dead click. Before, from 18 November 2026 (versions 1.0.4 and 1.0.5), the SDK recorded any click that a script made while the page had user activation or for 1 second after the person's last tap, so a loop on the page could send many clicks while the person scrolled. The SDK also sends at most 5 `$click` events for one element in one second. Sequential knows the element by its selector. This limit does not apply to rage clicks and dead clicks.
 
 The Rage clicks signal of the default [rubric](/docs/rubric) also works with this SDK: the judge reads repeated clicks in the session’s events. The replay player also marks the rage clicks and dead clicks that it finds in the recording.
 
@@ -266,7 +274,24 @@ The Rage clicks signal of the default [rubric](/docs/rubric) also works with thi
 
 For a site that waits for consent, add `data-opt-out` to the tag: every person starts opted out, until your consent banner calls `sequential.optIn()`. The attribute is a default, not a stored choice. Because of the inline script, both calls work before the SDK has loaded.
 
+```js
+// Call this when the visitor agrees, and on each page where they have already agreed.
+function startSequential(user) {
+  sequential.optIn(); // always first
+  if (user && user.id) { // the person who is signed in to your site: use the field that holds their id
+    sequential.identify(String(user.id));
+    if (user.companyId) sequential.account(user.companyId); // only if you use accounts
+  }
+}
+```
+
+With `data-opt-out` or `optOut: true`, `identify()`, `account()` and `capture()` do nothing before the visitor agrees, and the SDK does not send these calls later. So call `identify()` and `account()` after `optIn()`. Without that, a signed-in visitor who agrees stays anonymous. The same calls again on the next page send nothing new. Call `sequential.reset()` when a person signs out. Without it, the next visitor in that browser counts as that person until `identify()` names somebody else, and stays in that person’s account until `account()` names another one.
+
+With the SDK, you do not need the recorder tag (`/rec/recorder.js/…`): the SDK loads the recorder itself when Record sessions is on and the project has a live replay key, and with `data-opt-out` only after `sequential.optIn()`. If a page has both tags and uses `data-opt-out`, put the SDK tag first, and add `data-opt-out` to the recorder tag too. Then the recorder waits for `sequential.optIn()`, whatever the order of the tags and however late the SDK tag loads. Without the SDK, `sequentialReplay.optIn()` releases the recorder tag’s `data-opt-out`: see [With PostHog, Mixpanel, Amplitude or Pendo](/docs/privacy-overview#with-posthog-mixpanel-amplitude-or-pendo).
+
 `sequential.optOut()` stops analytics and session replay. Before opt-in, and while a person is opted out, the SDK stores no id and no session value: no anonymous id, no session id and no cookie.
+
+Load the SDK only once per page. When a page loads it twice, for example with the script tag and the npm package, `optOut()` on one copy may not stop the other: it can go on sending until the next page load.
 
 For the context cookie (`__sq_ctx`), see [When does the SDK write the context cookie?](#when-does-the-sdk-write-the-context-cookie).
 
@@ -286,12 +311,16 @@ If the recorder has started, `optOut()` stops it for the rest of that page load,
 |---|---|
 | Page URLs, in the browser | Before sending, the SDK drops the `#fragment` and any `user:pass@` credentials, redacts values that look like JWTs, `Bearer` / `Basic` credentials, emails or card numbers, and caps the URL at 512 characters. Other query values, such as an opaque `token=abc123`, are sent as they are. |
 | Page URLs, at Sequential | Before anything is stored, Sequential replaces an email address, a JWT, a credential or a card number with `[redacted]`, and a secret with `[token]`. From 18 November 2026, other query values are kept, unless the project turns on **Remove query values**: then every query value is replaced with `[redacted]` unless it is a marketing-attribution parameter (`utm_*`, `gclid`, `fbclid` and similar). The same rule applies to every source; see [What Sequential keeps from page URLs](/docs/url-policy). So do not treat URLs as a place where secrets are safe from Sequential: some reach its servers, and are only discarded there. |
-| Clicks and form submits | Autocapture records clicks on interactive elements and form submits, never what anyone types. Click text is redacted with the same rules as replay DevTools, which catch JWTs, `Bearer` / `Basic` credentials, emails and card numbers. A JWT written straight after a letter, digit, `_` or `-` can slip through. |
+| Clicks and form submits | Autocapture records clicks on interactive elements and form submits, never what anyone types. Click text is redacted with the same rules as replay DevTools, which catch JWTs, `Bearer` / `Basic` credentials, emails in their usual form and card numbers. A JWT written straight after a letter, digit, `_` or `-` can slip through. |
+| SDK name and version | From 14 December 2026, in the snippet from the CDN, and from version 1.1.1 of `@usesequential/browser`, each request that sends events carries the SDK's name and version, such as `sequential-js` and `1.1.1`. Sequential stores them on each of those events as `$lib` and `$lib_version`, the keys PostHog's SDKs use, so that it can tell which versions are in use. They depend only on the version of the SDK, never on the visitor. An older copy sends neither. If page code sets `$lib` or `$lib_version` on an event, Sequential drops it. |
+| Element ids | From 19 November 2026, in the snippet from the CDN, and from version 1.0.4 of `@usesequential/browser`, the SDK sends an element id only when it has only letters, digits, `_` and `-`, and at most 128 characters. This applies to `$el_id`, to the `form` of a form submit, and to the ids in each selector. The SDK does not send other ids, for example an id with a space, a dot or a `:`, such as the `:r1:` ids that React makes. The selector then continues past that element. An id such as `order-48213` or `jane-doe` has only the allowed characters, so the SDK sends it. Do not put names or other personal data in ids, or mark the element `data-sq-private`. From 18 November 2026, Sequential also applies this rule to clicks from older copies of the SDK: it replaces such an id at the start of a selector with `#…`, and removes it from `$el_id` and `form`. Because the selector of such an element changes, a rage-click or dead-click case on it can start again once, as a new case. |
+| On-screen messages | Off for a project until Sequential turns it on for that project. From 19 November 2026, in the snippet from the CDN, and from version 1.0.4 of `@usesequential/browser`, when the page shows an alert, a status message or an error next to a field, the SDK sends a `$ui_message` event. From 25 December 2026, in the snippet from the CDN, and from version 1.2.5 of `@usesequential/browser`, it also sends one for a refused input: when a person presses the submit button or Enter and the browser stops the form because of a field, and when, in the 3 seconds after a click, Enter or a form submit, the page marks a field as invalid without a message or a short refusal appears near a field. A field that the page marks later, for example while the person is still typing, gives no event. The SDK does not look at a masked field. Several fields that are refused at once give one event, and a new attempt can give a new one. Do not read the number as an exact count of refusals. The SDK matches the text in the browser against a fixed list of kinds, such as `already_exists` or `payment`, and sends only the kind (`$msg_class`), the type of message (`$msg_kind`), the tone, the length (`short`, `medium` or `long`), what came just before it (`click`, `submit`, `load` or `route`) and a selector of the place near it. It never sends the text. At most 10 for each page view and 30 a minute. |
 | Marked elements | Anything inside an element marked `data-sq-mask` contributes no text. `data-sq-private` on an element or an ancestor goes further: the click is still recorded, but with no text, no `data-*` values and no element id, and its selector has no ids. |
 | Account UI and the signed-in person | From 10 October 2026, the SDK also leaves out a click's text and `data-*` values by default when the element or one of its 3 nearest ancestors is account UI, or when the text names the signed-in person. To turn this off, add `data-identity-text="off"` to the script tag. See [Which elements count as account UI?](#which-elements-count-as-account-ui) |
 | Before the settings load | Autocapture waits until the project’s settings have loaded and stays off if it cannot load them, so nothing is captured before the redaction rules arrive. |
-| Private browsing | In private browsing, or where the site blocks storage, the SDK cannot keep its ids across page loads. Each page view then counts as a new person, and those events carry `$ephemeral_id: true`. |
+| Blocked storage | Where the browser blocks both storage and cookies, for example in some private windows, the SDK cannot keep its ids across page loads. Each page load then counts as a new person until your app identifies them, and those events carry `$ephemeral_id: true`. |
 | The context cookie | While the SDK records, it writes the first-party cookie `__sq_ctx` on your domain. It holds the person’s id (the anonymous id, or the user id after a reload of an identified person) and the session id, so that your own backend can put its events in the same session with the [backend SDK](/docs/backend-sdk). It is an analytics cookie, so list it with your analytics cookies. See [When does the SDK write the context cookie?](#when-does-the-sdk-write-the-context-cookie) |
+| The visitor cookie | The SDK keeps the visitor's anonymous id in a first-party cookie named `__sq_id_` and a code for your project, on your site's own domain, so that your subdomains share one visitor. It is an analytics cookie, so list it with your analytics cookies. See [The visitor cookie](#the-visitor-cookie). |
 
 ## What is supported
 
@@ -364,6 +393,20 @@ From 26 October 2026, a click also carries `$el_label`, the `aria-label` of the 
 ### When does the SDK write the context cookie?
 
 The SDK writes the context cookie (`__sq_ctx`) only after the project’s settings have loaded, and never while the person is opted out. `optOut()` clears it. `reset()` clears it and writes the new anonymous id and session. `optIn()` writes it again. It lasts 30 minutes, and the SDK writes it again while the session continues. It has `Path=/`, `SameSite=Lax` and, on https, `Secure`. It does not have `HttpOnly`. Without `data-context-cookie-domain`, only the page’s host gets it.
+
+## The visitor cookie
+
+From 11 December 2026, the Sequential SDK keeps the visitor's anonymous id in a first-party cookie on your site's own domain, such as `shop.com` for pages on `www.shop.com` and `app.shop.com`. A visitor who moves between your subdomains then keeps one id and counts as one person, before your app identifies them. Websites on different domains, such as `shop.com` and `shop.de`, still have separate ids: a person who visits both counts as two unless your app identifies them on each.
+
+- Its name is `__sq_id_` followed by an 8-character code for your project. Each project has its own cookie, so two projects on one domain never share an id. To see your project's name, open your site, then your browser's developer tools › Application (Storage in Firefox) › Cookies.
+- It holds only the anonymous id, never the value that you pass to `identify()`. The identified value stays in `localStorage` on each host, as before. Once your app identifies the person on one subdomain, their visits on your other subdomains belong to that person too.
+- The anonymous visitor id is replaced 13 months after it was created, in the cookie and in `localStorage`. A later visit does not extend it. After that, the visitor gets a new anonymous id and counts as a new person until your app identifies them. Safari keeps a cookie that a script writes for up to 7 days.
+- It has `Path=/`, `SameSite=Lax` and, on https, `Secure`. It does not have `HttpOnly`, because the SDK reads it in the browser.
+- Every subdomain of that domain receives the cookie with each request to it, also a subdomain that another company hosts for you, such as a help center, and scripts on those subdomains can read it.
+- The SDK sets it on the shortest part of the host name that the browser accepts. Browsers refuse a shared suffix, such as `vercel.app` or `github.io`, so on `myapp.vercel.app` the cookie stays on `myapp.vercel.app`. On an IP address, `localhost` or a host name with no dot, the SDK sets no cookie, and the id stays on that host.
+- To choose the domain yourself, add `data-cookie-domain="shop.com"` to the script tag. If the value is not a domain, the SDK writes `[sequential] data-cookie-domain is not a domain; it is not used.` to the browser console and chooses the domain itself. To keep the id on each host only, add `data-cookie="off"`. With Google Tag Manager, set `cookie: false` (or `cookieDomain`) in `window.sequentialConfig`, before the tag that loads the SDK.
+- If a host's own anonymous id and the cookie's differ, the SDK keeps the newer of the two, on that host and in the cookie, and links the older one to it. From 14 December 2026, the visits under both ids then count as one person. An older id that already belongs to a person that your app identified stays with that person. A host where your app already identified the person keeps the identified value.
+- A new ingest key gives the cookie a new name. Visitors keep their ids, unless their first page after the change is on a subdomain that they had not visited before.
 
 ## Next steps
 

@@ -81,7 +81,7 @@ To try a failed export again, start a new export with the same days and the same
 
 > **Sequential removes nothing from an export**
 >
-> An export holds the values as Sequential stores them. This includes user ids, account ids, full IP addresses, page URLs, element selectors, and the event, visitor and account properties that your app sent. If your app sends emails or names as ids or properties, the files hold them. Sequential does not hide names, emails or phone numbers in an export. Treat the files as personal data. For what Sequential removes when it receives data, see [Privacy at a glance](/docs/privacy-overview#what-sequential-removes-automatically).
+> An export holds the values as Sequential stores them. This includes user ids, account ids, IP addresses (in full, unless the project shortens or drops them), page URLs, element selectors, and the event, visitor and account properties that your app sent. If your app sends emails or names as ids or properties, the files hold them. Sequential does not hide names, emails or phone numbers in an export. Treat the files as personal data. For what Sequential removes when it receives data, see [Privacy at a glance](/docs/privacy-overview#what-sequential-removes-automatically).
 
 1. In **Exports of the last 30 days**, find an export that shows Ready.
 
@@ -129,6 +129,7 @@ The events files have these columns, in this order:
 - `visitor_props_s`, `visitor_props_n`, `visitor_props_b`, `visitor_props_dt`
 - `account_props_s`, `account_props_n`, `account_props_b`, `account_props_dt`
 - `ingested_at`: the time when Sequential stored the event
+- From 7 January 2027, at the end: `user_agent`, `page_lang`, `browser_lang`, `form_factor`, `viewport_bucket` and `inapp` (1 when the page opened inside a social app, else 0). They are empty, and `inapp` is 0, for events that Sequential stored before that date or while User agent and browser facts was off.
 
 The columns that end in `_s`, `_n`, `_b` and `_dt` hold the text, number, true or false, and date properties. The files have no project column: manifest.json names the project.
 
@@ -161,6 +162,16 @@ CSV:
 - An empty cell is `null` or empty text. To tell them apart, use NDJSON.
 - A property column is one cell with a JSON object as text, for example `{"plan":"pro"}`. True or false properties are `true` or `false`. Date properties are ISO text.
 - A text cell that starts with `=`, `+`, `-`, `@`, a tab or a carriage return gets a `'` in front of it. This stops a spreadsheet from running the cell as a formula. Number, time and property cells do not change. NDJSON files do not change.
+
+## Schema changes of the warehouse export
+
+The warehouse export writes one Parquet file for each project and hour to your own bucket. Sequential adds a column only at the end of the file. It never renames, moves or removes a column. Each change adds 1 to the file's `export_schema_version`, and this section announces the change before it applies.
+
+| Version | From | What changes |
+|---|---|---|
+| 2 | 7 January 2027 | Six columns after `export_schema_version`: `user_agent`, `page_lang`, `browser_lang`, `form_factor` and `viewport_bucket` (text), and `inapp` (a whole number, 0 or 1). A file then has 42 columns. The six are empty, and `inapp` is 0, for events that Sequential stored before that date or while User agent and browser facts was off. After the change, the files of an organisation stay on version 2. |
+
+If your loader needs the same columns in the file and in the table, add the six columns to your table before 7 January 2027. For example, the COPY command of Amazon Redshift refuses a file that has more columns than the table: run `ALTER TABLE … ADD COLUMN` for each of the six first.
 
 ## How long Sequential keeps exports
 
@@ -386,7 +397,7 @@ Each answer that asks you to wait has the header `Retry-After`, in seconds. Some
 
 ### What is not in an export?
 
-An export holds only events and sessions. It does not hold the People list, the accounts list of Workbench › Accounts, cases, session recordings, heatmap data or AI judgments. The events and sessions files hold the user ids, the account ids and the properties that those lists show.
+An export holds only events and sessions. It does not hold the People list, the accounts list of People › Accounts, cases, session recordings, heatmap data or AI judgments. The events and sessions files hold the user ids, the account ids and the properties that those lists show.
 
 ### Which sessions does an export hold?
 

@@ -1,6 +1,6 @@
 # Add session replay to a website
 
-> The Sequential SDK records session replays and sends events, with one key. Next to another analytics SDK, the recorder on its own adds replay only.
+> The Sequential SDK records session replays and sends events, with one key. Next to PostHog, Amplitude, Mixpanel or Pendo, the recorder on its own adds replay only.
 
 > **At a glance**
 >
@@ -8,7 +8,7 @@
 > - **Default:** Strict masking. It masks every input and all text.
 > - **You get:** Session replays. With the recorder on its own, the other analytics SDK’s events show on the replay timeline.
 > - **Know this:** Settings › Recording & data, not code, controls what is recorded, the masking level and DevTools.
-> - **Know this:** In a normal browser, look for requests to the API URL that answer 2xx. Setup step 3 says "It works" when the first event arrives (up to about a minute).
+> - **Know this:** In a normal browser, look for requests to the API URL that answer 2xx. On the Replay only tab, setup step 3 says "It works" once Sequential stores a recording.
 
 ## Install
 
@@ -17,7 +17,8 @@ Choose the tag for your site.
 | Your site | Use | Key |
 |---|---|---|
 | No analytics SDK yet | The Sequential SDK | The Sequential ingest key (`sq_sequential_…`): one key for events and replay. A trial key works only with the Sequential SDK. |
-| Sends events with PostHog, Amplitude, Mixpanel, Pendo or Smartlook | The recorder on its own (`/rec/recorder.js`), for replay only | The replay ingest key (`sq_replay_…`): the Session replay key on Settings › Setup. A trial does not give this key: claim the trial first. |
+| Sends events with PostHog, Amplitude, Mixpanel or Pendo | The recorder on its own (`/rec/recorder.js`), for replay only | The replay ingest key (`sq_replay_…`): the Session replay key on Settings › Setup. A trial does not give this key: claim the trial first. |
+| Sends events with Smartlook | No recorder tag: Sequential’s script for Smartlook starts the recorder. See [Smartlook session replay](/docs/smartlook#session-replay). | The replay ingest key (`sq_replay_…`) must be live. |
 
 ### For coding agents
 
@@ -25,7 +26,7 @@ Choose the tag for your site.
 - The recording settings in Settings › Recording & data: There is no client-side option for any of these, so do not invent one.
 - DevTools: Sequential applies the project’s current settings to every upload on the server, whatever the page sends, so there is nothing to configure in code. Do not add client-side options for it.
 
-Variants (tabs on the page; each is written out below): Install: the Sequential SDK · Replay only, next to another analytics SDK
+Variants (tabs on the page; each is written out below): Install: the Sequential SDK · Replay only, next to PostHog, Amplitude, Mixpanel or Pendo
 
 ### Install: the Sequential SDK
 
@@ -35,12 +36,15 @@ Paste the code once into your site's `<head>`. In a single-page app, add it once
 <!-- Sequential · analytics and session replay -->
 <script>
 (function(w){if(w.sequential)return;var q=[],s=w.sequential={_q:q},
+x=w.__sq_err={e:[]},h=x.h=function(v){if(x.e.length<20&&!o())x.e.push([Date.now(),v])},
+o=function(){try{if(w.localStorage.getItem('__sq_opt')=='1')return 1}catch(e){}if(w.__lxReplayOptedOut)return 1;try{if(w.document.querySelector('script[data-opt-out]'))return 1}catch(e){}for(var i=q.length;i--;){if(q[i][0]=='optIn')return 0;if(q[i][0]=='optOut')return 1}return 0},
 m=['capture','identify','account','register','unregister','reset','optOut','optIn','captureException'];
 for(var i=0;i<m.length;i++)(function(n){s[n]=function(){q.push([n,arguments])}})(m[i]);
+if(w.addEventListener){w.addEventListener('error',h);w.addEventListener('unhandledrejection',h)}
 s.flush=function(){q.push(['flush',arguments]);return typeof Promise=='function'?Promise.resolve():{then:function(f){if(f)f()}}}})(window);
 </script>
 <!-- Optional: add data-release="<your app version>" to the tag below to put the build on every event. -->
-<script async src="https://cdn.usesequential.com/sdk/sequential/v1/sequential.js"
+<script async src="https://cdn.usesequential.com/sdk/sequential/v1/sequential.min.js"
         data-key="YOUR_SEQUENTIAL_INGEST_KEY"
         data-api="https://api.usesequential.com"></script>
 ```
@@ -51,9 +55,9 @@ For Google Tag Manager, see [A Custom HTML tag in Google Tag Manager](/docs/sequ
 
 The options, the opt-out and the Content-Security-Policy of the SDK are on [Sequential SDK](/docs/sequential).
 
-### Replay only, next to another analytics SDK
+### Replay only, next to PostHog, Amplitude, Mixpanel or Pendo
 
-Use the recorder on its own only if the site already sends events with PostHog, Amplitude, Mixpanel, Pendo or Smartlook, and you want to add replay only.
+Use the recorder on its own only if the site already sends events with PostHog, Amplitude, Mixpanel or Pendo, and you want to add replay only. With Smartlook, Sequential’s script already starts the recorder: see [Smartlook session replay](/docs/smartlook#session-replay).
 
 Add this to every page you want to replay, in the `<head>` or before `</body>`. In a single-page app, add it once, to the HTML shell (`index.html`, `app.html`, the root layout). It keeps recording across client-side navigation.
 
@@ -61,7 +65,9 @@ Add this to every page you want to replay, in the `<head>` or before `</body>`. 
 <script src="https://api.usesequential.com/rec/recorder.js/YOUR_REPLAY_INGEST_KEY"></script>
 ```
 
-It works from a tag manager too: a Custom HTML tag on All Pages. Every key works with one source only. The Sequential ingest key and an analytics SDK’s key do not work in the recorder’s tag.
+It works from a tag manager too: a Custom HTML tag on All Pages. If your site asks for consent and the tag manager drops `data-*` attributes, as Google Tag Manager’s Custom HTML tag does by default, fire the tag only after the visitor consents instead of on All Pages. Every key works with one source only. The Sequential ingest key and an analytics SDK’s key do not work in the recorder’s tag.
+
+Sequential’s recorder does not read the opt-outs of PostHog, Amplitude, Mixpanel or Pendo. Use its own opt-out: see [With PostHog, Mixpanel, Amplitude or Pendo](/docs/privacy-overview#with-posthog-mixpanel-amplitude-or-pendo).
 
 ## Events on the timeline
 
@@ -118,7 +124,7 @@ Every recording can carry what a browser’s developer tools would show. It work
 - Network requests: method, URL, status, timing and size. From 18 November 2026, query-string values are kept, unless the project turns on "Remove query values": then they are redacted unless their key is listed under "Query values kept". Fragments and credentials in URLs are dropped. In every preset, request addresses and code locations keep their full path. Under *Strict* ("Attribute values": *Masked*), error and console text lose ids after a `/`. Request and response headers and bodies are never recorded.
 - Performance: LCP, INP, CLS, FCP and TTFB, plus navigation timing, per page load.
 - Settings: Settings › Recording & data › "What a recording carries" has "JavaScript errors", "Console output" (with the levels error, warn, info, log and debug; debug is off by default), "Console message text", "Network requests" (with "Query values kept" and "Requests ignored") and "Performance timings". Sequential applies the project’s current settings to every upload on the server, whatever the page sends, so there is nothing to configure in code.
-- Redaction: on top of that, values with a recognisable shape are redacted wherever DevTools data appears: JWTs, `Bearer` / `Basic` credentials, email addresses, card numbers, and values under keys such as `password`, `token` or `session`.
+- Redaction: on top of that, values with a recognisable shape are redacted wherever DevTools data appears: JWTs, `Bearer` / `Basic` credentials, email addresses, card numbers of 15 or 16 digits that pass a Luhn check, and values under keys such as `password`, `token` or `session`.
 - Limits: bursts of console messages and exceptions are rate-limited, DevTools data is capped at about 1 MB per page, and a single entry at 64 KB.
 
 > **Important**
@@ -140,7 +146,7 @@ Mobile apps record through PostHog’s mobile SDKs instead; see [Mobile apps](/d
 
 3. Look for requests to the API URL that answer 2xx.
 
-Done when: In Sequential, step 3 of the project setup says "It works" when the first event arrives. Then your source's line on Settings › Setup says "receiving". The first event can take up to about a minute to appear.
+Done when: In Sequential, step 3 of the project setup says "It works" once what your source sent shows in Sequential. Then your source's line on Settings › Setup says "receiving". The first event can take up to about a minute to appear.
 
 ### If it does not work
 

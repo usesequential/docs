@@ -25,16 +25,17 @@ The teammate who creates the organisation is its first owner. Nobody can remove 
 
 ### Full permission table
 
-Pages, Workbench, replay and saved views:
+Pages, Analyse, replay and saved views:
 
 | Action | Owner | Admin | Member | Viewer |
 |---|:-:|:-:|:-:|:-:|
-| Open Brief, Cases, Ask, Evidence, People, Changes, Agents, Questions, Workbench and Board | ✓ | ✓ | ✓ | ✓ |
-| See Workbench (Events, Funnels, Retention, Flows, Heatmaps, Accounts, Sessions), People and Evidence | ✓ | ✓ | ✓ | ✓ |
+| Open Brief, Problems, People, Analyse, Changes, Settings › Connected agents and Settings › Judge › Questions, and use Ask | ✓ | ✓ | ✓ | ✓ |
+| See Analyse (Events, Funnels, Retention, Flows, Heatmaps, Sessions), People, People › Accounts and Problems › Judged sessions | ✓ | ✓ | ✓ | ✓ |
 | Open the project's saved views | ✓ | ✓ | ✓ | ✓ |
 | Save, rename and remove saved views, also those that someone else saved | ✓ | ✓ | ✓ | — |
-| Pin a saved funnel to the [Simple view](/docs/simple-view), or unpin it | ✓ | ✓ | ✓ | — |
-| Open a session's replay and The judge's reading | ✓ | ✓ | ✓ | ✓ |
+| Pin a saved funnel to Brief for everyone in the project, or unpin it | ✓ | ✓ | ✓ | — |
+| Pin up to 3 saved views to Brief on this browser, or unpin them | ✓ | ✓ | ✓ | ✓ |
+| Open a session's replay and AI reading | ✓ | ✓ | ✓ | ✓ |
 
 Ask, judging and questions:
 
@@ -43,7 +44,7 @@ Ask, judging and questions:
 | Use [Ask](/docs/ask). From 11 November 2026, a viewer gets only answers already asked for a question that the judge reads; funnel, retention and people questions run as before | ✓ | ✓ | ✓ | ✓ |
 | Check the judge: answer Right or Wrong on a reading ([Feedback and calibration](/docs/feedback-and-calibration)) | ✓ | ✓ | ✓ | ✓ |
 | Ask the judge to read a session now (Judge this recording now, Judge again). From 11 November 2026, a viewer gets Show a judgement already made | ✓ | ✓ | ✓ | — |
-| See the Questions page and Calibration | ✓ | ✓ | ✓ | ✓ |
+| See Settings › Judge › Questions and Calibration | ✓ | ✓ | ✓ | ✓ |
 | Turn background judging off or on (Judge new sessions automatically under Judging on Settings › Recording & data) | ✓ | ✓ | — | — |
 | Edit the questions (Edit questions), go back to the defaults (Restore defaults), Apply or Reject a proposed edit, and use Try on a session ([Customise the questions](/docs/rubric)) | ✓ | ✓ | — | — |
 
@@ -52,12 +53,14 @@ Cases:
 | Action | Owner | Admin | Member | Viewer |
 |---|:-:|:-:|:-:|:-:|
 | Set a verdict on a case: Confirm problem, Dismiss… (Not a problem or Won’t fix) or Reopen | ✓ | ✓ | ✓ | — |
-| From 4 November 2026: make, change and remove mute rules (Mute cases like this, Settings › Cases), and Keep in Open | ✓ | ✓ | ✓ | — |
+| From 4 November 2026: make, change and remove mute rules (Mute cases like this, Settings › Case rules), and Exempt from mute rules | ✓ | ✓ | ✓ | — |
 | From 5 November 2026: Accept or Keep open an agent's suggestion on a case | ✓ | ✓ | ✓ | — |
 | From 5 November 2026: turn Let agents dismiss cases on or off | ✓ | ✓ | — | — |
-| Hand a case to an agent (Hand to an agent or Copy brief for an agent), and approve or decline an agent's request (Approve hand-off, Decline) | ✓ | ✓ | — | — |
+| Hand a case to an agent (Hand to an agent, or Copy brief in the decision box), and approve or decline an agent's request (Approve hand-off, Decline) | ✓ | ✓ | — | — |
 | Copy a new case's brief with Copy brief. This marks the case as handed off | ✓ | ✓ | ✓ | ✓ |
 | From 11 November 2026: record that a fix is live, on the case page (The fix is live) | ✓ | ✓ | — | — |
+| [Code analysis](/docs/code-analysis), only for organisations that Sequential invites: turn code access and automatic analysis on or off, start, cancel and delete an analysis | ✓ | ✓ | — | — |
+| Read a code analysis and its steps, and answer Was this right? A viewer sees only that an analysis exists | ✓ | ✓ | ✓ | — |
 
 Changes:
 
@@ -69,7 +72,7 @@ Changes:
 
 Settings and projects:
 
-Every role sees every section of Settings. A section says what your role can do there, and the controls that your role cannot use are off. Settings › Project and Settings › Organisation show Your role.
+Owners, admins and members see every section of Settings. From 22 November 2026, viewers see every section except Settings › Organisation, which holds the Audit log: it is not in the list of Settings sections or in Search or jump to (⌘K). A viewer can still open it, and can only read it: [open Settings › Organisation](https://app.usesequential.com/settings/organization). A section says what your role can do there, and the controls that your role cannot use are off. Settings › Project and Settings › Organisation show Your role.
 
 | Action | Owner | Admin | Member | Viewer |
 |---|:-:|:-:|:-:|:-:|
@@ -98,11 +101,11 @@ Agents and project access tokens:
 
 | Action | Owner | Admin | Member | Viewer |
 |---|:-:|:-:|:-:|:-:|
-| See, create, revoke and adopt project access tokens (This project’s tokens and Make a token on Settings › Agents & tokens), and see the activity of every agent on Agents | ✓ | ✓ | — | — |
-| Disconnect or cancel any connection of the project on Agents | ✓ | ✓ | — | — |
+| See, create, revoke and adopt project access tokens (This project’s tokens and Make a token in Settings › Agents & tokens), and see the activity of every agent in Settings › Connected agents | ✓ | ✓ | — | — |
+| Disconnect or cancel any connection of the project in Settings › Connected agents | ✓ | ✓ | — | — |
 | Create an agent token in onboarding, or with Add an agent access token to this prompt on Settings › Setup | ✓ | ✓ | — | — |
-| Open Agents and connect claude.ai. Members and viewers see only their own agents on Agents. They disconnect or cancel their own connections there, and under Your connections on Settings › Agents & tokens. A viewer's connection reads and can send feedback, nothing more | ✓ | ✓ | ✓ | ✓ |
-| Use Ask your agent on a session, an error or an empty Cases list. Its last line links to Agents: owners and admins set up an agent there, and members and viewers connect claude.ai there | ✓ | ✓ | ✓ | ✓ |
+| Open Settings › Connected agents and connect claude.ai. Members and viewers see only their own agents in Settings › Connected agents. They disconnect or cancel their own connections there, and under Your connections on Settings › Agents & tokens. A viewer's connection reads and can send feedback, nothing more | ✓ | ✓ | ✓ | ✓ |
+| Use Ask your agent on a session, an error or an empty list in Problems › Cases. Its last line links to Settings › Connected agents: owners and admins set up an agent there, and members and viewers connect claude.ai there | ✓ | ✓ | ✓ | ✓ |
 
 Teammates and invitations:
 
@@ -147,7 +150,7 @@ Own invitations: only the invitations that they sent. Cancel invitation… works
 | Your support lead wants to add a question to the project's questions. | They need Admin or Owner. |
 | A CI job must mark releases. | An owner or an admin creates a project access token (`sq_pat_…`) with the `releases:write` scope. |
 | You have no CI job, and a fix is live. | From 11 November 2026, an owner or an admin clicks The fix is live on the case page. |
-| An agent must record releases. | From 10 November 2026, an owner, an admin or a member connects it through claude.ai or ChatGPT with "Also: it records releases" ticked. |
+| An agent must record releases. | From 10 November 2026, an owner, an admin or a member connects it through claude.ai or ChatGPT with "Record releases" ticked. |
 
 ### Role descriptions in the app
 
@@ -165,8 +168,8 @@ Settings › Members also has What each role can do: a sentence for each role, a
 ### Saved views by role
 
 - Saved views belong to the project, not to the teammate who saved them. Owners, admins and members can rename and remove any of them.
-- Viewers see and open saved views. On the Board, a viewer sees, for example, "Viewers can read the project’s saved answers but not remove them."
-- On Workbench › Events, Sessions, Funnels, Flows and Retention, a viewer sees no save, rename, delete or pin button. The card says, for example, "Viewers can open the project’s saved funnels but not save, rename or delete them." On Funnels, a viewer has no Save as a view button and no `s` key.
+- Viewers see and open saved views. In Analyse › Saved, a viewer sees, for example, "Viewers can read the project’s saved answers but not remove them."
+- In Analyse › Events, Sessions, Funnels, Flows and Retention, a viewer sees no save, rename, delete or pin button. The card says, for example, "Viewers can open the project’s saved funnels but not save, rename or delete them." On Funnels, a viewer has no Save as a view button and no `s` key.
 - See [Filters, date ranges and saved views](/docs/filters-and-saved-views).
 
 ## Change someone's role
@@ -266,7 +269,7 @@ An owner or an admin can invite you again. While Who may invite is Every member,
 | When | What happens |
 |---|---|
 | A teammate is removed | Sequential ends the claude.ai connections that they made. |
-| A teammate becomes a viewer | Sequential ends each of their connections that holds Ask, fix links or proposals. From 10 November 2026, it also ends each of their connections that records releases. Giving the role back does not bring an ended connection back. |
+| A teammate becomes a viewer | Sequential ends each of their connections that holds Ask, fix links or proposals. From 10 November 2026, it also ends each of their connections that records releases. From 20 December 2026, it also ends each of their connections that has Journal notes. Giving the role back does not bring an ended connection back. |
 | An admin becomes a member | Their claude.ai connections stay, except a connection with `changes:read_sensitive`. Sequential ends that connection. A member keeps every other scope of a connection. |
 | The creator of a project access token (`sq_pat_…`) leaves, is removed, is no longer an owner or admin, or their account is deleted | From 20 October 2026, Sequential marks the token. It stops working 7 days after the mark, unless an owner or admin adopts it: Adopt… on Settings › Agents & tokens, or the API. Owners and admins get an email. The token also stops exporting. |
 
@@ -278,7 +281,7 @@ More about the rules in Agents and tokens when a role changes:
 - The mark. From 20 October 2026, Sequential marks the token. Its `exports:write` and `changes:read_sensitive` stop at once, and from 11 November 2026 also its `ask:use`. If it can write organisation-wide changes, that stops at once too. The owners and admins get an email. See [Limits and defaults](/docs/limits).
 - A token with `exports:write` exports only while the teammate who created it is an owner or admin. Sequential checks this at each export call. If that teammate is now a member or viewer, or left the organisation, the call gets 403 `export_creator_not_admin`.
 - The exports that a token with `exports:write` already made stay, and the other owners and admins can still download them. To export with a token again, an owner or admin creates a new token. See [Export your data](/docs/export-your-data#use-the-api-with-an-access-token).
-- When an admin or a member becomes a viewer, Sequential ends each claude.ai connection that they made in this organisation and that has `ask:use`, `findings:link`, `insights:propose`, `changes:propose`, `changes:read_sensitive` or, from 10 November 2026, `releases:write`. Read and investigate has `ask:use`. See [Connect claude.ai](/docs/connect-claude-ai). For `changes:read_sensitive`, see [Who sees a change](/docs/changes#who-can-see-and-do-what).
+- When an admin or a member becomes a viewer, Sequential ends each claude.ai connection that they made in this organisation and that has `ask:use`, `findings:link`, `insights:propose`, `changes:propose`, `changes:read_sensitive`, from 10 November 2026 `releases:write` or, from 20 December 2026, `journal:use`. Full access and Read and ask have `ask:use`, and so does Custom with "Ask the judge" ticked. See [Connect claude.ai](/docs/connect-claude-ai). For `changes:read_sensitive`, see [Who sees a change](/docs/changes#who-can-see-and-do-what).
 
 Project access tokens:
 
@@ -288,18 +291,18 @@ Project access tokens:
 
 Agents and connections:
 
-- Every role gets Agents in the rail and in Ask or jump. In [Simple view](/docs/simple-view), the rail does not show it, but Ask or jump does.
+- Every role gets Connected agents in Settings and in Ask or jump.
 - Owners and admins see every agent of the project and its activity. Members and viewers see only their own connections. From 19 October 2026, they see the calls of their own connections only.
-- Members and viewers can disconnect their own connections on Agents, or cancel one that is still connecting. If Sequential cannot read their own connections, the page says so, with Try again. Sequential does not give them the project's token list or the activity of the whole project.
+- Members and viewers can disconnect their own connections in Settings › Connected agents, or cancel one that is still connecting. If Sequential cannot read their own connections, the page says so, with Try again. Sequential does not give them the project's token list or the activity of the whole project.
 - Every role can connect claude.ai, to one project or, from 1 November 2026, to all projects of the organisation, with the access that its role allows. Only owners and admins can let such a connection propose changes for the whole organisation.
-- A viewer's connection reads, and can send feedback for the viewer when they select Also: it sends feedback to Sequential. It cannot use Ask, link fixes, propose questions or record releases. When a viewer connects, the page says what the connection cannot do.
+- A viewer's connection reads, and can send feedback for the viewer when they select Send feedback to Sequential. It cannot use Ask, link fixes, propose questions or record releases. When a viewer connects, the page says what the connection cannot do.
 - In onboarding, members and viewers see that only owners and admins make tokens for a coding agent. While the step has a claude.ai tab, they also see that claude.ai and ChatGPT work for every role. They do not get Add an agent access token to this prompt on Settings › Setup.
 
 | Message | Where | What it means | What to do |
 |---|---|---|---|
 | "You are a viewer: only owners and admins make, revoke and adopt tokens." | The Make a token form on Settings › Agents & tokens (an example, for a viewer) | The form is off for members and viewers. | — |
-| "Only owners and admins see every agent; here is your own:" | Agents, for members and viewers | They see only their own connections. | — |
-| "Your own connections could not be read just now, so they cannot be disconnected here." | Agents, for members and viewers, with Try again | Sequential cannot read their own connections. | — |
+| "Only owners and admins see every agent; here is your own:" | Settings › Connected agents, for members and viewers | They see only their own connections. | — |
+| "Your own connections could not be read just now, so they cannot be disconnected here." | Settings › Connected agents, for members and viewers, with Try again | Sequential cannot read their own connections. | — |
 | "You are a member: only owners and admins make tokens. You can connect claude.ai or ChatGPT yourself." | Under Connect an agent (an example, for a member) | Members and viewers do not make tokens. | — |
 | "With your role in this project, the connection can read. It cannot use Ask, link fixes or propose questions." | When a viewer connects claude.ai (an example) | What the connection cannot do. | — |
 
@@ -307,8 +310,8 @@ Agents and connections:
 
 - Every role can see whether an agent is connected. GET `/api/projects/:id/status` gives every role that can read the project `agent.connected` and `agent.regular`. `connected` says whether a token that counts as an agent exists. `regular` says whether one such token called Sequential on 3 or more of the last 7 days. The answer has no token names, ids, dates or counts. A value that Sequential could not read is `null`. Settings › Project says it in one line, for example "An agent is connected and calls Sequential regularly (on 3 or more of the last 7 days)."
 - An export call with a project access token whose creator is no longer an owner or admin gets 403 `export_creator_not_admin`. See [Export your data](/docs/export-your-data#use-the-api-with-an-access-token).
-- Only owners and admins can read agent activity. GET `/api/projects/:id/agent-activity` gives the tool calls of the project's tokens. It needs the same permission as the token list, and a signed-in session. The Agents page shows it too. See [Limits](/docs/limits).
-- Every teammate can see and end their own claude.ai connections through the API. GET `/api/projects/:id/tokens/mine` lists only the connections that you made. POST `/api/projects/:id/tokens/mine/:tokenId/revoke` ends one of them. From 19 October 2026, GET `/api/projects/:id/agent-activity/mine` shows the calls of only the connections that you made. Project access tokens and the connections of other teammates are not included: for them, the answer is 404. Your connections on Settings › Agents & tokens uses the first two routes. The Agents page uses all three for members and viewers.
+- Only owners and admins can read agent activity. GET `/api/projects/:id/agent-activity` gives the tool calls of the project's tokens. It needs the same permission as the token list, and a signed-in session. Settings › Connected agents shows it too. See [Limits](/docs/limits).
+- Every teammate can see and end their own claude.ai connections through the API. GET `/api/projects/:id/tokens/mine` lists only the connections that you made. POST `/api/projects/:id/tokens/mine/:tokenId/revoke` ends one of them. From 19 October 2026, GET `/api/projects/:id/agent-activity/mine` shows the calls of only the connections that you made. Project access tokens and the connections of other teammates are not included: for them, the answer is 404. Your connections on Settings › Agents & tokens uses the first two routes. Settings › Connected agents uses all three for members and viewers.
 
 ## Limits
 
@@ -348,7 +351,7 @@ The allowances are per project, not per teammate. So one teammate can use all of
 
 ### Does a viewer's Right or Wrong count?
 
-A viewer's Right or Wrong counts the same as an admin's. Any role can check the judge on a session's page: answer Right or Wrong in The judge's reading. Each teammate's latest answer feeds Calibration on the Questions page. See [Feedback and calibration](/docs/feedback-and-calibration).
+A viewer's Right or Wrong counts the same as an admin's. Any role can check the judge on a session's page: answer Right or Wrong in AI reading. Each teammate's latest answer feeds Calibration in Settings › Judge › Questions. See [Feedback and calibration](/docs/feedback-and-calibration).
 
 ### Does the two-factor requirement apply to every role?
 
@@ -359,10 +362,6 @@ From 8 November 2026, every role sees the rule as rows under Two-factor for ever
 ### Can Sequential staff change my organisation?
 
 Sequential staff can make support changes: change a project's settings, archive or restore a project, revoke an ingest key or a project access token, and turn the two-factor requirement on or off. The [audit log](/docs/audit-log#changes-by-sequential-support) names them "Sequential support". It never shows the name of the staff member.
-
-### Why does a viewer see a short rail?
-
-A viewer starts in [Simple view](/docs/simple-view) the first time a browser has no choice yet: a short rail and three cards in place of the Brief. Owners, admins and members start with the full rail. Every role can turn Simple view on or off in the account menu. Simple view changes no permission.
 
 ## Related pages
 

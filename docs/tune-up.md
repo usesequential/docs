@@ -8,36 +8,36 @@ Each step makes the judge fit your product better, or shows how far you can trus
 
 | What | Tune-up |
 |---|---|
-| Levels | 4: "Default judge", "Your questions", "Calibrated" and "Tuned" |
+| Levels | 4: "Default questions", "Your questions", "Calibrated" and "Tuned" |
 | Tracks | 3: "Your questions", "Calibration" and "Agent and team" |
 | Steps | 9. The ring counts the steps that are done, for example "Tune-up · 4 of 9" |
 | Where to find it | The ring in the left rail, the Tune-up panel, the Brief card "Next in Tune-up", Settings › Recording & data, and the palette command "Tune-up: what next?" |
 | Who can see it | Every role: owners, admins, members and viewers |
 | Whose progress | One Tune-up for each project. Your whole team shares it |
-| Which checks count | The checks of the last 90 days |
+| Which checks count | The checks of the last 90 days that Sequential keeps |
 
 ## The nine steps
 
 | Step | Track | What you do | Done when | Who can do it |
 |---|---|---|---|---|
-| "The judge reads your sessions" | Your questions | Nothing. The judge reads each session after it ends | The judge has read at least one session of the project | Nobody: the judge does it |
+| "The AI reads your sessions" | Your questions | Nothing. The judge reads each session after it ends | The judge has read at least one session of the project | Nobody: the judge does it |
 | "Put one question in your words" | Your questions | Change the wording of one built-in question: "Change a question" | A built-in question that is on has your own wording | Owners and admins. A member can click "Propose a change" |
 | "Add a question only your product has" | Your questions | Add a question of your own: "Add a question". Owners and admins can also click "Add starter questions" | One of your own questions is on | Owners and admins. A member can click "Propose a question" |
-| "Check the judge on 5 sessions" | Calibration | Answer "Was the judge right?" on 5 sessions: "Check 5 sessions" | People's checks cover 5 or more different sessions in the last 90 days | Every role |
+| "Check the AI reading on 5 sessions" | Calibration | Answer "Was the AI reading right?" on 5 sessions: "Check 5 sessions" | People's checks cover 5 or more different sessions in the last 90 days that Sequential keeps | Every role |
 | "Calibrate one question" | Calibration | Check more sessions until one question has 20 checks: "Check 5 sessions" | A question that is on says "Calibrated" for its current wording | Every role |
 | "Change a weak question, then check it again" | Calibration | Change a weak question: "Open the weakest question". Then check its new wording on 5 sessions | Your team changed the wording of a question. Its earlier wording has 5 or more checks, and its current wording has 5 or more checks | Owners and admins change the question. A member can click "Propose a change". Then every role can check it |
 | "Connect your agent with review" | Agent and team | Connect an agent that can review sessions: "Connect your agent" | A live agent connection can review sessions of the project | Owners, admins and members |
-| "Let your agent check 20 sessions" | Agent and team | Give your agent the check prompt: "Copy agent prompt" | Agent checks cover 20 different sessions in the last 90 days | Owners, admins and members |
-| "A teammate checks 5 sessions" | Agent and team | Invite a teammate: "Invite people" | 2 people each checked 5 or more different sessions in the last 90 days | Every role |
+| "Let your agent check 20 sessions" | Agent and team | Give your agent the check prompt: "Copy agent prompt" | Agent checks cover 20 different sessions in the last 90 days that Sequential keeps | Owners, admins and members |
+| "A teammate checks 5 sessions" | Agent and team | Invite a teammate: "Invite people" | 2 people each checked 5 or more different sessions in the last 90 days that Sequential keeps | Every role |
 
 Your next step is the first step in this table that is not done and that you can do. Everyone in the project sees the same steps as done. The buttons change with your role. For checks, see [Check the judge and read Calibration](/docs/feedback-and-calibration).
 
 ### What counts for each step
 
-- Sequential reads where the project stands each time. It keeps no progress on the server. So a step that was done can be not done again, for example when its checks become older than 90 days.
+- Sequential reads where the project stands each time. It keeps no progress on the server. So a step that was done can be not done again, for example when its checks become older than 90 days or Sequential no longer keeps them.
 - The judge step counts a session that the judge read at any time.
 - The question steps count only questions that are on. A change to the Name or the Attention weight (optional) of a question is not a new wording.
-- "Check the judge on 5 sessions" and "A teammate checks 5 sessions" count people's checks under any wording. Checks in Ask do not count. An agent's checks do not count.
+- "Check the AI reading on 5 sessions" and "A teammate checks 5 sessions" count people's checks under any wording. Checks in Ask do not count. An agent's checks do not count.
 - "Calibrate one question": a question says "Calibrated" when its current wording has 20 or more checks, and the judge is not surer than it turns out to be right. Sequential compares the stated likelihood of the judge's answers with how often people agreed.
 - "Change a weak question, then check it again" counts only a change that someone in your project made. A new built-in wording from Sequential does not count.
 - "Connect your agent with review" needs a live connection that reaches the project and that can review sessions.
@@ -51,7 +51,7 @@ Tune-up has four levels. The panel shows the highest level that is on, for examp
 
 | Level | Name | It comes on when |
 |---|---|---|
-| 1 | "Default judge" | Step 1 is done |
+| 1 | "Default questions" | Step 1 is done |
 | 2 | "Your questions" | Steps 2 and 3 are done |
 | 3 | "Calibrated" | Steps 4 and 5 are done |
 | 4 | "Tuned" | Steps 6 and 7 are done, and level 3 is on |
@@ -62,6 +62,7 @@ Tune-up has four levels. The panel shows the highest level that is on, for examp
 - When a new level comes on, a green message says, for example, "Tune-up: level 3, Calibrated."
 - Each browser shows the message for a level one time only. The first time that a browser reads Tune-up for a project, it says nothing.
 - A level that goes off and comes on again is not said again.
+- From 26 November 2026, the message waits out the project's first week, as the ring does: it shows from 7 days after the project was made, or as soon as you open Settings › Judge › Questions in this browser. A level that comes on before then is not said later.
 - While Tune-up is hidden, or the browser blocks site data, no level message shows.
 
 ## Where you find Tune-up
@@ -74,6 +75,8 @@ Tune-up has four levels. The panel shows the highest level that is on, for examp
 ### The ring's words
 
 - The ring is at the foot of the left rail, under Help. It shows when a project is open.
+- From 26 November 2026, the ring waits out the project's first week. It shows from 7 days after the project was made, or as soon as you open Settings › Judge › Questions in this browser. When Sequential cannot tell when the project was made, the ring waits for Settings › Judge › Questions.
+- From 26 November 2026, a × next to the ring hides Tune-up, as "Hide Tune-up" in the panel does.
 - Its green arc shows the steps that are done, out of 9. The label says, for example, "Tune-up · 4 of 9". A screen reader says "Tune-up, 4 of 9 steps".
 - The ring has no dot, no badge and no motion. It changes only when a step changes.
 - When Sequential cannot read Tune-up, the ring shows no number. A screen reader says "Tune-up, cannot be read now".
@@ -88,9 +91,9 @@ Tune-up has four levels. The panel shows the highest level that is on, for examp
 - Under them are the three tracks. The panel opens at your next step.
 - Each step shows why it helps, its progress, who can do it if you cannot, and one main button. For example: "3 of 5 sessions checked.", "Goal: 7 of 20 checks.", "4 of 20 sessions checked by your agent.", "1 of 2 people checked 5 sessions."
 - For owners, admins and members, a step that changes a question also has "Copy agent prompt": the prompt that asks your agent to propose the change.
-- "Change a question" and "Add a question" open the question editor on Questions. "Open the weakest question" shows the question where the judge is surer than right with the most checks. If there is none, it shows the question with the lowest agreement rate, of those with 5 or more checks.
+- "Change a question" and "Add a question" open the question editor in Settings › Judge › Questions. "Open the weakest question" shows the question where the judge is surer than right with the most checks. If there is none, it shows the question with the lowest agreement rate, of those with 5 or more checks.
 - "Invite people" opens the invite dialog. The dialog says when your organisation does not let you invite.
-- "Check 5 sessions" opens the first of up to 5 sessions from this week that you did not check. If there is none, it says "No session to check this week: you have checked every one the judge read." In the queue, [Call it first](/docs/feedback-and-calibration#call-it-first) can ask you one question before the judge's reading shows.
+- "Check 5 sessions" opens the first of up to 5 sessions from this week that you did not check. If there is none, it says "No session to check this week: you have checked every one the AI read." In the queue, [Call it first](/docs/feedback-and-calibration#call-it-first) can ask you one question before the judge's reading shows.
 - When a question has a new wording with fewer than 5 checks, the Calibration track says, for example, "Goal has a new wording. Its earlier wording had 8 checks."
 - The foot says, for example, "Counts since 9 Aug. Agent checks count only for “Let your agent check 20 sessions”." The date is the start of the 90 days, or a later day if Sequential keeps checks only from that day. If Sequential cannot tell the day, the line has no date.
 - The foot also has a link to [Check the judge and read Calibration](/docs/feedback-and-calibration) and the button "Hide Tune-up".
@@ -98,11 +101,14 @@ Tune-up has four levels. The panel shows the highest level that is on, for examp
 
 ### The Brief card: Next in Tune-up
 
-The Brief can show the card "Next in Tune-up". It is in the place of the setup checklist.
+The Brief can show the card "Next in Tune-up", in For you, until the project has its first case.
 
 - It shows one step: your next step, with why it helps, its progress and one main button.
 - Where your agent can help, it also has "Ask your agent".
 - It shows only when all of these are true: the setup checklist does not show, the project has data, Tune-up is below level 4, Tune-up is not hidden, the card is not hidden, and there is a step that you can do.
+- From 26 November 2026, while an invitation, Add your name or the setup checklist shows, the step is one line, for example "Next in Tune-up: Calibrate one question · Worth watching: 5 of 20 checks · Open". Open shows the whole card.
+- From 26 November 2026, the card and the line also wait out the project's first week, as the ring does: from 7 days after the project was made, or as soon as you open Settings › Judge › Questions in this browser.
+- From 14 December 2026, once the project has a case, open or fixed, the step is always one line, under Needs you, not in For you, for example "Next in Tune-up: Calibrate one question · Worth watching: 5 of 20 checks · Open". Open shows the whole card there. While the Brief is still reading the cases, the step does not show.
 - "Hide" on the card hides the card in this browser. The ring stays.
 
 ### The Settings section

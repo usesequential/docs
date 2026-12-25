@@ -32,6 +32,7 @@ The count can be higher than the session counts on other pages. [How Sequential 
 
 - Sequential counts the different sessions of each project for each UTC day on which their data arrives. Then it adds up all the projects of the organisation.
 - A session that goes on past midnight UTC counts on both days. So this count can be higher than the session counts on other pages.
+- A session counts through its events, also when its recording is not kept. So a lower Share of sessions recorded, under Settings › Recording & data › Recording, does not lower this count. The SDK has no setting that sends events for only part of your visitors.
 - Events that your server sends with the [backend SDK](/docs/backend-sdk) never make a session. So they do not add to the count. An event without a session id does not add to the count either.
 - Projects that you deleted still count for the days they had sessions. Deleting a project does not lower the count.
 - The month starts at 00:00 UTC on the first day.
@@ -59,6 +60,7 @@ What the usage bar says in Settings › Organisation and in Get more sessions, a
 | Message | Where | What it means | What to do |
 |---|---|---|---|
 | "<organisation> recorded about N of 5,000 sessions this period (N %)." | Both places, with a bar | The sessions used this period. | — |
+| "<organisation> recorded about N of 0 sessions this period." | Both places, with a bar | From 6 December 2026, when Sequential sets the limit of your organisation to 0. The line has no percent. Under it, the limit line says that the limit is reached. | — |
 | "4,200 left" | Get more sessions | A label such as this one, under 80 %. | — |
 | "Close to the limit" | Get more sessions | From 80 %. | — |
 | "Limit reached" | Get more sessions | At the limit. | — |

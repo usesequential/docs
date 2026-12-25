@@ -18,7 +18,7 @@
 
 ## Build a flow
 
-1. In the left rail, go to **Workbench › Flows**.
+1. In the left rail, go to **Analyse › Flows**.
 
    Result: With no steps in the address, Sequential picks up to 6 pages as steps ([which pages](#which-steps-does-flows-pick-when-you-open-it)).
 
@@ -41,7 +41,7 @@
 | Use two days of your own | Click Custom. |
 | Use the text exactly as you typed it | Pick it under As typed. Text that starts with `/` is a page. |
 | Build a step from conditions | Pick Conditions of your own… to open the step's filter bar. |
-| Use a saved filter as a step | Click Step from saved filter. It copies the conditions of the filter into a new step. |
+| Use a saved filter as a step | Click Step from saved filter. It copies the conditions and the groups of the filter into a new step. |
 | Change the conditions of a step | Click the step. Its filter bar opens. |
 | Remove a step | Click the × next to it. |
 | Move a step one place | Click its Move earlier or Move later arrow. The flow then runs again with the new order. |
@@ -62,7 +62,7 @@
 | "Only saved filters can be steps" | The saved-filter menu (Step from saved filter or Replace with saved filter) | A filter that cannot be a step is grey, with this reason. | — |
 | "No conditions yet" | The saved-filter menu (Step from saved filter or Replace with saved filter) | A filter that cannot be a step is grey, with this reason. | — |
 | "Too large to use as a step" | The saved-filter menu (Step from saved filter or Replace with saved filter) | A filter that cannot be a step is grey, with this reason. | — |
-| "Uses a filter the Workbench cannot read yet" | The saved-filter menu (Step from saved filter or Replace with saved filter) | A filter that cannot be a step is grey, with this reason. | — |
+| "Uses a filter Analyse cannot read yet" | The saved-filter menu (Step from saved filter or Replace with saved filter) | A filter that cannot be a step is grey, with this reason. | — |
 | "This step was edited after it was copied. Replace it with the saved filter’s current conditions?" | Update from view, on a step that you edited | You edited the step, so Sequential asks first. | Click Replace, or Keep my edits. |
 
 ### Step conditions
@@ -104,7 +104,7 @@ Under the definition, open Explain in words. It says the whole flow in sentences
 | Share | Those people as a part of all the people with a path. When you follow one step, it is a part of the people at that step |
 | Other paths | The paths that the diagram does not draw, with their people |
 | People per step | For each step, the people with at least one event that matches it: People with a matching event |
-| Sessions | Opens Workbench › Sessions with the sessions that had those steps |
+| Sessions | Opens Analyse › Sessions with the sessions that had those steps |
 
 ### Diagram details
 
@@ -112,7 +112,7 @@ Under the definition, open Explain in words. It says the whole flow in sentences
 - One column can hold several of your steps. One step can appear in several columns.
 - Hover over a band to see how many people went that way.
 - Sessions on a row looks at one session at a time, in any order. So its sessions are not exactly the people on that path.
-- In Workbench › [Funnels](/docs/funnels), Who left lists the people who left at a drop. These people reached one of your steps, in your order, but not the next step.
+- In Analyse › [Funnels](/docs/funnels), Who left lists the people who left at a drop. These people reached one of your steps, in your order, but not the next step.
 
 ## Follow the people at one step
 
@@ -128,7 +128,7 @@ Under the definition, open Explain in words. It says the whole flow in sentences
 
 2. Click **Save this flow**.
 
-Result: A saved flow keeps the steps, the columns, the paths and the window, not the followed step. Everyone in the project sees it. Viewers can open saved flows but not save, rename or delete them.
+Result: A saved flow keeps the steps, the columns, the paths and the window, not the followed step. From 23 November 2026, it also keeps the names of its steps, if it was saved with names. The diagram shows the name of a step in place of its page or event name, and saving the flow again keeps the names. Everyone in the project sees it. Viewers can open saved flows but not save, rename or delete them.
 
 To copy the address of the flow, click Copy link, or press `l`.
 
@@ -144,7 +144,7 @@ For each person with a matching event in the window, Sequential does this:
 2. It labels each event with every step that the event matches, in step order. An event that matches steps 1 and 2 gives 1, then 2.
 3. If the same step comes two times in a row, it keeps only one.
 
-Each step uses the same filter bar as the other Workbench views. See [Filters, date ranges and saved views](/docs/filters-and-saved-views).
+Each step uses the same filter bar as the other Analyse views. See [Filters, date ranges and saved views](/docs/filters-and-saved-views).
 
 - Each person has one path for the whole window. Flows does not keep visits apart. Pricing on Monday and checkout on Friday is the path Pricing → Checkout. To focus on recent behaviour, shorten the window.
 - A path starts at the first of your steps that the person did. This is not always Step 1.
@@ -171,7 +171,7 @@ Without identify, each browser or device is a separate person. What happens to a
 | Amplitude, Pendo or Smartlook | That person shows as two paths. One path ends at signup and the other path starts there. |
 
 - Call identify as soon as you know who the person is. Also call it on page load for users who are already signed in.
-- Events sent before your app calls identify carry an anonymous id. With the Sequential SDK, PostHog or Mixpanel, Flows joins them to the identified person, also when the person identifies after the window. So the result for a past period can change. A new identity link can take up to 5 minutes to apply.
+- Events sent before your app calls identify carry an anonymous id. With the Sequential SDK, PostHog or Mixpanel, Flows joins them to the identified person, also when the person identifies after the window. So the result for a past period can change. A new identity link can take up to about 6 minutes to apply, from when Sequential accepts the identify.
 - Events with no user id are not a person. They are in no path and in no step count.
 
 ### Values that a step can match
@@ -208,7 +208,7 @@ Flows shows the routes people actually take between a few events that you choose
 
 ### Which steps does Flows pick when you open it?
 
-When you open Flows and its address has no steps, Sequential picks up to 6 pages as steps. These are the pages that the most people viewed in the last 30 days. Sequential looks only at the 1,000 pages with the most views, and picks among them. With fewer than two pages, it picks the custom events that the most people sent. While it picks them, the page says "Choosing as steps the pages that the most people viewed, from up to 1,000 pages with the most views…".
+When you open Flows and its address has no steps, Sequential picks up to 6 pages as steps. These are the pages that the most people viewed in the last 30 days that Sequential keeps. Sequential looks only at the 1,000 pages with the most views, and picks among them. With fewer than two pages, it picks the custom events that the most people sent. While it picks them, the page says "Choosing as steps the pages that the most people viewed, from up to 1,000 pages with the most views…".
 
 When you switch to another project, the flow runs again at once for that project, and the answer of the other project does not show. If the steps are still the ones that Sequential picked, it picks them again for the new project. Steps that you chose, or that came with a link, stay.
 

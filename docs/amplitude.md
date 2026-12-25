@@ -41,6 +41,44 @@ Changed: the API key and `serverUrl`.
 amplitude.init('YOUR_AMPLITUDE_INGEST_KEY', { serverUrl: 'https://api.usesequential.com/2/httpapi' });
 ```
 
+> **If visitors can refuse tracking, keep their choice**
+>
+> The Amplitude SDK stores the choice of a visitor (`setOptOut(true)`) in a cookie whose name contains the start of the API key. With a new key, it does not find an old refusal, and it sends events for a visitor who refused.
+>
+> You need to do nothing if your site calls `amplitude.init` only after the visitor has agreed, or if it passes its own `optOut` value to `amplitude.init` on each page load. If not, use this code in place of the call above, in the same release as the new key, and keep your other options in it. It keeps an old refusal, but only until the visitor has a cookie for the new key. From then on, the SDK keeps the choice itself.
+>
+> After a refusal, the Amplitude SDK sends nothing, also no request for its settings to Amplitude, and Sequential’s recorder does not start. If the browser blocks cookies, or the old cookie cannot be read, the code treats the visitor as one who refused.
+
+```js
+let amplitudeRefused = true; // until the old choice is read
+try {
+  const saved = (key) => document.cookie.split('; ').find((c) => c.startsWith('AMP_' + key.slice(0, 10) + '='))?.split('=')[1];
+  const choice = saved('YOUR_AMPLITUDE_INGEST_KEY') ?? saved('YOUR_OLD_API_KEY');
+  const kept = choice ? JSON.parse(decodeURIComponent(atob(decodeURIComponent(choice)))) : {};
+  amplitudeRefused = !navigator.cookieEnabled || kept.optOut === true;
+} catch {} // the old cookie cannot be read
+if (amplitudeRefused) (window.sequentialReplay = window.sequentialReplay || []).push('optOut');
+amplitude.init('YOUR_AMPLITUDE_INGEST_KEY', { serverUrl: 'https://api.usesequential.com/2/httpapi', ...(amplitudeRefused && { optOut: true, fetchRemoteConfig: false }) });
+```
+
+When a visitor decides on a page, tell both the Amplitude SDK and Sequential’s recorder. Events from before a refusal can still arrive.
+
+```js
+// when a visitor refuses:
+amplitude.setOptOut(true);
+(window.sequentialReplay = window.sequentialReplay || []).push('optOut');
+
+// when a visitor agrees:
+amplitude.setOptOut(false);
+(window.sequentialReplay = window.sequentialReplay || []).push('optIn');
+```
+
+This code is for the default settings, which keep the choice in a cookie. If you set `identityStorage`, read the old value from that storage. If you have already changed the key, this code does not help, because the visitor already has a cookie for the new key: ask your visitors again. Put the code before the recorder tag. If it runs later, for example in a bundle, also add `data-opt-out` to the recorder tag, and push `'optIn'` on each page where the visitor has agreed: see [the recorder’s opt-out](/docs/privacy-overview#with-posthog-mixpanel-amplitude-or-pendo).
+
+If the browser blocks cookies when the visitor decides, it does not keep the choice. While that lasts, the code treats the visitor as one who refused on each new page. When cookies work again, ask the visitor again.
+
+To check it, refuse tracking on the site before the change. After the change, load the site again in the same browser: the network log must show no request to `/2/httpapi`. Tested on 23 December 2026 with version 2.55.3 of the Amplitude SDK.
+
 ### New install: npm (bundled apps)
 
 Install the package, then initialise it once, in browser-only code.
@@ -98,7 +136,7 @@ What it records and masks is set per project in Sequential (Settings › Recordi
 
 3. Look for requests to the API URL (`serverUrl`) that answer 2xx.
 
-Done when: In Sequential, step 3 of the project setup says "It works" when the first event arrives. Then your source's line on Settings › Setup says "receiving". The first event can take up to about a minute to appear.
+Done when: In Sequential, step 3 of the project setup says "It works" once what your source sent shows in Sequential. Then your source's line on Settings › Setup says "receiving". The first event can take up to about a minute to appear.
 
 ### If it does not work
 

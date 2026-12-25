@@ -14,7 +14,7 @@
 
 ## Edit the questions
 
-1. In the rail, click **Questions**.
+1. In the rail, click **Settings**. Under Judge, click **Questions**.
 
    Result: The page shows the project that is open.
 
@@ -22,7 +22,7 @@
 
    Result: For members and viewers, Edit questions is off ([Roles and permissions](/docs/roles-and-permissions)).
 
-3. Change the fields of a question. Or, to add a yes-or-no question, click **Add a signal**. From 7 November 2026, the last card on the Questions page, "Add a question only your product has", also has **Add a signal**.
+3. Change the fields of a question. Or, to add a yes-or-no question, click **Add a signal**. From 7 November 2026, the last card in Settings › Judge › Questions, "Add a question only your product has", also has **Add a signal**.
 
 4. Fill in **Name** and **The judge asks**. Yes when and No when are optional.
 
@@ -36,7 +36,7 @@
 
 ### The card for a question only your product has
 
-From 7 November 2026, the last card on the Questions page says "Add a question only your product has" and, for example, "For example: “Did the person find the price before they left?”"
+From 7 November 2026, the last card in Settings › Judge › Questions says "Add a question only your product has" and, for example, "For example: “Did the person find the price before they left?”"
 
 - Owners and admins see "Add a signal". It opens the editor with a new yes-or-no question. At the limit, the card says, for example, "That is 24 questions, the most the judge asks. Remove one to add another."
 - Members see "Ask your agent to propose it. An owner or admin applies it." and "Ask your agent". If agent proposals are not available in the project, members see "An owner or admin adds questions."
@@ -145,9 +145,11 @@ A project on the defaults gets each new default that Sequential ships. A project
 
 A signal is yes when the judge gives yes a chance of "70%" or more. It is unclear from "40%" to "70%". Below "40%", it is no.
 
-The answers show on the session page, which you open from [Evidence](/docs/watch).
+The answers show on the session page, which you open from [Problems › Judged sessions](/docs/watch).
 
 Answers with a weight decide which sessions need a look ([How is the attention score computed?](#how-is-the-attention-score-computed)).
+
+See [Product context](/docs/product-context).
 
 ### What the judge reads
 
@@ -209,7 +211,7 @@ The judge reads one recent session with your draft.
 
 ## Read the questions
 
-On Questions, the line under the title gives the number of questions the judge asks and the version. It also says if the questions are "this project’s own" or "Sequential’s defaults".
+In Settings › Judge › Questions, the line under the title gives the number of questions the judge asks and the version. It also says if the questions are "this project’s own" or "Sequential’s defaults".
 
 Each card shows the name, the question, the answers or levels, and the Yes when and No when lines. A question that is off shows Off. A card with a weight says how much it counts. For example: "It counts for 45% of the weight in which sessions need a look."
 
@@ -253,13 +255,13 @@ An agent can propose a change to the questions. Nothing changes until an owner o
 
 2. Let the agent read the questions with `get_rubric` and send a proposal with `propose_rubric`.
 
-3. In the rail, click **Questions**.
+3. In the rail, click **Settings**. Under Judge, click **Questions**.
 
    Result: The proposal shows at the top, under Proposed. The line under the title says, for example, "1 proposed edit waits for you."
 
 4. Read the proposal card.
 
-   Result: It shows the token's name and when it came, and one sentence per change. New and reworded questions show in full.
+   Result: It shows the token's name (for owners and admins; everyone else sees "Connection 1" and so on) and when it came, and one sentence per change. New and reworded questions show in full.
 
 5. As an owner or admin, click **Apply** or **Reject**. Or put the focus on the card and press E or X.
 
@@ -289,7 +291,7 @@ Proposal limits:
 
 ### Keep your questions up to date with your product
 
-This card on Questions gives you a prompt for your own agent. The agent reads your sessions and sends one proposal.
+This card in Settings › Judge › Questions gives you a prompt for your own agent. The agent reads your sessions and sends one proposal.
 
 For the line on the card, only a connection that you made on the consent page counts. A project access token (`sq_pat_…`) does not count.
 
@@ -308,8 +310,8 @@ The card shows at all times, also after you change the questions. It does not sh
 | Your case | What the card shows |
 |---|---|
 | You have a live agent connection with `insights:propose` and `sessions:explore`. | The card says "Your agent can read your sessions and suggest changes so that these questions continue to fit your product. Copy this prompt into it. Nothing changes until you apply a suggestion here." For a member, it ends "Nothing changes until an owner or admin applies a suggestion here." |
-| You have no live agent connection. | The card tells you to connect your agent, then copy the prompt into it. On the consent page, select "Also: it proposes questions". Connect your agent to use this prompt opens the connect steps on Agents. The card also shows this line when Sequential cannot read your connections. |
-| You have a live agent connection, but it does not have both permissions. | The card says what the connection cannot do, for example "its connection cannot propose questions". A connection keeps the permissions that it got when you connected it. Click Connect your agent again, and on the consent page select "Also: it proposes questions". Then disconnect the old connection on Agents. |
+| You have no live agent connection. | The card tells you to connect your agent, then copy the prompt into it. On the consent page, choose Full access, or tick "Propose questions". Connect your agent to use this prompt opens the connect steps in Settings › Connected agents. The card also shows this line when Sequential cannot read your connections. |
+| You have a live agent connection, but it does not have both permissions. | The card says what the connection cannot do, for example "its connection cannot propose questions". A connection keeps the permissions that it got when you connected it. Click Connect your agent again, and on the consent page choose Full access, or tick "Propose questions". Then disconnect the old connection in Settings › Connected agents. |
 | You are a viewer. | A viewer's agent cannot send a proposal. A member, admin or owner can connect an agent that does. The card shows the prompt, but no Copy prompt. |
 | The project does not take proposals. | The card says "Agent suggestions are not available in this project, so an agent cannot send one." It shows the prompt, but no Copy prompt. |
 | A proposal waits. | The card stays. A line above it says "A suggestion waits above. Review it there; the prompt below is for the next one." |
@@ -318,13 +320,13 @@ Under the line, Prompt for your agent shows the first lines of the prompt. Show 
 
 The prompt tells the agent to read the questions and your project's data, and to send one proposal with at most 3 changes. It tells the agent not to test the proposal on a session, because that test is paid, and not to apply anything. From 1 November 2026, the prompt starts with a line that names the open project by its slug, for example "Use the Sequential tools on the project "shop": pass project "shop" to every call that takes a project argument."
 
-From 1 November 2026, when the organisation has more than one project that is not archived, a box above the prompt says "Ask for suggestions for every project in" and the name of the organisation. When you select it, the label is Prompt for your agent, all projects, and the prompt tells the agent to list the projects with `list_projects` and do steps 1 to 4 for each project, one at a time. The agent sends one proposal for each project and gives you every apply_url with its project. Each proposal shows on the Questions page of its own project. On a connection to one project, the agent says "This connection reaches one project only; connect again with All projects to cover the others" and goes on with that project.
+From 1 November 2026, when the organisation has more than one project that is not archived, a box above the prompt says "Ask for suggestions for every project in" and the name of the organisation. When you select it, the label is Prompt for your agent, all projects, and the prompt tells the agent to list the projects with `list_projects` and do steps 1 to 4 for each project, one at a time. The agent sends one proposal for each project and gives you every apply_url with its project. Each proposal shows in Settings › Judge › Questions, in its own project. On a connection to one project, the agent says "This connection reaches one project only; connect again with All projects to cover the others" and goes on with that project.
 
 ## Calibration
 
 To check a reading of the judge, answer Right or Wrong on the session page. Your answer does not judge the session again.
 
-The section Calibration is under the questions on Questions. It shows one card per question that people checked ([Check the judge](/docs/feedback-and-calibration)). Each card shows how often people agree with the judge on that question, for example "People agreed with 41 of the 52 readings they checked (78.8%)."
+The section Calibration is under the questions in Settings › Judge › Questions. It shows one card per question that people checked ([Check the judge](/docs/feedback-and-calibration)). Each card shows how often people agree with the judge on that question, for example "People agreed with 41 of the 52 readings they checked (78.8%)."
 
 ## FAQ
 
@@ -381,21 +383,21 @@ That question did not tell the judge to read the error counts. The current wordi
 
 ### Earlier wordings and a clearer wording
 
-From 8 November 2026, the card of a question on the Questions page can show more about its checks.
+From 8 November 2026, the card of a question in Settings › Judge › Questions can show more about its checks.
 
 - Earlier wordings: each earlier wording of the question, with its text and its own result, for example "84% right · 25 checks". Under 20 checks, it says, for example, "7 checks, too few to rate". When Sequential no longer keeps the text, it says "An earlier wording. Its text is no longer kept."
-- When people said Wrong 3 times or more on the current wording in the last 90 days, the card says, for example, "The judge was wrong 3 times on this question. Ask your agent for a clearer wording." With "Copy agent prompt", you copy a prompt that asks your agent to propose a clearer wording. When your agent cannot propose changes, owners and admins see "Change the question", and other roles see "An owner or admin changes questions."
+- When people said Wrong 3 times or more on the current wording in the last 90 days (as far back as Sequential keeps checks), the card says, for example, "The judge was wrong 3 times on this question. Ask your agent for a clearer wording." With "Copy agent prompt", you copy a prompt that asks your agent to propose a clearer wording. When your agent cannot propose changes, owners and admins see "Change the question", and other roles see "An owner or admin changes questions."
 - The card can also show "Why people said Wrong (4)": the reasons that people gave after Wrong, each with the answer of the judge and when, for example "“It missed the retry” · The judge said Buy · 3 days ago", and "Open the session". From 8 November 2026, each reason also names its writer, for example "— Mia", "— A member" when the writer chose no name, or "— A former member". Owners, admins and members see this list. Viewers do not.
 
 ### How does Calibration count checks?
 
 On a session page, each reading of the judge has Right and Wrong. Press E for Right or X for Wrong on the reading that has the focus. A Calibration card says, for example, "People agreed with 41 of the 52 readings they checked (78.8%)."
 
-- It counts the last 90 days. For each person, session and question, it counts only the latest answer of that person.
+- It counts the last 90 days (as far back as Sequential keeps checks). For each person, session and question, it counts only the latest answer of that person.
 - When at least 5 checks fall where the judge was "70%" sure or more, the card says how often people agreed then.
 - Until there are 20 checks in ranges with at least 5 checks each, the card says "Too few checks yet to say whether its confidence holds up." With more, it says if the judge is surer than it is right, right more often than it says, or about as often right as it says.
 - In a card, As a table shows the checks per range of the judge's sureness.
-- A card can also name the answer that people called wrong most often in the last 30 days.
+- A card can also name the answer that people called wrong most often in the last 30 days (as far back as Sequential keeps checks).
 
 Each wording keeps its own counts. From 7 November 2026, a save starts a new wording only for each question whose text, criteria, options or levels changed. The other questions keep their counts. Checks under an earlier wording show apart, for example "Under an earlier wording: 12 checks, 75% agreed. Kept apart from today’s." A change to a name, a weight, a summary line or the order keeps the counts.
 
@@ -414,7 +416,7 @@ Each wording keeps its own counts. From 7 November 2026, a save starts a new wor
 ## Next steps
 
 - [How the judge works](/docs/judgments): what the judge stores about each session.
-- [Evidence](/docs/watch): open the sessions that need a look.
+- [Problems › Judged sessions](/docs/watch): open the sessions that need a look.
 - [Check the judge](/docs/feedback-and-calibration): answer Right or Wrong on a reading, and read Calibration.
 - [Send custom events](/docs/custom-events): name the moments that your questions ask about.
 - [Audit log](/docs/audit-log): see each save, reset and restore of the questions.

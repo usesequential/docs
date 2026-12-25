@@ -20,13 +20,13 @@ Redaction replaces recognisable secrets in DevTools data with `[redacted]`. It c
 - Network query values are redacted unless you list them. List only parameters that identify nothing, such as `page` or `sort`.
 - Sequential never stores request headers or bodies.
 
-Even Strict leaves some things readable, such as element ids, classes, domain names and parts of routes ([What masking does not cover](#what-masking-does-not-cover)).
+Even Strict leaves some things readable, such as classes, some element ids, domain names and parts of routes ([What masking does not cover](#what-masking-does-not-cover)).
 
 ### How masking and redaction work in detail
 
 Masking hides page content in the replay. The recorder applies it in the visitor's browser, before anything is sent.
 
-Session replay records what people see. Masking and redaction decide how much of it Sequential keeps. They answer questions like these:
+Session replay records your product as people use it. On a website, the recording also holds text that is not visible on the screen, such as text in a closed menu that is already in the page. Strict masks this text too. Balanced records it as it is, unless you mark it. Masking and redaction decide how much of it Sequential keeps. They answer questions like these:
 
 - Can support watch a failed checkout without seeing the card number the person typed?
 - Your account page shows each person's name and email. Can you record it and keep those out?
@@ -68,7 +68,7 @@ Redaction runs in these places:
 | Link and image addresses, and the page address | Full path. Query values follow **Remove query values** | The same as Strict |
 | DevTools addresses | Full path. Query values follow **Remove query values** | The same as Strict |
 
-Every preset records element ids and classes, and whether a checkbox or radio button is ticked.
+Every preset records classes, and whether a checkbox or radio button is ticked. Balanced records every element id. From 19 November 2026, Strict records an element id only if it has only letters, digits, `_` and `-`, and at most 128 characters. Strict replaces any other id with a number, such as `sqid-3`.
 
 Custom is any other combination of the six fields under Masking level ([Custom masking, selectors and the settings API](#custom-masking)).
 
@@ -91,7 +91,7 @@ What "masked" means for inputs:
 - Under Balanced, the `value` of a checkbox, radio button or drop-down option in the page's HTML is page markup, not user input. Sequential records it as the page has it. The visible label shows the same choice, because Balanced records page text. Strict masks it.
 - Only a Custom set-up with Mask every input off records input values as people type them.
 
-Under Strict, CSS rules that select on a masked attribute value stop matching, such as `[data-variant="primary"]` or `[title="Close"]`. Rules on `id`, `class` and the state values in [Strict in detail: attributes, addresses and id-like segments](#strict-which-attributes-keep-their-value) still match, such as `[data-state="open"]`.
+Under Strict, CSS rules that select on a masked attribute value stop matching, such as `[data-variant="primary"]` or `[title="Close"]`. From 19 November 2026, a rule on an element id that Strict replaces stops matching too, such as `#user\.panel`. Rules on `class`, on ids that Strict keeps, and on the state values in [Strict in detail: attributes, addresses and id-like segments](#strict-which-attributes-keep-their-value) still match, such as `[data-state="open"]`.
 
 Balanced has none of these costs.
 
@@ -130,8 +130,9 @@ Strict uses an allowlist. An attribute keeps its value only if it is on this lis
 
 | Kind | Examples | Under Strict |
 |---|---|---|
-| Structure and layout | `id`, `class`, `rel`, `width`, `height`, `sizes`, `media`, and SVG geometry such as `viewBox`, `d` and `fill` | Kept |
-| Id references | `for`, `aria-labelledby`, `aria-describedby`, `aria-controls` | Kept |
+| Structure and layout | `class`, `rel`, `width`, `height`, `sizes`, `media`, and SVG geometry such as `viewBox`, `d` and `fill` | Kept |
+| Element ids | `id` | Kept when it has only letters, digits, `_` and `-`, and at most 128 characters. From 19 November 2026, any other id becomes a number, such as `sqid-3`. The same id gets the same number in a recording. A `#fragment` that names such an id changes in the same way |
+| Id references | `for`, `aria-labelledby`, `aria-describedby`, `aria-controls` | Each id as in Element ids, so that a reference still names its element. In a list, such as `aria-labelledby`, each word is one id |
 | Masking controls | `data-rr-block`, `data-sq-mask` | Kept |
 | Colour theme. From 16 October 2026 | `data-theme`, `data-color-mode`, `data-mode`, `data-color-scheme` | Kept only when the value is exactly `dark`, `light`, `system` or `auto`, in lower case. Any other value is masked. So a page that sets dark mode with one of these attributes replays dark. A session recorded before then keeps the masked value, and can replay light. |
 | State | `role`, `aria-expanded`, `aria-hidden`, `aria-selected`, `hidden`, `open`, `disabled`, `data-state`, `data-orientation`, `data-side`, `data-align`, `tabindex`, `type`, `dir`, `lang` | Kept only when the value is in that attribute's fixed list, such as `role="menu"`, `aria-expanded="true"` or `data-state="open"`. Any other value is masked. |
@@ -170,6 +171,7 @@ Heatmap data groups clicks by page. For that page key, Sequential uses the rule 
 - A UUID, a hex run of 16 or more characters or an email address is anywhere in the segment. Examples are `<uuid>.json`, `<uuid>:activate` and `uuid:<uuid>`. Sequential decodes the segment first, so `id%3A<uuid>` is masked too.
 - The segment is id-like.
 - A piece of the segment is id-like, or holds 6 or more digits in a row. Sequential splits a segment into pieces at `-`, `_`, `.`, `~`, `+`, `:`, `,`, `;`, `@`, `[`, `]`, `(`, `)`, `=` and `?`. Examples are `ORD-1234567`, `9876543.pdf` and `id:1234567`.
+- From 28 November 2026, the segment holds a card number: 15 or 16 digits, also with a space, `-` or `+` between them, as page addresses hide it ([What Sequential keeps from page URLs](/docs/url-policy)). An example is `4111-1111-1111-1111`.
 
 Id-like means one of these:
 
@@ -189,6 +191,16 @@ Id-like means one of these:
 | `/files/<uuid>.json` | `/files/` and one block for each character of the segment |
 
 From 18 November 2026, recordings and DevTools keep these segments. Before 18 November 2026, Strict also masked them in the page address, in stylesheet links and in DevTools API calls.
+
+### Keep test ids and interface labels
+
+From 26 November 2026, under Strict masking, a project can keep two kinds of attribute values. Both are off unless an owner or an admin turns them on with the settings API, as `replay.masking.keep_test_ids` and `replay.masking.common_word_labels`.
+
+- Test ids (`data-testid`, `data-test`, `data-cy` and `data-qa`) are kept when the value has at most 64 characters, starts with a letter, holds only letters, digits and `- _ . :`, and has at most 3 digits. Each part of it must be a common interface word, a common test-id word such as `lbl`, `dlg` or `hdr`, or a number of at most 3 digits. A part ends at `- _ . :`, before a capital letter that follows a small letter or a digit, and between letters and digits. For example, `checkout-submit` and `checkout-step-2-submit` are kept, and `jane.doe` and `user:jdoe` are masked.
+- `aria-label`, `title` and `placeholder` are kept when the text has 1 to 4 words and at most 40 characters, and every word is a common interface word. One or two capital letters alone, such as initials, are masked, except XL, XS, SM, MD, LG and OK.
+- A value made only of common interface words, and in a test id short numbers, is kept even when it is personal: a test id such as `user-123` or `chip-price`, a label with a name such as "Chip Price", a handle such as "DarkGhost" or a context such as "Test results". So do not put personal data in test ids or labels.
+
+Any other value is masked as before, one █ for each character.
 
 ## What it needs
 
@@ -303,7 +315,9 @@ Owners and admins can also change masking through the settings API, with PATCH `
 >
 > These are known and accepted. Do not read Strict as more than this:
 >
-> - `id`, `class` and id references keep their values. An id such as `user-jane@example.com` stays readable.
+> - `class` values stay. An element id that has only letters, digits, `_` and `-` stays, such as `jane-doe` or `ORD-1234567`, and so do the references to it. From 19 November 2026, Strict replaces any other id, such as `user-jane@example.com`, with a number. Recordings made before that date keep every id.
+> - A recorder that a browser saved before 19 November 2026 sends ids as they are. Sequential replaces them when it stores each upload, with a new number in each upload. So in those recordings, a reference in one upload does not name an element in another upload.
+> - Sequential does not change the text of CSS rules. A rule that names an id, such as `#Order\ 1`, stays readable.
 > - Domain names stay everywhere: in addresses, in the page address and in DevTools. A domain such as `janedoe.example.com` stays readable.
 > - From 18 November 2026, every path segment stays, such as `/orders/1234567` or `/users/jane-doe`. Only an email address, a JWT, a credential, a card number or a secret in it is replaced.
 > - Query values stay, unless the project turns on Remove query values. Query parameter names always stay, such as `user_id` in `?user_id=[redacted]`.
@@ -325,7 +339,9 @@ What Strict does not mask, continued:
 Under both presets, Sequential records these as they are:
 
 - Whether a checkbox or radio button is ticked.
-- Element `id` and `class` values, and every item of [What Strict does not mask](#what-masking-does-not-cover).
+- Element `class` values, element ids that have only letters, digits, `_` and `-`, and every item of [What Strict does not mask](#what-masking-does-not-cover).
+
+Balanced also records every other element id as it is.
 
 Heatmap data records where visitors click on masked elements: the element's place in the page structure and a cell inside it, never its text. A click inside a blocked element is not counted, unless the blocked part is inside a button or link: then the click counts for that button or link, with no position. See [Heatmap data](/docs/privacy-overview#heatmap-data).
 
@@ -362,11 +378,11 @@ When Sequential stores `$el_href`, it keeps only the origin of a link to another
 
 From 26 October 2026, Sequential stores the link targets that other SDKs send by the same rule: Mixpanel's `$el_attr__href`, Amplitude's `[Amplitude] Element Href`, PostHog's `$external_click_url`, and the `href` values inside PostHog's `$elements` and `$elements_chain`. If Sequential cannot read such a field, it drops the whole field when it holds a link, so a link is never stored unread. Other addresses inside PostHog's elements, such as `attr__src`, stay as they are. Each is up to 128 characters, after redaction.
 
-From 18 October 2026, Sequential also checks element text from every SDK when it stores an event: an email, a card number, a JWT or a Bearer or Basic credential becomes `[redacted]`. See [Privacy at a glance](/docs/privacy-overview#what-sequential-removes-automatically).
+From 18 October 2026, Sequential also checks element text from every SDK when it stores an event: an email in its usual form, a card number, a JWT or a Bearer or Basic credential becomes `[redacted]`. See [Privacy at a glance](/docs/privacy-overview#what-sequential-removes-automatically).
 
 ## Redaction in DevTools data
 
-Redaction is always on. It replaces JWTs, `Bearer` and `Basic` credentials, email addresses, card numbers and values under sensitive keys with `[redacted]`. Sensitive-key redaction does not work on an object your app turns into a string first, such as `JSON.stringify(user)`.
+Redaction is always on. It replaces JWTs, `Bearer` and `Basic` credentials, email addresses in their usual form, card numbers and values under sensitive keys with `[redacted]`. Sensitive-key redaction does not work on an object your app turns into a string first, such as `JSON.stringify(user)`.
 
 Redaction does not catch names, phone numbers, postal addresses, one-time links, or API keys that are not JWTs. Keep secrets out of what your app logs and throws.
 
@@ -391,6 +407,7 @@ These are kinds of gap, not a complete list:
 - An email address with an accented or other non-ASCII letter (`josé@…`, `…@münchen.de`). Redaction misses all of the address, or part of it.
 - An email address written with `%40` in console or error text.
 - A card number of another length, or split another way: two spaces, ` - `, a tab, a non-breaking space or dots between the groups.
+- A card number joined to other digits with nothing between them, such as `12345` right before it, or a `_` between the groups.
 - An object your app turns into a string before it logs it (`JSON.stringify(user)`). The result is text, so redaction does not check its keys.
 
 Network requests and DevTools addresses:
@@ -469,7 +486,7 @@ When you turn message text off again:
 
 ## Mobile apps
 
-On iOS and Android, PostHog's mobile SDK masks on the device. Its defaults are private. You set the masking in your app's code. The project's masking settings do not apply to the recording itself: the configuration that a mobile SDK reads from Sequential has no masking settings.
+On iOS and Android, PostHog's mobile SDK masks on the device. In apps written for iOS or Android, its defaults are private. In a React Native app on Android, a replay can show the text on the screen, also with the default masking. See [React Native](/docs/mobile#react-native). You set the masking in your app's code. The project's masking settings do not apply to the recording itself: the configuration that a mobile SDK reads from Sequential has no masking settings.
 
 Attribute values still applies to the DevTools data that an app sends ([What do the project settings do for app recordings?](#what-do-the-project-settings-do-for-app-recordings)).
 

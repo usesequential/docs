@@ -15,7 +15,7 @@
 2. [Name your events](#name-your-events) `object_action`, past tense, lowercase, joined by `_`, with nothing variable. Filters and funnel steps match the name exactly. `Checkout Started` and `checkout_started` are two different events.
 3. [Add the calls](#add-the-calls) in the SDK that already sends to Sequential.
 4. [Add properties](#add-properties): a few short ones. Never put personal data in a name or a property. Every role can read properties.
-5. [Check it arrived](#check-it-arrived) in Workbench › Events, with the filter Event.
+5. [Check it arrived](#check-it-arrived) in Analyse › Events, with the filter Event.
 6. [Use it in funnels, flows and retention](#use-it-in-funnels-flows-and-retention).
 
 ## Decide what to send
@@ -45,7 +45,7 @@ With named events, you can answer questions such as these:
 |---|---|
 | Of the people who started checkout this week, how many finished? | A funnel from `checkout_started` to `checkout_completed`. |
 | In what order do people reach `project_created`, `invite_sent` and `integration_connected`? | A flow with those three steps. |
-| Which sessions started an export and did not finish it? | [Ask](/docs/ask) and [Evidence](/docs/watch). They read your events when they judge sessions. |
+| Which sessions started an export and did not finish it? | [Ask](/docs/ask) and [Problems › Judged sessions](/docs/watch). They read your events when they judge sessions. |
 
 Custom events also give the judge evidence. The default questions ask what the person came to do (Intent). It also asks how the session ended (Outcome). The judge answers mostly from the session's events.
 
@@ -181,7 +181,7 @@ Add a few short properties that explain the event, such as `plan`, `seats` or `e
 
 > **Anyone in the organisation can read properties**
 >
-> Sequential stores properties as you send them. From 18 October 2026, a property with an element-text name, such as `text` or `selector`, is the exception: Sequential stores an email, a card number, a JWT or a Bearer or Basic credential in it as `[redacted]`. See [Privacy at a glance](/docs/privacy-overview#what-sequential-removes-automatically). Every role can read them on the Events page, including viewers. Sequential keeps them for the organisation's events retention period. You cannot delete one event or one property. See [Retention and deletion](/docs/retention-and-deletion).
+> Sequential stores most properties as you send them. In a property with an element-text name, such as `text` or `selector` (from 18 October 2026), and in error text (from 11 December 2026), it stores an email in its usual form, a card number, a JWT or a Bearer or Basic credential as `[redacted]`. See [Privacy at a glance](/docs/privacy-overview#what-sequential-removes-automatically). Every role can read them on the Events page, including viewers. Sequential keeps them for the organisation's events retention period. You cannot delete one event or one property. See [Retention and deletion](/docs/retention-and-deletion).
 
 ### Never send personal data
 
@@ -204,11 +204,11 @@ Send who the person is with `identify`, not in event properties. See [Identify y
 
 ### Which properties the judge reads
 
-The judge skips a property if its key contains one of these words: email, mail, phone, tel, password, pass, token, secret, address, addr, name, ip, user, username, account, ssn, iban, card. Sequential calls this the key filter. It applies wherever the judge reads events: Evidence, Ask and the Try it preview on the Questions page. See [AI and third parties](/docs/ai-and-third-parties).
+The judge skips a property if its key contains one of these words: email, mail, phone, tel, password, pass, token, secret, address, addr, name, ip, user, username, account, ssn, iban, card. Sequential calls this the key filter. It applies wherever the judge reads events: Problems › Judged sessions, Ask and the Try it preview in Settings › Judge › Questions. See [AI and third parties](/docs/ai-and-third-parties).
 
 Sequential splits a key into words at `_`, `-`, `.`, spaces and capital letters. So the judge skips `plan_name`, `userRole` and `account_type`. It reads `plan`, `role`, `workspace_tier` and `description`.
 
-Sequential stores a value written as a date and time, such as `2026-10-01T09:00:00Z`, as a date. Evidence and Ask do not pass it to the judge. Sequential still stores it.
+Sequential stores a value written as a date and time, such as `2026-10-01T09:00:00Z`, as a date. Problems › Judged sessions and Ask do not pass it to the judge. Sequential still stores it.
 
 If a value is a web address, Sequential removes email addresses, credentials, card numbers and secrets from it before it stores the value. With **Remove query values** on, it also replaces its query values with `[redacted]`, except `utm_*` and ad-click parameters. See [What happens to a web address in a property value?](#what-happens-to-a-web-address-in-a-property-value)
 
@@ -216,9 +216,9 @@ If a value is a web address, Sequential removes email addresses, credentials, ca
 
 1. Trigger the moment in your app.
 
-2. Open **Workbench › Events**.
+2. Open **Analyse › Events**.
 
-3. In **Window**, keep a window that includes today, for example **Last 24 hours**.
+3. In the first list of the controls, keep a window that includes today, for example **Last 24 hours**.
 
 4. Click **Add a filter**.
 
@@ -226,7 +226,7 @@ If a value is a web address, Sequential removes email addresses, credentials, ca
 
 6. Type your event name, or choose it from the name list.
 
-   Result: The name list shows the custom event names of the last 30 days. The name that the most people sent is first.
+   Result: The name list shows the custom event names of the last 30 days that Sequential keeps. The name that the most people sent is first.
 
 Result: Each row of the event list shows your event name. Click a row to open its session at that event. Not there? See [Sequential SDK: exact behaviour](#sequential-sdk-exact-behaviour) and [Per-SDK differences](#per-sdk-differences).
 
@@ -234,10 +234,10 @@ Result: Each row of the event list shows your event name. Click a row to open it
 
 1. Your code calls the SDK's capture or track method with an event name. Properties are optional.
 2. Sequential stores the name exactly as sent. It gives the event the class Custom, because the name is not one of the SDK's own event names. See [Events](/docs/events).
-3. The name becomes a value of the Event field. You can filter on it in Workbench › Events and Workbench › Sessions. You can use it in Workbench › Funnels and Flows.
+3. The name becomes a value of the Event field. You can filter on it in Analyse › Events and Analyse › Sessions. You can use it in Analyse › Funnels and Flows.
 4. When Sequential judges a session, each custom event becomes one line for the judge: the name, then its properties as `key=value` pairs. An event from the [backend SDK](/docs/backend-sdk) gives the judge its name only.
 
-To see a count per event name, open Workbench › Events. In Break down by, choose Event. The chart shows the top names and Everything else. The table lists the names.
+To see a count per event name, open Analyse › Events. In Break down by, choose Event. The chart shows the top names and Everything else. The table lists the names.
 
 The judge reads at most 255 events per session. If a session is longer than 255 events, Sequential leaves out mobile gestures and plain clicks first. Custom events are among the next events that it leaves out.
 
@@ -245,11 +245,11 @@ Custom events give the judge evidence. How much one event changes an answer depe
 
 ## Use it in funnels, flows and retention
 
-Use a custom event as a step in Workbench › Funnels and Flows. On Retention, a custom event can be the start event or the return event. See [Funnels](/docs/funnels).
+Use a custom event as a step in Analyse › Funnels and Flows. On Retention, a custom event can be the start event or the return event. See [Funnels](/docs/funnels).
 
 ### Build a funnel from an event
 
-1. Open **Workbench › Funnels**.
+1. Open **Analyse › Funnels**.
 
 2. In a step, click **Add a filter**.
 
@@ -283,7 +283,7 @@ A filter or a step can match the event name with "is", "contains", "starts with"
 
 ### Which hours and days does a window count?
 
-In Window, Last 24 hours counts the 24 hours up to now. The other windows count whole days in UTC, up to today. Pick days… includes both days, and all of the last day. The count changes when you change the filter. There is no button to run it.
+On Analyse › Events, Last 24 hours counts the 24 hours up to now. The other windows count whole days in UTC, up to today. Pick days… includes both days, and all of the last day. The count changes when you change the filter. There is no button to run it.
 
 ### What happens to a web address in a property value?
 
@@ -291,7 +291,7 @@ If a property value is a web address, Sequential removes email addresses, creden
 
 ### Can a custom event be a retention event?
 
-Yes. On Workbench › [Retention](/docs/retention), set the start event or the return event to your custom event, with an Event filter. For example: people who signed up came back to `invoice_created` on day 7. With no filter, each of them is any event.
+Yes. In Analyse › [Retention](/docs/retention), set the start event or the return event to your custom event, with an Event filter. For example: people who signed up came back to `invoice_created` on day 7. With no filter, each of them is any event.
 
 ## Limits
 

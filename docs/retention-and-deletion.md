@@ -32,7 +32,7 @@ For how many of your users come back, see [Retention](/docs/retention).
 
 | Data | How long Sequential keeps it |
 |---|---|
-| Events (for example page views, clicks and custom events), with the full IP address, and the user, session and account records Sequential builds from them | The organisation's events retention period, counted from when each event arrived. See [The events retention period](#the-events-retention-period) |
+| Events (for example page views, clicks and custom events), with the IP address as the project stores it, and the user, session and account records Sequential builds from them | The organisation's events retention period, counted from when each event arrived. See [The events retention period](#the-events-retention-period) |
 | Identity links: the link between a visitor and the value you passed to `identify()` | No expiry. Under a [server-wide limit](#a-server-wide-limit), a daily run deletes them once they are older than the events period plus 8 days |
 | Session recordings, as something you can play | The organisation's replay period, counted from when the first part of the recording arrived at Sequential. The default is 30 days |
 | Session recordings, as stored files, with the DevTools data recorded with them | The replay period, and about 2 days more. Then the storage deletes them automatically |
@@ -40,8 +40,20 @@ For how many of your users come back, see [Retention](/docs/retention).
 | A heatmap page picture, made from one recording. Sequential's hosted service makes these pictures with its builder service. See [The page picture](/docs/privacy-overview#the-page-picture) | At most 15 minutes, and never longer than its recording |
 | Export files: the events and sessions of a project that an owner or admin exported. See [Export your data](/docs/export-your-data#how-long-sequential-keeps-exports) | You can download them for 7 days after the export finishes. Sequential deletes them within about 1 more day |
 
-- The audit log keeps each team member's IP address and browser with no expiry. Only deleting the organisation removes it. The exception is the entry for a deleted project: see [Delete a project](#delete-a-project).
+- The audit log keeps each entry, with the team member's IP address and browser, for 400 days. If an owner deletes the organisation, the log goes sooner. The entry for a deleted project loses the IP address and the browser after 90 days: see [Delete a project](#delete-a-project).
 - Sequential does not store a copy of the payload that your SDK sent. It stores the event that it builds from it.
+
+## When a range is longer than the data Sequential keeps
+
+Sequential shows only the data that it keeps (see [How long Sequential keeps data](#how-long-sequential-keeps-data)). When a range on a screen is longer than that, the words say so:
+
+| You see | It means |
+|---|---|
+| "since" and a day in a title or a column, for example "Visits, since 3 Dec" | Sequential keeps data only from that day. |
+| "(as far back as Sequential keeps data)" in a sentence, for example "312 events since 3 Dec (as far back as Sequential keeps data)" | The count covers only the data that Sequential keeps. |
+| "Up to" in a title, for example "Up to the last 30 days" | Sequential could not check how far back it keeps data for this range. |
+
+A range of 7 days or less, or one that Sequential keeps in full, reads as before, for example "Last 30 days". The person's page and the Brief say this from 13 December 2026, Analyse and Accounts from 14 December 2026.
 
 ### How long Sequential keeps judgments, feedback, the audit log and brief deliveries
 
@@ -49,7 +61,7 @@ For how many of your users come back, see [Retention](/docs/retention).
 |---|---|
 | Judgments: the AI judge's answers about a session. See [Judgments](/docs/judgments) | About 400 days after the session ends |
 | Your organisation's audit log, with the IP address and browser of the team member who acted | 400 days after each entry, from 23 October 2026. Sequential also deletes the log when an owner deletes the organisation |
-| Sequential's record that an organisation was deleted. See [Delete an organisation](#delete-an-organisation) | No expiry. After 90 days, Sequential removes the names, the slug, the IP address and the browser from it |
+| Sequential's record that an organisation was deleted. See [Delete an organisation](#delete-an-organisation) | 400 days after the deletion, from 23 October 2026. After 90 days, Sequential removes the names, the slug, the IP address and the browser from it |
 | The audit log entry for a deleted project | 400 days, or earlier when the organisation is deleted. After 90 days, Sequential removes the project name, the IP address and the browser from it |
 | Your team's **Right** or **Wrong** on a judgment or on an **Ask** match, and who gave it. For an **Ask** match, it also holds the first 200 characters of the search. See [Feedback and calibration](/docs/feedback-and-calibration) | About 400 days after it was given |
 | The answers of **Judge this recording now**: the judge's answers for one session, without the digest. See [Reading an AI verdict](/docs/reading-verdicts) | Up to 7 days, in a cache. Sequential also deletes them when you delete the project or the organisation |
@@ -59,6 +71,7 @@ For how many of your users come back, see [Retention](/docs/retention).
 | The agent call log: one row each time an agent tool answers a token with success, with the tool, the token and counts. `record_release` writes no row. A token's GET `/api/findings/:n/verification` runs `get_verification`, so it writes a row too. It holds no visitor text. Sequential writes it on a best-effort basis, so a missing row does not prove that no answer was given. See [Privacy at a glance](/docs/privacy-overview) | 400 days, by an automatic expiry |
 | The record of each export: its range, format and state, who started it, and the names, row counts and sizes of its files. See [Export your data](/docs/export-your-data) | No expiry. It goes when the project or the organisation is deleted. **Settings** › **Data out** shows the exports of the last 30 days |
 | Release markers | No expiry |
+| Notes in the journal. See [How long notes stay](/docs/journal#how-long-notes-stay) | An agent's claim: 30 days, or longer while it waits for its fix check. A refuted note: 30 days, unless a person confirms it. Other notes: until someone deletes them. The text goes when a case or a change that the note names is deleted. The earlier versions of a note go with its text. A person who can edit the note can remove their words sooner |
 | Usage counts: events and sessions per day, recordings per day, AI calls and tokens per day, and (from 11 October 2026) stored bytes per day | No expiry. They stay after a project is deleted |
 | The record of each AI call: time, feature, model and token counts, with no text | 25 months |
 | The database's own query log | 7 days |
@@ -91,11 +104,11 @@ From 14 October 2026, a project has no retention period of its own. A period tha
 
 - The period counts from when the event arrived at Sequential. It does not count from the time in the event.
 - Sequential deletes events one week at a time, once a day. So Sequential keeps each event for at least the period, and for up to about a week longer.
-- The user, session and account records use the same period. Sequential deletes them by whole weeks, so a record can stay up to about a week longer than the events that it was built from. When a session's events are deleted, the session goes from **Evidence** and **Workbench** › **Sessions**.
+- The user, session and account records use the same period. Sequential deletes them by whole weeks, so a record can stay up to about a week longer than the events that it was built from. When a session's events are deleted, the session goes from **Problems › Judged sessions** and **Analyse** › **Sessions**.
 
 > **The events period can be shorter than the replay period**
 >
-> If the events retention period is 7 days and the replay period is 30 days, the session goes from **Evidence** and **Workbench** › **Sessions** after about a week. You can no longer find its replay there.
+> If the events retention period is 7 days and the replay period is 30 days, the session goes from **Problems › Judged sessions** and **Analyse** › **Sessions** after about a week. You can no longer find its replay there.
 
 ### When the events retention period changes
 
@@ -130,13 +143,13 @@ Only Sequential support can change it, also with an end date, as for the events 
 - The period counts from when each part of a recording arrived at Sequential. Sequential puts the parts of a recording that arrive in the same 5-minute period together, and counts from the start of that 5-minute period.
 - When the period of the first part of a recording ends, the whole recording expires. You cannot play any part of it anywhere in Sequential. If the period became shorter during the recording, a later part can stop playing earlier.
 - About 2 days after the period ends, the storage deletes the recording files, with the DevTools data in them.
-- Heatmap data follows the replay period too. Sequential deletes it one week at a time, so it can stay stored up to about a week longer. It is never shown after the period: **Workbench** › **Heatmaps** and the API stop showing a day's data when that day's recordings stop being viewable. A shorter period deletes no stored heatmap data.
+- Heatmap data follows the replay period too. Sequential deletes it one week at a time, so it can stay stored up to about a week longer. It is never shown after the period: **Analyse** › **Heatmaps** and the API stop showing a day's data when that day's recordings stop being viewable. A shorter period deletes no stored heatmap data.
 
 ### What Sequential shows after the period
 
-The session stays in **Evidence** and **Workbench** › **Sessions** while Sequential keeps its events.
+The session stays in **Problems › Judged sessions** and **Analyse** › **Sessions** while Sequential keeps its events.
 
-- When the replay period ends, the session's card says "Recording expired", and a table says "Expired". If you open the replay, the player says "This recording has expired.", then for example "Recordings are kept 30 days in this project. This session is older, so its recording is gone."
+- When the replay period ends, the session's card says "Recording expired", and a table says "Expired". If you open the replay, the player says "This recording has expired.", then for example "Recordings are kept 30 days in this project."
 - Only the end of the replay period shows "Expired". A recording that Sequential never received in full shows "No playable recording". This is not related to retention.
 - Up to about a week after the period ends, Sequential removes its index of the recording. Then the session reads "No recording".
 
@@ -153,13 +166,13 @@ Recording settings work the same way. For example, if you make masking stricter 
 
 ## A server-wide limit
 
-A Sequential server can set one retention limit for every project on it. The limit is 7, 30, 90, 180 or 365 days. A server without a limit changes nothing on this page. Sequential's hosted service, the preview, has a limit of 30 days. There, every organisation keeps events and recordings for 7 days, unless Sequential support gives it a longer period, up to 30 days. With 7 days, events stay 7 to 14 days, and the storage deletes recording files 9 days after they are written. Sequential support can exempt the events of an organisation's projects from the limit: see below.
+A Sequential server can set one retention limit for every project on it. The limit is 7, 30, 90, 180 or 365 days. A server without a limit changes nothing on this page. Sequential's hosted service, the preview, has a limit of 30 days. There, every organisation keeps events and recordings for 7 days, unless Sequential support gives it a longer period, up to 30 days. With 7 days, events stay 7 to 16 days, and the storage deletes recording files 9 days after they are written. Sequential support can exempt the events of an organisation's projects from the limit: see below.
 
 When the server has a limit:
 
 - **The shorter period applies.** For events, recordings and heatmap data, the period that applies is the shorter of the organisation's period and the limit. If the limit is lifted, the organisation's period applies to data that arrives after that. Data that was already deleted does not come back.
 - **The settings API shows the limit.** The answer shows the period that applies under `effective` and `org_retention`. When the limit makes a period shorter, the answer also has a `clamps` entry with `reason` `deployment_cap`.
-- **Data goes in weekly blocks.** Sequential deletes data one week at a time. So with a limit of 7 days, events stay 7 to 14 days, and up to about 1 day more until the daily deletion runs. Data stored before the limit was set goes on the same schedule. This includes heatmap data and its hourly pointers to recordings.
+- **Data goes in weekly blocks.** Sequential deletes data one week at a time. So with a limit of 7 days, events stay 7 to 16 days: up to 14 by the weekly blocks, and up to 2 days more until the daily deletion has run. Data stored before the limit was set goes on the same schedule. This includes heatmap data and its hourly pointers to recordings.
 - **Recording files go sooner.** The storage deletes each recording file 2 days after the shorter of the replay period and the limit, counted from when the file was written. This includes files written before the limit was set.
 - **More data is deleted.** Sequential also deletes judgments, **Right**/**Wrong** feedback, identity links and Ask searches. With the default schedule, once this data is older than the organisation's events period plus 8 days, a daily run deletes it. Here the events period is the period in force now, under the limit. The daily run also deletes each case that was last seen before then, with its verdicts, links, verification results and hand-off records. For example, with the preview's default period of 7 days, this is 15 days. With a period of 30 days, it is 38 days.
 - **Runtime issues follow the replay period.** Runtime issues (the errors and failed requests that cases are built from) normally go at the end of the replay period that they arrived with. As a backstop, once a runtime issue is older than the organisation's replay period plus 8 days, a daily run deletes it.
@@ -187,11 +200,11 @@ When the limit makes a period shorter than the organisation's, a line under them
 
 ### Identity links under a limit
 
-When Sequential deletes an identity link, the visitor's anonymous id is no longer linked to the value you passed to `identify()`. Their later events show under the anonymous id until your app calls `identify()` for them again. For up to about 5 minutes after a link is deleted, Sequential can still use it.
+When Sequential deletes an identity link, the visitor's anonymous id is no longer linked to the value you passed to `identify()`. Their later events show under the anonymous id until your app calls `identify()` for them again. Sequential deletes such links in a scheduled pass, and each deletion finishes in the background. Until it finishes, and for up to about 5 minutes after, Sequential can still use the link.
 
 > **Some project settings are not applied**
 >
-> **Properties dropped**, **Properties hashed** and **IP addresses**, under **Data and your team**, say "Saved; nothing applies it yet." **The settings that apply, as JSON** shows them as `ip`, `property_denylist` and `property_hash`. Sequential does not act on them. Sequential stores the full IP address with every event. It does not remove or hash any property.
+> **Properties dropped** and **Properties hashed**, under **Data and your team**, say "Saved; nothing applies it yet." **The settings that apply, as JSON** shows them as `property_denylist` and `property_hash`, and the IP option as `ip`. Sequential does not remove or hash any property. From 26 November 2026, it applies **IP addresses** to events received from then on. See the IP addresses row in [Limits today](/docs/privacy-overview#limits-today).
 
 ## Archive or delete a project
 
@@ -242,7 +255,7 @@ When you delete a project, Sequential records a deletion for the data it stores 
 - Sequential marks the deletion done only when none of the rows are left in storage.
 - Sequential deletes the project's export files at once, and the records of its exports with the project. If it cannot delete the files, it tries again about every hour.
 - For up to about a minute after you delete a project, a page that is still open can deliver heatmap data. Sequential deletes it with the rest of the project's data.
-- The audit log entry for the deletion stays. After 90 days, Sequential removes the project name, the IP address and the browser from it.
+- The audit log entry for the deletion stays for 400 days, or until the organisation is deleted. After 90 days, Sequential removes the project name, the IP address and the browser from it.
 
 Sequential keeps the project's usage counts after the deletion. These are the number of events for each day and source, the number of sessions for each day, the number of recorded sessions for each day, the number and size of the stored recording parts for each day, and a record of each AI call: its time, feature, model and token counts, also added up for each day. From 11 October 2026, they also include the storage size of the project's recordings for each day, and of its other tables that are kept for each project, such as judgments and identity links. The size of its events is not counted for each project. They keep the project's id, but no user, session or event identifiers and no text.
 

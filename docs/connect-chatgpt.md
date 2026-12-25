@@ -9,7 +9,7 @@
 > - **Key:** ChatGPT connects with a sign-in to Sequential, not with a project access token (`sq_pat_…`). You do not copy a secret.
 > - **Works with:** ChatGPT on the web. ChatGPT Plus can add a custom MCP server: Sequential tested it on 9 November 2026, and ChatGPT read and wrote. OpenAI gives every tool to Business and Enterprise/Edu workspaces. On Pro, ChatGPT uses only the tools that read. Free and Go cannot add a custom server.
 > - **Know this:** On the Sequential consent page, you choose what ChatGPT can do. ChatGPT cannot ask for more.
-> - **Know this:** Sequential gives the agent what you tick on its page, whatever the agent asked for.
+> - **Know this:** Sequential gives the agent what you choose on its page, whatever the agent asked for.
 > - **Know this:** ChatGPT asks you before a tool only as its Permission setting says. With the default, Allow low-risk, ChatGPT ran a write without a question in our test.
 > - **Know this:** When you click Disconnect in ChatGPT, ChatGPT tells Sequential, and the connection ends in Sequential too (our test, 9 November 2026).
 > - **Know this:** ChatGPT stays connected: when its one-hour access ends, it renews the connection by itself, without asking you to sign in again (our test, 9 November 2026).
@@ -18,9 +18,9 @@
 
 > **Allow only a request that you started**
 >
-> Above the buttons, the consent page says: "Only allow if you just pressed Connect in ChatGPT yourself." Never click Allow for a request that you did not start.
+> Above the buttons, the consent page says: "Only allow if you just pressed Connect in ChatGPT yourself." Never click an Allow button for a request that you did not start.
 
-1. In Sequential, open **Agents** in the left rail.
+1. In Sequential, open **Settings › Connected agents**.
 
    **If you start in Settings or in onboarding**
 
@@ -56,7 +56,7 @@
 
 9. Choose one project, or all projects of an organisation, and the access. See [The consent page](/docs/connect-claude-ai#the-consent-page): it is the same for ChatGPT.
 
-10. Click **Allow**.
+10. Click the Allow button. It names the level that you chose, for example **Allow full access**.
 
     **If ChatGPT asks you before it uses a tool**
 
@@ -68,7 +68,7 @@ Done when: Sequential sends you back to ChatGPT. Under Connected accounts, the p
 
 1. On the plugin's page in ChatGPT, click **Try in chat**. Ask, for example "Using Sequential, what are the biggest problems in my project this week?"
 
-2. In Sequential, on **Agents**, under Connected, find "ChatGPT (chatgpt.com)".
+2. In Sequential, in **Settings › Connected agents**, under Connected, find "ChatGPT (chatgpt.com)".
 
    Result: After the first tool call, its row shows a time under Last used.
 
@@ -79,15 +79,15 @@ Done when: Sequential sends you back to ChatGPT. Under Connected accounts, the p
 - On ChatGPT Pro, ChatGPT uses only the tools that read, whatever the connection may do (OpenAI, November 2026).
 - A connection to all projects of an organisation works as it does for claude.ai. See [All projects in an organisation](/docs/connect-claude-ai#all-projects-in-an-organisation).
 
-## See the connection under Agents
+## See the connection under Settings › Connected agents
 
-Open Agents in the left rail. A ChatGPT connection has the name "ChatGPT (chatgpt.com)". Everything else is as for claude.ai: see [See the connection under Agents](/docs/connect-claude-ai#see-the-connection-under-agents).
+Open Settings › Connected agents. A ChatGPT connection has the name "ChatGPT (chatgpt.com)". Everything else is as for claude.ai: see [See the connection under Settings › Connected agents](/docs/connect-claude-ai#see-the-connection-under-settings-connected-agents).
 
 ## Disconnect ChatGPT
 
 You can disconnect on either side. Disconnecting in Sequential does not remove the plugin in ChatGPT; ChatGPT then has to connect again.
 
-1. In Sequential, open **Agents**, find "ChatGPT (chatgpt.com)" and click **Disconnect…**. Then click **Disconnect**.
+1. In Sequential, open **Settings › Connected agents**, find "ChatGPT (chatgpt.com)" and click **Disconnect…**. Then click **Disconnect**.
 
    Result: The connection moves under Revoked and expired, as Revoked.
 

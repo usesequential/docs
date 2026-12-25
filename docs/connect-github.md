@@ -31,7 +31,15 @@ Only an owner or an admin of the Sequential organisation can connect a repositor
 
 What the app can do, as the page says: "The app can read pull request data, which on GitHub includes diffs. Sequential reads the title, the description, the author’s role and the merge state, and asks GitHub whether the author can push to the repository. It makes no call for diffs or files. The app can open issues. It has no permission to change your code."
 
+This app does not read the files of your repository. For [code analysis](/docs/code-analysis), only for organisations that Sequential invites, an owner or an admin can also turn on code access for a connected repository. Code access uses a second app, "Sequential Code Read", that reads files.
+
 If you are not an owner of the GitHub organisation, GitHub asks an owner to approve the app first. The page then says: "Nothing is connected yet. An owner of the GitHub organisation must approve the Sequential GitHub app (usesequential). After the approval, start again on this page. The app is then already installed on GitHub."
+
+### Install the app directly
+
+The install page of the Sequential GitHub app (usesequential) on GitHub: [github.com/apps/usesequential](https://github.com/apps/usesequential/installations/new). Use it when an owner of the GitHub organisation installs the app for an admin of the repository. After the install, the admin connects the repository on Settings › Project › GitHub: click **The app is already installed on GitHub**. If the page shows **Install the app on GitHub** in its place, click **Connect GitHub**. GitHub asks the admin to authorise the app and sends them back to Sequential.
+
+From 21 November 2026, when a person installs the app from that page and GitHub sends them back to Sequential, Settings › Project › GitHub says: "You installed the Sequential GitHub app (usesequential) on GitHub. Nothing is connected yet. To connect a repository to this project, click "Connect GitHub"." Click **Connect GitHub**: GitHub asks you to authorise the app and sends you back.
 
 ## Pull requests link themselves
 
@@ -93,9 +101,9 @@ claude_args: '--allowedTools "Bash(gh pr create:*)"'
 
 ## Open an issue from a case
 
-On an open case at the stage New, or Handed off with no link and no hand-off in the last 7 days, an owner or an admin gets **Open an issue for your agent**. It shows only when a connected repository allows issues, is private, is not archived, and the app is not suspended on it. When two or more repositories allow issues, you choose one.
+On an open case at the stage New, or Handed off with no link and no hand-off in the last 7 days, an owner or an admin gets **Open an issue for your agent**, under More ▾ › Hand off. It shows only when a connected repository allows issues, is private, is not archived, and the app is not suspended on it. When two or more repositories allow issues, the item reads **Open an issue for your agent…**, and you choose one in the decision box.
 
-- The issue holds the screened fix brief of the case. A longer issue than 60,000 characters is refused: "No issue was opened. The brief is longer than 60,000 characters, and Sequential never cuts a brief."
+- The issue holds the screened fix brief of the case. The Case: link in the issue names the project, so it opens the case in its own project. A longer issue than 60,000 characters is refused: "No issue was opened. The brief is longer than 60,000 characters, and Sequential never cuts a brief."
 - The case then says "Issue opened:" with the link, and "When a pull request names this case, it links itself here."
 - When an agent asks to take a case, an owner or an admin can also answer with **Approve: open an issue**.
 - Each project has 20 hand-offs to an agent a day. Issues that Sequential opens, webhook hand-offs and the test ping on Settings use one counter. Copy brief and Write a GitHub issue yourself do not count. At the limit: "This project has reached today's limit of hand-offs to an agent. Try again tomorrow."
@@ -104,7 +112,7 @@ The button that opens a new issue in your browser, with the brief in the link, i
 
 ## Disconnect
 
-On Settings › Project › GitHub, click **Disconnect** on the repository. Sequential asks, for example, "Disconnect acme/web? Pull requests there stop linking to cases, and Sequential opens no issues there." Click **Disconnect**, or **Keep**.
+On Settings › Project › GitHub, click **Disconnect** on the repository. Sequential asks, for example, "Disconnect acme/web? Pull requests there stop linking to cases, and Sequential opens no issues there." Click **Disconnect**, or **Keep**. A disconnect also deletes every code analysis of the repository in this project.
 
 To remove the app from GitHub, use **Open the app on GitHub**.
 

@@ -14,7 +14,7 @@
 >
 > - For a description, your question and the event summaries go to [the third party that runs the judge](#your-question-goes-to-a-third-party). Funnel, retention and person lines do not.
 > - In the app, Ask has its own daily allowance per project. Unless a saved answer matches, each description uses it.
-> - Ask links and answers on your Board run again when opened. Read-only does not stop [an agent's spend](#ask-from-an-agent).
+> - Ask links and saved answers run again when opened. Read-only does not stop [an agent's spend](#ask-from-an-agent).
 
 ## What a line can ask
 
@@ -23,48 +23,44 @@ Type one line.
 | You type | Ask reads it as | The answer |
 |---|---|---|
 | Steps with arrows (→ or ->), such as `Signed Up → Workspace Created` | A funnel | How many people reached the first step and went on to the last, in the last 7 days |
-| Words such as "retention", "churn" or "come back", such as "do people come back" | Retention | How many of the people who first came in the last 8 weeks came back on day 1, 7, 14 and 28 |
+| Words such as "retention", "churn" or "come back", such as "do people come back" | Retention | How many of the people who first came in the last 8 weeks (as far back as Sequential keeps data) came back on day 1, 7, 14 and 28 |
 | An email, or "find" or "who is" and a name, such as "find Amara" | A person | Up to 8 people whose name, email or account matches, seen in the last 7 days |
 | Anything else, 3–200 characters | A description of sessions | The sessions of the last 7 days whose events show it |
 
-Under the box, Ask says how it reads your line before you press Enter. With nothing typed, it says "Steps with arrows make a funnel, a name or an email finds a person, anything else the judge reads sessions for."
+Ask reads your line this way when you ask in Ask or jump (⌘K), or from an Ask link. In Ask or jump, type at least 3 characters. The row "Ask the judge across sessions" shows your line. Press Enter, or click the row. The Answer panel opens at the right of the page. An Ask line on a page, such as "Ask about this week" on the Brief, always sends your line to the judge, as a description of sessions.
 
 - Funnel: put arrows (→ or ->) between the steps. "funnel A, B, C" also works. A step that starts with "/" is a page. Any other step is an event name. A funnel has at most 10 steps.
 - Retention: name the days in the line, for example "retention on day 3 and day 30". Without days, Ask uses day 1, 7, 14 and 28.
 
 ### Funnel, retention and person lines
 
-- If fewer than 20 people reached the first step in the last 7 days, Ask also reads the last 30 days. It shows the 30 days when they have more people at the first step.
+- If fewer than 20 people reached the first step in the last 7 days, Ask also reads the last 30 days that Sequential keeps. It shows those days when they have more people at the first step.
 - If your app sent no event with the name of a step, the answer says "Your app sent no event called …". It can also ask "Did you mean …?" with the closest name.
 - Person: people search reads names, emails and accounts. If it finds nobody, click Ask the judge about “…” instead to send the line to the judge.
-- Open in Workbench opens a funnel or a retention answer in the Workbench. A funnel opens with the days of the answer. When the answer left your team out, "Leave out people marked as your team" is on there too. Open these sessions in the Workbench lists the sessions where every step of a funnel happened, in any order.
-- When Hide our team is on, on Evidence or People, a description and a funnel leave your team's sessions out. A funnel answer then says how many people it left out, with the same line as Workbench › Funnels, for example "Leaves out 3 people marked as your team who did step 1."
+- Open in Analyse opens a funnel or a retention answer in Analyse. A funnel opens with the days of the answer. When the answer left your team out, "Leave out people marked as your team" is on there too. Open these sessions in Analyse lists the sessions where every step of a funnel happened, in any order.
+- When Hide our team is on, in Problems › Judged sessions or People, a description and a funnel leave your team's sessions out. A funnel answer then says how many people it left out, with the same line as Analyse › Funnels, for example "Leaves out 3 people marked as your team who did step 1."
 
 ## Your question goes to a third party
 
 > **Important**
 >
-> Sequential sends the event summaries and your question to the third party that runs the judge. Keep customers' names and emails out of your question. Sequential shortens long text but does not scan it for personal data. So Sequential sends an id in a path, such as /users/123, unchanged. It also sends an email in a button or error message unchanged. Funnel, retention and person lines do not go to the judge. See [AI and third parties](/docs/ai-and-third-parties).
+> Sequential sends the event summaries and your question to the third party that runs the judge. Keep customers' names and emails out of your question. Sequential does not scan your question for personal data. It removes emails in their usual form from the event summaries, but a name in a button or an error message, or an id in a path, such as /users/123, can still go. Funnel, retention and person lines do not go to the judge. See [AI and third parties](/docs/ai-and-third-parties).
 
 ## How to use it
 
-1. Click **Ask** in the left rail, or press G, then A.
+1. Press ⌘K on a Mac, or Ctrl K on other computers. Or click an Ask line on a page, such as "Ask about this week" on Brief.
 
 2. Type one line into the box.
 
-3. Read the line under the box.
-
-   Result: It says how Ask reads your line.
-
-4. Press Enter or click **Ask**.
+3. Press Enter or click **Ask**.
 
    Result: For a description, the answer says "Reading N sessions…" or "Reading this week’s sessions…" while the judge reads. This can take up to a minute.
 
-5. Click a session card.
+4. Click a session card.
 
    Result: The session opens in the peek, at its moment.
 
-Each answer stays in the thread. Ask keeps answers only while the tab is open. To see an answer again later, click Keep on board: it keeps the answer on your Board. Ask again runs the line again.
+Each answer stays in the Answer panel, newest first. Ask keeps answers only while the tab is open. To keep an answer from Ask or jump, or from an Ask link, click **Save**. The panel then says "Saved to Analyse › Saved", and the answer shows in Analyse › Saved. There, **Ask again** runs the line again. To ask more, click **Ask a follow-up**. When an answer fails, it can show **Try again**.
 
 ### What it needs
 
@@ -107,6 +103,8 @@ Examples of behaviour that Ask can find:
 | You see | What it tells you |
 |---|---|
 | The headline, for example "3 of 200 sessions match, 2 more were close." | How many sessions the judge read. Check it before you trust an empty or short list. |
+| The line under the headline, for example "5 of 8 matching sessions point to the same moment: “Apply code”." | Where the matches point: the event that the judge picked in more than half of them. When no event has more than half, the line names the most common one, for example "The matching sessions point to different moments. The most common is “Apply code”, in 3 of 8." A moment that Sequential does not name, such as a click on an element whose text it hides, is not counted. With fewer than 2 counted matches, there is no such line. |
+| Open cases these sessions hit | Up to 3 open cases that the matching sessions belong to, most matches first, for example "F-2 · pay is not a function · 5 people in the last 7 days · 3 of the 8 matching sessions". Click one to open the case. The number of people is the case's own, over the last 7 days, not the people among the matches. When the newest sessions are not counted yet, when the window starts before the last 30 UTC days, today included (only those days are looked at), or when the project has more than 500 open cases (only the 500 seen most recently are looked at), the list says so, even when it finds no case, and a case can be missing. Otherwise, with no open case, or when Sequential could not read the cases, there is no list. |
 | A match | The judge's confidence that the session shows what you described. It is not how similar the session is. |
 | The first cards | The matches that the judge rated at least 70 % likely |
 | Less certain | The matches from 40 % to 70 %. Below 40 %, the cut-off, Ask lists no session. |
@@ -124,7 +122,7 @@ The near-miss and too-short counts show only when they are above 0. So an empty 
 - "No playable recording" means that Sequential never received the full recording.
 - A click opens the session in the peek, at its moment. Under "Why you are seeing this", it can show your question.
 - A session can open at a slightly different moment. The moment counts time from the session's first event, not from the start of the recording.
-- Ask reads the recording state of each result when it answers. To see a newer state, click Ask again.
+- Ask reads the recording state of each result when it answers. To see a newer state, ask the same question again.
 - If the judge picked no event, the card can show the moment of the background judgment instead.
 - Under each card, "A match for your question?" has Right and Wrong, as two small buttons. Your click says whether the session matches your question. Each button says what it does when you point at it, for example "Right: saved as your feedback on this match. It counts in your own score, not in how often people agree with the judge." The note beside them then says "Saved" or "Not saved".
 - Sequential stores your click with the first 200 characters of your question, for about 400 days. It does not count in Calibration ([Check the judge and read Calibration](/docs/feedback-and-calibration)).
@@ -134,14 +132,14 @@ The near-miss and too-short counts show only when they are above 0. So an empty 
 For a description:
 
 1. Ask picks candidates: up to the 2,000 most recently active sessions in the last 7 days.
-2. Ask orders them. If background judging is on, the sessions that [Evidence](/docs/watch) ranks highest come first.
+2. Ask orders them. If background judging is on, the sessions that [Problems › Judged sessions](/docs/watch) ranks highest come first.
 3. The judge reads one batch of up to 200 sessions.
 4. Ask lists only likely matches, strongest first. Ask does not show the sessions that the judge rated below its cut-off.
 
 In detail:
 
 - A candidate has a session id and at least 3 events in the last 7 days. Ask takes up to the 2,000 most recently active sessions.
-- If background judging is on for your project, the sessions that Evidence ranks highest come first. The rest follow, newest first.
+- If background judging is on for your project, the sessions that Problems › Judged sessions ranks highest come first. The rest follow, newest first.
 - A batch holds up to 200 sessions.
 - The judge gives two answers for each session: how likely the session shows what you described, and which event shows it best. It writes no summaries or explanations.
 - Ask reads events, so it also finds sessions without a recording.
@@ -152,15 +150,14 @@ What the headline numbers mean:
 - Near misses, for example ", 2 more were close" in the headline: the judge read these sessions, but their match was below the cut-off: at least 20 % and less than 40 % (0.2 to 0.4). The headline counts them. Ask does not list them.
 - Too short to judge, for example "2 sessions were too short to judge." or "1 session was too short to judge.": the judge did not read these sessions.
 - Not every session read: a note under the headline gives N of M sessions in the last 7 days. It shows when the last 7 days have more candidates than one batch of up to 200 sessions. N is the sessions that the judge read, M the number of candidates. If M is 2,000, Ask may have left out older sessions of the last 7 days.
-- The judge reads the sessions that Ask put first: with background judging on, the ones that Evidence ranks highest, then the newest.
+- The judge reads the sessions that Ask put first: with background judging on, the ones that Problems › Judged sessions ranks highest, then the newest.
 - "Some sessions could not be read, so the answer may miss a few." means that part of the batch failed.
 
-With background judging on, the batch favours the sessions that Evidence ranks highest. So an ordinary behaviour, such as a smooth first purchase, can be missing from the answer.
+With background judging on, the batch favours the sessions that Problems › Judged sessions ranks highest. So an ordinary behaviour, such as a smooth first purchase, can be missing from the answer.
 
 When part of a batch fails:
 
 - Sequential does not save an answer when part of the batch failed. If you run the same question again, the judge judges the whole batch again.
-- Ask again runs the line again from the first batch.
 
 What the judge reads: for each session, a summary of the events. It is the same event summary that background judging uses ([How the judge works](/docs/judgments)):
 
@@ -171,7 +168,7 @@ What the judge reads: for each session, a summary of the events. It is the same 
 - custom event names, and properties whose keys do not look personal
 - session facts: duration, device, browser, OS, country, entry page, page count, whether the user was identified, and any DevTools error counts
 
-Sequential does not send the session's user id.
+Sequential does not send the session's user id field. An id can still be in the summary when it is part of other text, for example a page path, the text of an element, an error message or an event property.
 
 Sequential trims long sessions to 255 events. It keeps errors, rage clicks, dead clicks, form submits and page views ahead of custom events and ordinary clicks.
 
@@ -193,15 +190,15 @@ See also [Limits and defaults](/docs/limits#ask).
 | Limit | What happens |
 |---|---|
 | Ask's allowance in the app | The default is 2,000,000 input tokens per project per UTC day. For a new organisation, in its first 30 days, it is 200,000. It resets at midnight UTC. Ask and background judging do not use each other's allowance. The app does not show the limit. See [Daily allowances](/docs/limits#daily-allowances). |
-| Ask links | An Ask link runs Ask when someone opens it. Unless a saved answer matches, each opening uses the project's Ask allowance. See [Share a search link](#share-a-search-link). |
-| Answers on your Board | An answer on your Board runs again each time you open the Board. Unless a saved answer matches, each run of a description uses the project's Ask allowance. |
+| Ask links | An Ask link opens Brief, and the Ask panel asks its line. Unless a saved answer matches, each opening uses the project's Ask allowance. See [Share a search link](#share-a-search-link). |
+| Saved answers | A saved answer runs again each time you open Analyse › Saved. Unless a saved answer matches, each run of a description uses the project's Ask allowance. |
 | Window | A description reads only the last 7 days. Ask has no date range and no filters ([Filters, date ranges and saved views](/docs/filters-and-saved-views)). |
 | Long sessions | Sequential trims long sessions to 255 events. |
-| Question log | Sequential logs questions. It keeps each question, who asked and its counts for 180 days. For an agent, who asked is the id of its token. |
+| Question log | Sequential logs questions. It keeps each question, who asked and its counts for 180 days, or less under a server-wide limit: see [A server-wide limit](/docs/retention-and-deletion#a-server-wide-limit). For an agent, who asked is the id of its token. |
 
 ### Allowance and saved answers
 
-- Ask in the app has its own allowance: 2,000,000 input tokens per project per UTC day by default. Background judging, Try on a session on the Questions page and Ask from an agent each have a separate one.
+- Ask in the app has its own allowance: 2,000,000 input tokens per project per UTC day by default. Background judging, Try on a session in Settings › Judge › Questions and Ask from an agent each have a separate one.
 - Your Sequential server sets the allowance, with `ASK_DAILY_TOKENS`.
 - If Sequential cannot read the allowance, it does not run Ask and spends nothing. The server answers 503 `budget_unavailable` with `Retry-After: 30`. A saved answer still returns.
 - When the message is "The judge is not available right now. Try again in a minute.", Sequential cannot read the Ask allowance for a moment. The server answers 503 `budget_unavailable`. Nothing was spent.
@@ -210,7 +207,7 @@ See also [Limits and defaults](/docs/limits#ask).
 
 When Ask uses a saved answer:
 
-- Ask again returns the saved answer only if the judge judged the whole first batch within the hour and the same sessions are still first in line.
+- When you ask the same question again, Ask returns the saved answer only if the judge judged the whole first batch within the hour and the same sessions are still first in line.
 - Ask ignores double quotes, backticks and extra spaces in the question.
 - Ask does not ignore apostrophes and capitals. A question that differs only in these is a new question.
 - If new sessions change the batch, Ask does a new run.
@@ -232,8 +229,8 @@ Which tokens and connections have `ask:use` ([Connect your agent](/docs/quicksta
 | A token from "Make a token", under Settings › Agents & tokens (owners and admins) | Yes, if you select "asks the judge" (`ask:use`) |
 | The presets "Read cases", "Fix loop agent", "Release bot" and "CLI and CI" | No |
 | The token that onboarding makes for your agent | Yes |
-| A connection by signing in, with "Read and investigate" | Yes |
-| A connection by signing in, with "Without Ask, so it spends no AI budget" | No |
+| A connection by signing in, with "Full access" or "Read and ask", or "Custom" with "Ask the judge" ticked | Yes |
+| A connection by signing in, with "Read only", or "Custom" without "Ask the judge" | No |
 
 ### What the agent gets
 
@@ -264,7 +261,7 @@ Which tokens and connections have `ask:use` ([Connect your agent](/docs/quicksta
 
 ## Next steps
 
-- [Evidence: the sessions worth a look](/docs/watch): the ranking that Ask reads first, with background judging on.
+- [Problems › Judged sessions: the sessions worth a look](/docs/watch): the ranking that Ask reads first, with background judging on.
 - [How the judge works](/docs/judgments): how background judging reads a session.
 - [Reading a verdict](/docs/reading-verdicts): read a verdict and its percent.
 - [Ask or jump (⌘K)](/docs/search-or-jump-to): ask or jump from the ⌘K box.

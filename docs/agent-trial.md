@@ -19,10 +19,10 @@ No account is needed to start.
 
 ### For coding agents
 
-1. **Create a trial.** Send one call: `POST https://api.usesequential.com/api/agent/provision` with the JSON body `{"owner_email": "<the person's email>", "platform": "web"}`. `platform` is `web`, `ios`, `android` or `react-native`. If you do not have the person's email, ask for it. The answer is 201 with `ingest_key`, `install.snippet` (the code that adds the SDK, with the key in it) and `claim_url`. [What the agent calls](#what-the-agent-calls) and [Errors and what the agent should do](#errors-and-what-the-agent-should-do) give the details.
+1. **Create a trial.** Send one call: `POST https://api.usesequential.com/api/agent/provision` with the JSON body `{"owner_email": "<the person's email>", "platform": "web"}`. `platform` is `web`, `ios`, `android` or `react-native`. For React Native, Sequential accepts events, and recordings after the claim, but we have not verified either with a real app yet. Before you start, tell the person, and read [React Native](/docs/mobile#react-native). If you do not have the person's email, ask for it. The answer is 201 with `ingest_key`, `install.snippet` (the code that adds the SDK, with the key in it) and `claim_url`. [What the agent calls](#what-the-agent-calls) and [Errors and what the agent should do](#errors-and-what-the-agent-should-do) give the details.
 2. **Add the snippet.** On a website, use the [Sequential SDK](/docs/sequential). Keep both parts of the snippet: the small inline script and the tag. The inline script keeps calls such as `sequential.identify()` until the SDK loads. The key of a trial works only with the Sequential SDK on a website, and with the PostHog SDK in an iOS, Android or React Native app ([Mobile apps](/docs/mobile)). To keep the PostHog, Mixpanel, Amplitude, Pendo or Smartlook SDK of a website, the person claims the trial first. Then the person copies the key of that source on Settings › Setup ([Install Sequential](/docs/install)).
 3. **Check that events arrive.** Before the claim, a website trial accepts events only from `localhost`. Run the site on your computer and open a few pages in a normal browser, or ask the person to do it. Sequential refuses a browser that runs headless or says that it is a bot, so a check with a headless browser shows nothing. A mobile trial accepts events from any build. Recording starts after the claim.
-4. **Propose questions for this product.** From 11 November 2026, the trial's token can do it. For each tool call, send one JSON-RPC POST to `mcp.url`, with `mcp.token` as the bearer token. Read the questions with `get_rubric`. Send at most 3 changes as one proposal with `propose_rubric`: the whole document and `base_version`. Keep each text short. Do not send `preview_session_id`. The answer has `status: "check_pending"` and `apply_url`. Give the person the `apply_url`. Sequential checks the text after the claim. Then an owner or an admin applies it on the Questions page. If Sequential refuses the call, do not try again with new ids: tell the person.
+4. **Propose questions for this product.** From 11 November 2026, the trial's token can do it. For each tool call, send one JSON-RPC POST to `mcp.url`, with `mcp.token` as the bearer token. Read the questions with `get_rubric`. Send at most 3 changes as one proposal with `propose_rubric`: the whole document and `base_version`. Keep each text short. Do not send `preview_session_id`. The answer has `status: "check_pending"` and `apply_url`. Give the person the `apply_url`. Sequential checks the text after the claim. Then an owner or an admin applies it in Settings › Judge › Questions. If Sequential refuses the call, do not try again with new ids: tell the person.
 5. **Tell the person to claim the trial within 72 hours.** The email "A Sequential project was set up for this address" has the link. Before the claim, the trial accepts at most 100 sessions. The claim stops the localhost rule and the limit of 100 sessions. After the claim, Sequential records mobile apps and judges new sessions.
 
 ### What the agent calls
@@ -55,7 +55,7 @@ The answer is 201 with:
 | 403 `trial_replay_after_claim` | A mobile app sent a recording | Claim the trial |
 | 402 `trial_session_cap` | The trial used its 100 sessions | Claim the trial |
 | 429 `trial_proposal_cap` | The trial has 2 proposals already. Before the claim, a trial keeps at most 2 | Tell the person to claim the trial |
-| 403 `trial_token_no_preview` | The trial's token sent `preview_session_id`. Its token never runs a preview, also after the claim: a preview is a paid AI run that a person starts | Send the proposal without `preview_session_id`. A member can test it on the Questions page |
+| 403 `trial_token_no_preview` | The trial's token sent `preview_session_id`. Its token never runs a preview, also after the claim: a preview is a paid AI run that a person starts | Send the proposal without `preview_session_id`. A member can test it in Settings › Judge › Questions |
 | 401 `unknown_ingest_key` | The trial expired. The key stops working within about a minute after expiry. Sequential deletes the trial within the next hour | Set up a new trial |
 
 ## Claim the trial
@@ -91,7 +91,7 @@ No sessions yet? Before the claim, a website trial accepts events only from `loc
 | Sessions | 100 sessions. |
 | Time | 72 hours. Data is kept 7 days. The 7 days also apply after you claim the trial. |
 | AI | No AI. Sequential does not judge the sessions, and the agent tools withhold visitor text as `{"withheld": "not screened"}`. Sequential sends nothing to the judge. |
-| Proposed questions | From 11 November 2026, the agent can propose a change to the questions. Sequential keeps at most 2 proposals. No person sees one until it passes its text check, which runs after the claim. The check runs when an owner, an admin or a member opens the Questions page or clicks Apply. A proposal that passes shows there, under the name "Agent trial". A proposal that fails is closed and never shows, and the audit log has one row. Nothing changes in the questions until an owner or an admin applies the proposal. |
+| Proposed questions | From 11 November 2026, the agent can propose a change to the questions. Sequential keeps at most 2 proposals. No person sees one until it passes its text check, which runs after the claim. The check runs when an owner, an admin or a member opens Settings › Judge › Questions or clicks Apply. A proposal that passes shows there, under the name "Agent trial". A proposal that fails is closed and never shows, and the audit log has one row. Nothing changes in the questions until an owner or an admin applies the proposal. |
 
 What Sequential keeps from a trial, and for how long: [Privacy at a glance](/docs/privacy-overview#agent-trials).
 
@@ -158,7 +158,7 @@ Until you accept, Sequential does not judge the sessions of the project, and the
 
 After the claim, the agent keeps its token until the token expires, 3 days after setup. Claiming does not extend it. To revoke it sooner:
 
-- Go to Agents, where it shows as "Agent trial".
+- Go to Settings › Connected agents, where it shows as "Agent trial".
 - Until you accept the terms of a project that Sequential added when you signed in, the app opens no page of the project except Settings. Go to Settings › Agents & tokens instead. There it shows "made by an agent trial".
 
 ## Not you?

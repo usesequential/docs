@@ -40,7 +40,55 @@ Variants (tabs on the page; each is written out below): Already using PostHog ·
 posthog.init('YOUR_POSTHOG_INGEST_KEY', { api_host: 'https://api.usesequential.com' });
 ```
 
-Do not add a second posthog-js or a second `posthog.init`: change the one you have. A tag-manager template has fields for the project token and `api_host`. Keep every other option you pass, for example `person_profiles`, `capture_pageview` and consent settings.
+Do not add a second posthog-js or a second `posthog.init`: change the one you have. A tag-manager template has fields for the project token and `api_host`. Keep the other options you pass, for example `person_profiles` and `capture_pageview`, with one exception: if you set `flags_api_host`, `asset_host` or `rewriteRequestPath`, remove it, because it can send requests to another server than `api_host`.
+
+> **If visitors can refuse tracking, keep their choice**
+>
+> posthog-js stores the choice of a visitor (`opt_out_capturing()`, `opt_in_capturing()`) under a name that contains the project token. With a new token, it does not find an old refusal, and it sends events for a visitor who refused.
+>
+> You need to do nothing if your site calls `posthog.init` only after the visitor has agreed. If not, use this code in place of your `posthog.init` call, in the same release as the new token, and keep your other options in it. It is also right if you have already changed the token: a choice that the visitor made since then wins.
+>
+> After a refusal, posthog-js sends nothing, and Sequential’s recorder does not start. If the browser blocks its storage, or the storage is full, the code cannot be sure of the choice. It then treats the visitor as one who refused.
+
+With the choice of visitors kept:
+
+```js
+let posthogRefused = true; // until the old choice is read
+try {
+  const before = '__ph_opt_in_out_' + 'YOUR_OLD_PROJECT_TOKEN';
+  const now = '__ph_opt_in_out_' + 'YOUR_POSTHOG_INGEST_KEY';
+  localStorage.setItem(now + '_test', '0'); // stops here if the storage is full
+  localStorage.removeItem(now + '_test');
+  const choice = localStorage.getItem(now) ?? localStorage.getItem(before);
+  posthogRefused = choice === '0';
+  if (choice !== null) localStorage.setItem(now, choice);
+} catch {} // the storage is blocked or full
+if (posthogRefused) (window.sequentialReplay = window.sequentialReplay || []).push('optOut');
+
+posthog.init('YOUR_POSTHOG_INGEST_KEY', {
+  api_host: 'https://api.usesequential.com',
+  ...(posthogRefused && { opt_out_capturing_by_default: true, advanced_disable_flags: true }),
+});
+```
+
+When a visitor decides on a page, tell both posthog-js and Sequential’s recorder. Events from before a refusal can still arrive.
+
+```js
+// when a visitor refuses:
+posthog.opt_out_capturing();
+posthog.set_config({ advanced_disable_flags: true });
+(window.sequentialReplay = window.sequentialReplay || []).push('optOut');
+
+// when a visitor agrees:
+posthog.opt_in_capturing();
+(window.sequentialReplay = window.sequentialReplay || []).push('optIn');
+```
+
+This code is for the default settings, which keep the choice in local storage. If you set `opt_out_capturing_cookie_prefix`, use your prefix in place of `__ph_opt_in_out_` in both names. If you set `consent_persistence_name`, use that name for both, and keep the option. If your site keeps the choice in a cookie, read it from there. Put the code before the recorder tag. If it runs later, for example in a bundle, also add `data-opt-out` to the recorder tag, and push `'optIn'` on each page where the visitor has agreed: see [the recorder’s opt-out](/docs/privacy-overview#with-posthog-mixpanel-amplitude-or-pendo).
+
+If the storage is blocked or full when the visitor decides, the browser may not keep the choice. While that lasts, the code treats the visitor as one who refused on each new page. When the storage works again, ask the visitor again.
+
+To check it, refuse tracking on the site before the change. After the change, load the site again in the same browser: the network log must show no POST request to the API URL. Tested on 23 December 2026 with posthog-js 1.434.7.
 
 ### New install: npm (bundled apps)
 
@@ -108,7 +156,7 @@ What it records and masks is set per project in Sequential (Settings › Recordi
 
 3. Look for requests to the API URL (`api_host`) that answer 2xx.
 
-Done when: In Sequential, step 3 of the project setup says "It works" when the first event arrives. Then your source's line on Settings › Setup says "receiving". The first event can take up to about a minute to appear.
+Done when: In Sequential, step 3 of the project setup says "It works" once what your source sent shows in Sequential. Then your source's line on Settings › Setup says "receiving". The first event can take up to about a minute to appear.
 
 ### If it does not work
 

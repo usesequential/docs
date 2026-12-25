@@ -31,6 +31,53 @@ mixpanel.init('YOUR_MIXPANEL_INGEST_KEY', { api_host: 'https://api.usesequential
 
 Keep every other option you pass. If the init reads the token from an environment variable, change the variable instead of the code.
 
+> **If visitors can refuse tracking, keep their choice**
+>
+> The Mixpanel SDK stores the choice of a visitor (`opt_out_tracking()`, `opt_in_tracking()`) under a name that contains the project token. With a new token, it does not find an old refusal, and it sends events for a visitor who refused.
+>
+> You need to do nothing if your site calls `mixpanel.init` only after the visitor has agreed. If not, use this code in place of your `mixpanel.init` call, in the same release as the new token, and keep your other options in it. It is also right if you have already changed the token: a choice that the visitor made since then wins. It needs version 2.85.0 or later of `mixpanel-browser`, because `consent_mode` came with that version.
+>
+> After a refusal, the Mixpanel SDK sends nothing, and Sequential’s recorder does not start. If the browser blocks its storage, or the storage is full, the code cannot be sure of the choice. It then treats the visitor as one who refused.
+
+```js
+let mixpanelRefused = true; // until the old choice is read
+try {
+  const before = '__mp_opt_in_out_' + 'YOUR_OLD_PROJECT_TOKEN';
+  const now = '__mp_opt_in_out_' + 'YOUR_MIXPANEL_INGEST_KEY';
+  localStorage.setItem(now + '_test', '0'); // stops here if the storage is full
+  localStorage.removeItem(now + '_test');
+  const choice = localStorage.getItem(now) ?? localStorage.getItem(before);
+  mixpanelRefused = choice === '0';
+  if (choice !== null) localStorage.setItem(now, choice);
+} catch {} // the storage is blocked or full
+if (mixpanelRefused) (window.sequentialReplay = window.sequentialReplay || []).push('optOut');
+
+mixpanel.init('YOUR_MIXPANEL_INGEST_KEY', {
+  api_host: 'https://api.usesequential.com',
+  ...(mixpanelRefused && { opt_out_tracking_by_default: true }),
+  // without cookies, the SDK cannot keep a refusal in any other way
+  ...(mixpanelRefused && !navigator.cookieEnabled && { consent_mode: 'require_consent' }),
+});
+```
+
+When a visitor decides on a page, tell both the Mixpanel SDK and Sequential’s recorder. Events from before a refusal can still arrive.
+
+```js
+// when a visitor refuses:
+mixpanel.opt_out_tracking();
+(window.sequentialReplay = window.sequentialReplay || []).push('optOut');
+
+// when a visitor agrees:
+mixpanel.opt_in_tracking();
+(window.sequentialReplay = window.sequentialReplay || []).push('optIn');
+```
+
+This code is for the default settings, which keep the choice in local storage. If you set `opt_out_tracking_cookie_prefix`, use your prefix in place of `__mp_opt_in_out_` in both names. If you set `opt_out_tracking_persistence_type` to `cookie`, read the cookie in the same way. Put the code before the recorder tag. If it runs later, for example in a bundle, also add `data-opt-out` to the recorder tag, and push `'optIn'` on each page where the visitor has agreed: see [the recorder’s opt-out](/docs/privacy-overview#with-posthog-mixpanel-amplitude-or-pendo).
+
+If the storage is blocked or full when the visitor decides, the browser may not keep the choice. While that lasts, the code treats the visitor as one who refused on each new page. When the storage works again, ask the visitor again.
+
+To check it, refuse tracking on the site before the change. After the change, load the site again in the same browser: the network log must show no POST request to the API URL. Tested on 23 December 2026 with mixpanel-browser 2.88.0.
+
 ### New install: npm (bundled apps)
 
 Install the package, then initialise it once, in browser-only code.
@@ -87,7 +134,7 @@ What it records and masks is set per project in Sequential (Settings › Recordi
 
 3. Look for requests to the API URL (`api_host`) that answer 2xx.
 
-Done when: In Sequential, step 3 of the project setup says "It works" when the first event arrives. Then your source's line on Settings › Setup says "receiving". The first event can take up to about a minute to appear.
+Done when: In Sequential, step 3 of the project setup says "It works" once what your source sent shows in Sequential. Then your source's line on Settings › Setup says "receiving". The first event can take up to about a minute to appear.
 
 ### If it does not work
 

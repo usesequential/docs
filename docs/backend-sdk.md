@@ -13,7 +13,7 @@
 
 > **In short**
 >
-> - A server error opens a [case](/docs/findings) from its first occurrence. The case shows "your server" in place of a page.
+> - A server error opens a [case](/docs/findings) from its first occurrence. When all its occurrences came from your server, the case shows "your server" in place of a page.
 > - Server events do not use your sessions. The project's event rate limit counts them.
 
 ## Install the SDK
@@ -142,7 +142,7 @@ Right after a visitor calls `identify()`, Sequential cannot check this yet. It m
 
 ### How Sequential finds the person and the session in detail
 
-- A visitor can change their own cookie. So Sequential drops a context that belongs to a different visitor. The event then stays on the user, in no session, and `stats.context_dropped` counts it.
+- A visitor can change their own cookie. So Sequential drops a context that belongs to a different visitor. The event then stays on the user, in no session, and `stats.context_dropped` counts it. Sequential does not check the session id in the context. Do not use the context as proof of who sent a request.
 - The context belongs to the user when its visitor id is the user id. It also belongs to the user when that visitor called `identify()` with the user id. After `identify()`, the cookie keeps the anonymous visitor id until the next page load.
 - A context without a `userId` cannot be checked. Sequential accepts it and counts it in `stats.context_unverified`. This is not a refusal. The Refused line on Settings › Project does not show it.
 - Sequential stores the key that it used as the event's user id. The person views find the person from it when they read, as for browser events. See [Identify your users](/docs/identify-users).
@@ -175,7 +175,7 @@ To send the header from your page, read the cookie, decode its value one time wi
 
 ## Send an error
 
-An error from your server, such as a 5xx that your API answered, can open a [case](/docs/findings), as a browser error can. It opens the case from its first occurrence. The case shows "your server" in place of a page.
+An error from your server, such as a 5xx that your API answered, can open a [case](/docs/findings), as a browser error can. It opens the case from its first occurrence. When all its occurrences came from your server, the case shows "your server" in place of a page.
 
 ```ts
 // An exception that your code caught, for example a failed job or a failed payment.
@@ -202,7 +202,7 @@ app.use((req, res, next) => {
 ```
 
 - Send the route template, such as `/orders/:id`. Ids in the path make one problem into many cases.
-- Sequential stores your error messages as you send them. Keep personal data out of them.
+- From 11 December 2026, Sequential replaces an email address in its usual form, a card number, a JWT and a Bearer or Basic credential in your error messages with `[redacted]`. It does not find names, phone numbers or other personal data. Keep them out of error messages.
 
 ### How errors work in detail
 
@@ -217,13 +217,13 @@ app.use((req, res, next) => {
 
 ## Check it works
 
-The person's page shows the events that your server sent for that person in the last 30 days. See also [Check that your install works](/docs/verify).
+The person's page shows the events that your server sent for that person in the last 30 days (as far back as Sequential keeps data). See also [Check that your install works](/docs/verify).
 
 ### On the person's page
 
-The section "Backend activity, last 30 days" is at the bottom of the person's page. It has one row for each event name, or "Unnamed event", the most recent first. Each visit on the page also says how many server events it had, for example "3 server events".
+The section Backend activity is at the bottom of the person's page. Its title says "Backend activity, last 30 days" when Sequential keeps all 30 days, and otherwise, for example, "Backend activity, since 3 Dec" ([When a range is longer than the data Sequential keeps](/docs/retention-and-deletion#when-a-range-is-longer-than-the-data-sequential-keeps)). It has one row for each event name, or "Unnamed event", the most recent first. Each visit on the page also says how many server events it had, for example "3 server events".
 
-- If the last 30 days have no server event, the section does not show.
+- If the last 30 days that Sequential keeps have no server event, the section does not show.
 - A person with only server events is not in People and not in the user counts.
 
 ### On the Brief and in onboarding
@@ -231,10 +231,10 @@ The section "Backend activity, last 30 days" is at the bottom of the person's pa
 From 14 November 2026, a project that gets only server events no longer shows as a project where nothing has arrived:
 
 - The setup checklist on the Brief shows, for example, "Your server (Backend SDK) · last event 2 minutes ago".
-- The Install step in onboarding can say "The first event came from your server (Backend SDK), 2 minutes ago."
+- The Install step in onboarding has a tab for your server, Your server (Backend SDK). On it, the step waits for an event from your server.
 - The Sources card on Settings › Setup does not show your server.
 
-This time is not the time of an event. It is the last time that Sequential accepted a server key of the project, and it can be up to about a minute late. A key that you revoked counts with its last use. Sequential notes the key before it checks the rate limits and the request, so a request that it then refuses, for example with 429, also counts.
+This time is the last time that Sequential stored an event from your server, and it can be up to about a minute late. A request that Sequential refuses does not count. Server events stored before Sequential began to record this do not count here.
 
 ### If events do not arrive
 
@@ -271,16 +271,16 @@ A server event is not a page view. It never makes a session, a user or a visitor
 - Your usage counts sessions, so server events do not use your sessions. See [Usage and limits](/docs/usage-and-limits).
 - The event rate limit of the project counts them: 20,000 events a minute for all the SDKs of the project together.
 - Agents: `get_user_journey` gives `backend_events`, the names of the server events of that person. `list_errors` gives each error group a `source`: `browser`, `server` or `both`.
-- From 2 November 2026, Backend activity starts, for example, "Your server sent 312 events of 4 kinds for Amara Mensah with the backend SDK." "All 312 events" opens Workbench › Events with the person's events from your server.
+- From 2 November 2026, Backend activity starts, for example, "Your server sent 312 events of 4 kinds for Amara Mensah with the backend SDK." "All 312 events" opens Analyse › Events with the person's events from your server.
 - The section shows at most 20 kinds, and "Showing 20 of 26 kinds" when there are more.
-- Each row shows the count in the last 30 days, a bar for each UTC day, and how long ago the latest one happened. "Latest ›" shows the latest event as JSON.
-- Under the name, "Latest:" shows up to 2 text properties of the latest event, in the order of their keys, for example "Latest: currency: EUR · plan: pro". The value of a key that names a secret, such as a key that ends in `token`, `secret`, `key`, `password` or `auth`, shows as `[token]`. In other values, a part that looks like a secret shows as `[token]`. Sequential cuts a key at 40 characters and a value at 60. Your team sees these values, so send only the properties that your team may see.
+- Each row shows the count in the last 30 days that Sequential keeps, a bar for each UTC day, and how long ago the latest one happened. "Latest ›" shows the latest event as JSON.
+- Under the name, "Latest:" shows up to 2 text properties of the latest event, in the order of their keys, for example "Latest: currency: EUR · plan: pro". A property whose key starts with `$` does not show: Sequential adds those properties itself. The value of a key that names a secret, such as a key that ends in `token`, `secret`, `key`, `password` or `auth`, shows as `[token]`. In other values, a part that looks like a secret shows as `[token]`. Sequential cuts a key at 40 characters and a value at 60. Your team sees these values, so send only the properties that your team may see.
 
 ## Privacy
 
 - Server events store no browser, device, IP address, country or URL. Those would be your server's, shown as the user's.
 - Send ids, enums and counts as properties. Do not send names, emails or text that people typed.
-- Some property names mean the text of a page element, in any letter case: for example `text`, `form`, `selector`, `element`, `element_text`, `aria_label`, and names that start with `$el_` or `$element`. In such a property, Sequential stores an email, a card number, a JWT or a Bearer or Basic credential as `[redacted]`. This is the same rule as for element text from the browser. Error messages are not in this rule. See [Privacy at a glance](/docs/privacy-overview#what-sequential-removes-automatically).
+- Some property names mean the text of a page element, in any letter case: for example `text`, `form`, `selector`, `element`, `element_text`, `aria_label`, and names that start with `$el_` or `$element`. In such a property, Sequential stores an email in its usual form, a card number, a JWT or a Bearer or Basic credential as `[redacted]`. This is the same rule as for element text from the browser. Error messages are not in this rule. See [Privacy at a glance](/docs/privacy-overview#what-sequential-removes-automatically).
 - The cookie `__sq_ctx` is an analytics cookie. List it with your analytics cookies in your consent banner. See [Privacy at a glance](/docs/privacy-overview).
 
 ## Options
@@ -297,8 +297,8 @@ Only `secretKey` is required. The other options set batching, retries, `host`, `
 | `flushIntervalMs` | 1000 | The SDK sends the queue at least this often, in milliseconds. |
 | `maxBatchBytes` | 512 kB, at most 1 MB | The largest request. The SDK drops one event that is larger. |
 | `maxQueue` | 10,000 | The most events in memory. The SDK drops new events above it. |
-| `maxRetries` | 3 | The retries after a 5xx or a network error that came without `Retry-After` |
-| `maxRetryMs` | 300,000 | How long the SDK keeps a batch while Sequential answers 429 or 503 with `Retry-After`: 5 minutes from the first failure of the batch (from version 1.0.3) |
+| `maxRetries` | 3 | Maximum number of retries with backoff per batch. Retries that use `Retry-After` on a 429 or 503 do not use this allowance. |
+| `maxRetryMs` | 300,000 | From version 1.0.3. Limit in milliseconds, measured from the first failure of the batch. The SDK checks this limit before each wait for `Retry-After` on a 429 or 503. If the limit has already been reached, it drops the batch instead of waiting. |
 | `release` | None | The build that your server runs, for example `'backend@' + process.env.GIT_SHA`. The SDK sends it as `$release` on every event, errors included (from version 1.0.4). It must have 1 to 64 printable ASCII characters after trim. The SDK does not send any other value, or a placeholder such as `undefined`, `null`, `none` or `(null)`. An event's own `$release` property wins. |
 | `disabled` | `false` | Send nothing, for example in tests. `track()` still checks and counts. |
 | `onError` | None | The SDK calls it with a `SequentialError` for each drop: `reason`, `events` and `status`. |
@@ -307,10 +307,11 @@ Only `secretKey` is required. The other options set batching, retries, `host`, `
 A number option that is not a finite number, for example `Number(process.env.UNSET)`, takes its default.
 
 - `new SequentialServer()` throws an error when the key is not `sqs_` and 40 letters or digits. The error message does not show the value. It also throws when there is no `fetch`: use Node 18 or later, or give `fetch`.
-- On a 429, or on a 503 with `Retry-After`, the SDK waits for the `Retry-After` time, at most 60 seconds each time. Then it sends the batch again. Sequential answers `503 overloaded` when it sheds load, or when its database is unavailable for a short time. The SDK keeps the batch for up to `maxRetryMs` (5 minutes) after the first failure of the batch. Then it drops the batch (`retries_exhausted`). These waits do not count against `maxRetries`. Before version 1.0.3, the SDK sent a batch again after a 503 as after any 5xx, and dropped it after about 1.5 seconds.
-- On any other 5xx, on a 429 or 503 without `Retry-After`, or on a network error, it waits about 200 ms, then about 400 ms, and so on, at most about 30 seconds. It sends the batch again at most `maxRetries` times, so 4 times in all with the default.
+- On a 429 or 503 with a positive `Retry-After` in seconds, the SDK checks the time since the first failure of the batch. If that time has reached `maxRetryMs` (5 minutes by default), it drops the batch (`retries_exhausted`) instead of waiting. Otherwise it waits for the specified delay, up to 60 seconds. It then retries even if the wait took it past the limit. Sequential can return `503 overloaded` under load or when its database is unavailable.
+- On a 429 or 503 without that delay, any other 5xx or a network error, the SDK uses backoff. It waits about 200 ms, then about 400 ms and so on, up to about 30 seconds. If it has used all `maxRetries` backoff retries (3 by default), it drops the batch.
+- Both kinds of retry increase `stats.retries`. Only retries with backoff count towards `maxRetries`. Before version 1.0.3, the SDK used backoff for every 503. With repeated 503 responses, the three default waits totalled about 1.5 seconds, excluding request time.
 - On any other 4xx, it drops the batch. This includes a revoked key (401) and a billing block (402).
-- If the SDK sends a batch again after its first attempt was stored (a timeout, or a retry after an error), Sequential stores it only once: each event carries its own `uuid`. This is so from 23 October 2026. From 21 to 23 October 2026, a retried batch was stored again and counted twice.
+- On retry, the SDK reuses the `uuid` of each event. By default, each new `track()` call generates a new UUID. The duplicate check compares all event IDs in the batch for your project. Changing only the event order or properties leaves the IDs unchanged. If you send A with B and then A with C, A can appear twice. This can also happen if the check is off, the retry falls outside the deduplication window, or the partition changes. A new partition starts each Monday at 00:00 UTC. Sequential turned the check off by default on 21 October 2026 and back on by default on 23 October 2026.
 - `track()` makes the JSON of the event at once. If a property cannot be JSON, for example a `BigInt` or an object that refers to itself, the SDK drops the event. A later change to the property object does not change the event in the queue.
 - An id (`userId`, `accountId` or an id of the context) of more than 200 characters drops the event.
 - `stats` counts: `queued`, `sent`, `batches`, `retries`, `http429`, `dropped_invalid`, `dropped_no_identity`, `dropped_queue_full`, `dropped_too_large`, `dropped_client_error`, `dropped_after_retries`, `context_dropped` and `context_unverified`.

@@ -6,7 +6,7 @@
 >
 > - **Before you start:** An SDK that sends to Sequential ([Install Sequential](/docs/install)). Access to your sign-up, sign-in, restore-on-load and sign-out code.
 > - **Know this:** Sequential SDK, PostHog or Mixpanel: some pages count events from before identify under the person. Not Amplitude, Pendo or Smartlook.
-> - **Know this:** [Evidence](/docs/watch) and [Ask](/docs/ask) do not need identify. They judge anonymous sessions too.
+> - **Know this:** [Problems › Judged sessions](/docs/watch) and [Ask](/docs/ask) do not need identify. They judge anonymous sessions too.
 
 ## Add identify and reset to your app
 
@@ -41,7 +41,7 @@ If one person uses your website and your iOS or Android app, see [Identify one p
 
 4. When a sign-in ends, call reset: on sign-out, and where your app finds that the person is no longer signed in.
 
-   Result: The next person on that browser starts with a new anonymous id. Without reset, an identify for the next person links the previous person's value to the next person, and People shows the previous person's events under the next person.
+   Result: The next person on that browser starts with a new anonymous id. Without reset, Sequential stores the next person's events under the previous person's id until your app identifies the next person.
 
    **If a sign-in expires or ends in another tab**
 
@@ -57,7 +57,7 @@ If one person uses your website and your iOS or Android app, see [Identify one p
 
    - Put no personal data in the flag.
    - Keep the flag in the same storage where your SDK keeps its ids. For the Sequential SDK, this is the browser's local storage. Then the flag lasts exactly as long as the identity it stands for.
-   - Set the flag when you call identify. Clear it when you call reset.
+   - Set the flag just before you call identify. Clear it just after you call reset.
    - On load, call reset only if the flag is set.
    - Treat only a definite "not signed in" answer as the end of a sign-in: for example a 401 or 403 from your session check, not a server error or a network failure. If a network or server error also triggers the reset, a signed-in person becomes anonymous. They stay anonymous until the next load identifies them again with the same value.
 
@@ -65,27 +65,45 @@ If one person uses your website and your iOS or Android app, see [Identify one p
 
    - A person who never signed in has no flag. So nothing resets, and their anonymous id survives every page load.
    - After a sign-in expires, the flag triggers one reset, and your app clears the flag with it. So later loads leave the new anonymous id alone.
-   - If the browser's storage is cleared, the SDK's own ids go with the flag. So no stale identity is left to reset. This is why the flag must be in the same storage as the SDK's ids.
+   - If the browser closes during a sign-out, before your app calls reset, the flag is still set. So the next load resets. Without this, the browser keeps the user id of the person who signed out.
+   - If a person clears the data of your site in the browser, the SDK's own ids go with the flag. So no stale identity is left to reset. This is why the flag must be in the same storage as the SDK's ids.
+
+   Clearing the local storage in your own code does not replace `reset()`. By default, the Sequential SDK also keeps the anonymous id in a cookie, so the next person's visits can go to the person who signed out. If your app clears the local storage at sign-out, call `sequential.reset()` there too.
 
 ### Questions identify helps you answer
 
-Identify tells Sequential which person uses a browser. These features group events by the user id: People and each person's page, the funnel's lists of people who left, retention cohorts, flows, and the People count on Workbench › Events.
+Identify tells Sequential which person uses a browser. These features group events by the user id: People and each person's page, the funnel's lists of people who left, retention cohorts, flows, and the People count in Analyse › Events.
 
 - Which people on a trial opened the import wizard last week and never finished it? The funnel's list of the people who left names them.
 - Of the people who signed up in March, how many came back a week later? This counts every browser or device they signed in on.
-- A person writes to support. Find them on People and open their page. Its "Visits, last 30 days" section lists their sessions.
+- A person writes to support. Find them on People and open their page. Its Visits section lists their sessions. Its title says "Visits, last 30 days" when Sequential keeps all 30 days, and otherwise, for example, "Visits, since 3 Dec" ([When a range is longer than the data Sequential keeps](/docs/retention-and-deletion#when-a-range-is-longer-than-the-data-sequential-keeps)).
 
 Without identify, a person who opens a private window or clears their storage is also two people. The lists of people who left then show ids that nobody can act on.
 
 ### How identify works in the Sequential SDK
 
 - A repeat call sends only changes. If you call `identify` with the value the SDK already has, and with no properties or the same properties as the last call, the SDK sends nothing. So it is safe to call it on every app load.
-- From 11 October 2026, if the properties are different, for example a new email, the SDK sends a new `$identify` event with them. To compare, the SDK keeps a hash of the value and the properties in the browser's local storage (`__sq_ith`), never the properties. `reset` clears it. A browser that already had the value before this change sends the properties once more at its next call.
+- From 11 October 2026, if the properties are different, for example a new email, the SDK sends a new `$identify` event with them. To compare, the SDK keeps a hash of the value and the properties in the browser's local storage (`__sq_ith`), never the properties. From 25 December 2026, it also keeps a hash of the value alone there, to know whose visitor id this is. `reset` clears it. A browser that already had the value before this change sends the properties once more at its next call.
 - Placeholders become people. The SDK accepts any non-empty string. If you identify with `'guest'`, or with a missing value turned into `'undefined'`, everyone given it becomes one person. A sign-up response that nobody checked is one example of a missing value that becomes `'undefined'`.
 - TypeScript: sequential.js has no published type declarations. Read it through `window` with a narrow local type, as the [Sequential SDK](/docs/sequential) page describes.
 - To check with the Sequential SDK: on your page in People, select "All events of this person". The identify event reads "Identified as" followed by your value.
 - After `sequential.optOut()`, `identify` does nothing.
 - `reset()` also clears the properties added with `register()`, and it starts a new session.
+
+### If your site waits for consent
+
+```js
+// Call this when the visitor agrees, and on each page where they have already agreed.
+function startSequential(user) {
+  sequential.optIn(); // always first
+  if (user && user.id) { // the person who is signed in to your site: use the field that holds their id
+    sequential.identify(String(user.id));
+    if (user.companyId) sequential.account(user.companyId); // only if you use accounts
+  }
+}
+```
+
+With `data-opt-out` or `optOut: true`, `identify()`, `account()` and `capture()` do nothing before the visitor agrees, and the SDK does not send these calls later. So call `identify()` and `account()` after `optIn()`. Without that, a signed-in visitor who agrees stays anonymous. The same calls again on the next page send nothing new. Call `sequential.reset()` when a person signs out. Without it, the next visitor in that browser counts as that person until `identify()` names somebody else, and stays in that person’s account until `account()` names another one. See [Consent](/docs/sequential#consent).
 
 ### Check that it worked
 
@@ -138,8 +156,8 @@ Do not make a new kind of value only for Sequential. If you identify on the web 
 - The one rule is consistency. Two values for one person are two people. This is by design. Sequential does not guess that two values are one person. So your app must keep the value consistent.
 - A missing value can become a string like `'undefined'`. Everyone given that value becomes one person.
 - The lists mark a user id as identified when it has an identify event, or a linked anonymous id. On People, such a person shows "Identified". Any other person shows "Anonymous".
-- The value shows on People, in Evidence, at the top of the person's page, and in the Person id filter. A long value of an identified person shows as its last 6 characters, such as `…9c41e7`. On Evidence rows and Ask results, the user id is only a label and a link.
-- The judge never sees the user id or identify properties. It sees only a one-word flag: identified or anonymous. This flag does not mean "signed in". For Evidence and Ask, identified means that an identify event arrived in that session.
+- The value shows on People, in Problems › Judged sessions, at the top of the person's page, and in the Person id filter. A long value of an identified person shows as its last 6 characters, such as `…9c41e7`. From 8 December 2026, a value that has the form of an email address shows as it is. On the rows of Problems › Judged sessions and in Ask results, the user id is only a label and a link.
+- The judge never gets the user id field or identify properties. It sees only a one-word flag: identified or anonymous. This flag does not mean "signed in". For Problems › Judged sessions and Ask, identified means that an identify event arrived in that session.
 
 ## Identify one person on the web and in your apps
 
@@ -155,9 +173,9 @@ From 12 October 2026, a person who uses your website and your iOS or Android app
 
    `reset()` also removes the properties that the app added with `register`: in the Sequential SDK, and in PostHog's Android SDK from posthog-android 3.72.3. Register them again after `reset()`.
 
-   From 23 October 2026, if your app does not call `reset()` and a second person signs in on the same browser, Sequential no longer moves the first person's history to the second person. sequential.js then also sends no link from the first person to the second.
+   Call `sequential.reset()` at sign-out. That makes a mix-up of two people rarer, but does not rule it out: it can still happen when your site is open in several tabs or runs on several subdomains. Without it, visits can go to the wrong person.
 
-Result: On People, funnels, flows, retention and the people counts on Workbench › Events, the events from before identify join that person, on every device: the website's and each app's anonymous events.
+Result: On People, funnels, flows, retention and the people counts in Analyse › Events, the events from before identify join that person, on every device: the website's and each app's anonymous events.
 
 ### Platform and Operating system filters
 
@@ -165,7 +183,7 @@ To see the website or one app, filter on Platform: `web`, `ios` or `android`. To
 
 ## What happens to events from before identify
 
-With the Sequential SDK, PostHog or Mixpanel, some pages count the events from before identify under the identified person: People, [funnels](/docs/funnels), flows, retention and the people counts on Workbench › Events.
+With the Sequential SDK, PostHog or Mixpanel, some pages count the events from before identify under the identified person: People, [funnels](/docs/funnels), flows, retention and the people counts in Analyse › Events.
 
 For Mixpanel, Sequential keeps the identity link from 12 October 2026. A Mixpanel identify stored before that date has no identity link.
 
@@ -173,17 +191,16 @@ For Mixpanel, Sequential keeps the identity link from 12 October 2026. A Mixpane
 
 Identify changes the stored user id from that moment on. It does not change the events stored before identify. So a person who browses anonymously and then signs up leaves one session under two ids. With the Sequential SDK, PostHog or Mixpanel, identify also sends an identity link to the anonymous id. Today the pages named above use it, and the identity link also means:
 
-- Their earlier anonymous visits in that browser count too, for example last week's visits. This can take up to 5 minutes.
+- Their earlier anonymous visits in that browser count too, for example last week's visits. This can take up to about 6 minutes from when Sequential accepts the identify.
 - A funnel whose early steps happen before sign-up keeps them. The steps before and after identify join.
 - Their page lists the earlier anonymous visits too.
 - A Person id filter with their value also finds their events from before identify.
-- Evidence and Workbench › Sessions show the identified value on those sessions.
-- The Brief counts people the same way.
+- Problems › Judged sessions and Analyse › Sessions show the identified value on those sessions.
 
 ### When your app passes a second value in the same session
 
 - Your app can identify with one value, and later with another in the same session. Sequential then stores that visit under three ids: the anonymous id, the first value and the second value.
-- When you call identify, the Sequential SDK also sends the id that it replaces. Sequential records this link. People, each person's page, Accounts, Workbench › Sessions, funnels, flows, retention and Workbench › Events use it. The Brief uses it too.
+- When you call identify, the Sequential SDK also sends the id that it replaces. Sequential records this link. People, each person's page, People › Accounts, Analyse › Sessions, funnels, flows, retention and Analyse › Events use it. The Brief uses it too.
 - Sequential records the link only for the Sequential SDK.
 - The link is one step. With two values in one session, People shows the anonymous part under the first value, and the events stored under the first value under the second value. It never shows the anonymous part under the second value.
 - A link from the first value to the second applies to every event stored under the first value, on every device. If the first value is linked to two values, those events go to the value that Sequential received first.
@@ -200,18 +217,18 @@ Identify changes the stored user id from that moment on. It does not change the 
 | You use Amplitude, Pendo or Smartlook | Nothing links the two ids. They send no identity link, so their ids from before and after identify stay two people on every page. | — |
 | Smartlook: each identified person shows as two people on People | Only the identify event has your value. The other events from Sequential's Smartlook script stay under the Smartlook visitor id. | — |
 | Your app calls reset on every page load for people who are not signed in | Each reset call starts a new anonymous id. Each page view then counts as a new person. | To reset on load only after a sign-in ended, use a flag ([If your app finds on load that a sign-in ended](#reset-on-load-with-a-flag)). |
-| The browser blocks storage, for example in some private windows | The Sequential SDK cannot keep ids across page loads. Each load starts a new anonymous id until identify runs again. This is one more reason to identify on every app load. | — |
-| The events from before identify do not show under the person yet | A new identity link can take up to 5 minutes to show. | — |
+| The browser blocks both storage and cookies, for example in some private windows | The Sequential SDK cannot keep ids across page loads. Each load starts a new anonymous id until identify runs again. This is one more reason to identify on every app load. | — |
+| The events from before identify do not show under the person yet | A new identity link can take up to about 6 minutes to show, from when Sequential accepts the identify. | — |
 
 ## FAQ
 
-### Do Evidence and Ask need identify?
+### Do Problems › Judged sessions and Ask need identify?
 
-No. Evidence and Ask judge sessions, not people, so the judge also judges anonymous sessions. With the Sequential SDK, an identified person's later sessions read as anonymous to the judge. The reason is that a repeat `identify` sends nothing, unless its properties changed. See [AI judgments of sessions](/docs/judgments).
+No. Problems › Judged sessions and Ask judge sessions, not people, so the judge also judges anonymous sessions. With the Sequential SDK, an identified person's later sessions read as anonymous to the judge. The reason is that a repeat `identify` sends nothing, unless its properties changed. See [AI judgments of sessions](/docs/judgments).
 
 ### Why does a recording have no user id?
 
-With the Sequential SDK, the replay recorder reads the user id from the storage of the browser. If the browser blocks storage, the recording has no user id. Some browsers block storage, for example in some private windows. Evidence and Workbench › Sessions still show the person, taken from events.
+With the Sequential SDK, the replay recorder reads the user id from the storage of the browser. If the browser blocks storage, the recording has no user id. Some browsers block storage, for example in some private windows. Problems › Judged sessions and Analyse › Sessions still show the person, taken from events.
 
 ## Next steps
 

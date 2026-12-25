@@ -16,7 +16,7 @@ Use a funnel when you know the path that people must take, and you want to see w
 
 ## Build a funnel
 
-1. In the rail, click **Workbench**.
+1. In the rail, click **Analyse**.
 2. Open **Funnels**.
 3. Under Dates, pick a window, such as **30 days**. To pick two days, click **Custom**.
 4. In Step 1, click the **value** box of the condition "Event is".
@@ -33,11 +33,11 @@ All the conditions in a step test one event. So a step cannot combine an Event f
 
 A custom event for each milestone, such as `checkout_completed`, gives each step one clear Event. A URL step can tell pages apart in an app that routes by query string only for events from 18 November 2026, and only while **Remove query values** is off.
 
-You can also start a funnel from a session: in What they did, click New funnel from this event on a row. See [Session replay](/docs/sessions-and-replay#what-they-did-and-info).
+You can also start a funnel from a session: in Steps, click New funnel from this event on a row. See [Session replay](/docs/sessions-and-replay#what-they-did-and-info).
 
 ### The step fields
 
-Each step is a filter from the same filter bar as the rest of the Workbench. The usual fields are:
+Each step is a filter from the same filter bar as the rest of Analyse. The usual fields are:
 
 - Event: the name that your SDK sends, such as your custom `checkout_completed`.
 - Event type: the [event class](/docs/events), such as `form_submit`.
@@ -83,7 +83,7 @@ A funnel answers questions like these:
 
 From 8 November 2026, a headline at the top gives the share of step 1 who reached the last step. For example: "30 of 200 people (15%) went on to the last step". When nobody went on, it says, for example, "None of the 50 people went on to the last step." When nobody did step 1, it says "Nobody did the first step."
 
-A scope line under the headline gives the conversion window and the dates, for example "Within 7 days of the first step · 30 calendar days to today". At its end, "How counted ▾" shows the sentence that the page showed before, word for word. For example: "1,140 of 3,120 (36.5%) people who did “Viewed pricing” went on to “Created project” within 7 days, in the last 30 days." While you compare before and after a change, one sentence shows in place of the headline and the scope line.
+A scope line under the headline gives the conversion window and the dates, for example "Within 7 days of the first step · 30 calendar days to today". When Sequential keeps less than those days, the dates read, for example, "Since 3 Dec" ([When a range is longer than the data Sequential keeps](/docs/retention-and-deletion#when-a-range-is-longer-than-the-data-sequential-keeps)). At its end, "How counted ▾" shows the sentence that the page showed before, word for word. For example: "1,140 of 3,120 (36.5%) people who did “Viewed pricing” went on to “Created project” within 7 days, in the last 30 days." While you compare before and after a change, one sentence shows in place of the headline and the scope line.
 
 Under the scope line, a second sentence names the biggest drop. For example: "The biggest drop is after “Pricing”: 240 of 600 (40%) did not go on to “Sign-up”."
 
@@ -173,11 +173,12 @@ A new result closes the panel. Press Close or Esc to close the panel.
 
 ### What the session links show
 
-- Sessions that reached this step and Sessions that stopped here open Workbench › Sessions on the funnel's dates.
+- Sessions that reached this step and Sessions that stopped here open Analyse › Sessions on the funnel's dates.
 - A funnel follows people across their visits. The session list looks at one session at a time.
 - Sessions that reached this step lists every session with this step, also when the steps before it did not happen.
 - Sessions that stopped here lists the sessions where the step happened and the next step did not. A person who went on in a later visit still shows here.
 - Sessions that stopped here shows only when the session list can say "not" of the next step. For example, it does not show for a next step with two conditions joined by All of.
+- From 24 December 2026, Sessions that stopped here does not show when the funnel does not list people. See [List people in funnels](#list-people-in-funnels).
 - Hover over a link to read what it looks at.
 
 ## Break a funnel down by campaign
@@ -203,7 +204,7 @@ In a new funnel, the box is clear. When you pick a breakdown in Break down by, S
 
 To count the same funnel twice, before and after a change on the Changes timeline, use Before / after a change, next to Dates. Pick the change, then 7 days, 14 days or 30 days. The two windows are never longer than the time since the change.
 
-The page says "Counts, not causes: other changes in the same days move these numbers too." The breakdown is left out while you compare.
+The page says "Counts, not causes: other changes in the same days move these numbers too." When Sequential cannot confirm that it still keeps every day of both windows, the page says "Not compared: Sequential can’t confirm it still keeps every day of both windows (it keeps events for a limited time)." and shows no bars; the dates of the two windows stay. The breakdown is left out while you compare.
 
 A release page in Changes has a link such as Compare a funnel before and after. It opens Funnels with this comparison. A link for a saved funnel keeps the Your team setting of that funnel. See [How does the team box work?](#how-does-the-team-box-work)
 
@@ -213,10 +214,10 @@ Saved funnels belong to the project. Everyone in the project sees them. You find
 
 Owners, admins and members can rename and delete a funnel in Saved funnels. To save, open, change, rename or delete a saved funnel, see [Save and open views](/docs/filters-and-saved-views#save-and-open-views).
 
-Owners, admins and members can also pin one saved funnel to the Simple view with the pin button, Pin to the Simple view. Everyone sees On the Simple view with the pinned funnel. See [Simple view](/docs/simple-view).
+Owners, admins and members can also pin one saved funnel to Brief, for everyone in the project, with the pin button, Pin to Brief for everyone. Everyone sees On Brief for everyone with the pinned funnel. See [Pins](/docs/what-is-sequential#pins).
 
 - Each project has its own saved funnels.
-- A saved funnel keeps its steps but not its dates. It uses the dates on the page.
+- A saved funnel keeps its steps but not its dates. From 23 November 2026, it also keeps the names of its steps, if it was saved with names. Analyse shows the name of a step in place of its event, and saving the funnel again keeps the names. It uses the dates on the page.
 
 ## List people in funnels
 
@@ -230,7 +231,7 @@ From 3 November 2026, owners and admins can set List people in funnels under Set
 
 With Off, every count, step and share stays the same. A change applies within 30 seconds.
 
-The setting does not cover the other places that show people: "People, Accounts and breakdowns by user id still show people, in the app and to agents." See [What does Off show, in the app and to agents?](#what-does-off-show-in-the-app-and-to-agents)
+The setting does not cover the other places that show people. See [What does Off show, in the app and to agents?](#what-does-off-show-in-the-app-and-to-agents)
 
 From 8 November 2026, the block shows the choices as a grid with the caption "What funnels show with each choice". Its columns are "Choice", "In the app" and "To agents". Each row starts with the button of one choice:
 
@@ -240,7 +241,7 @@ From 8 November 2026, the block shows the choices as a grid with the caption "Wh
 | On | "Who left at each step and who did every step" | "Who left at each step and who did every step" |
 | Off | "Counts only" | "Counts only" |
 
-From 8 November 2026, a risk line under the grid always shows: "Only funnels follow this choice. Sessions, People, Accounts and breakdowns by user id still show people, in the app and to agents." The old help of each choice and the old line about the other places are word for word under Read the full text ▾. Members and viewers see the full text open.
+From 8 November 2026, a risk line under the grid always shows. From 24 December 2026, it says: "Only funnels follow this choice. Sessions, People, Accounts and breakdowns by user id still show people, in the app and to agents. A filter in Sessions can still show the sessions with one step and without the next." The help of each choice is under Read the full text ▾. Members and viewers see the full text open.
 
 ## Read a funnel in words
 
@@ -278,7 +279,7 @@ Funnels work with events from any supported SDK. Every role can use them, viewer
 
 > **A funnel across sign-up counts one person once**
 >
-> With the Sequential SDK, PostHog or Mixpanel, a funnel counts a visitor who identifies during the date range as one person. The steps before and after identify join. This also applies when the visitor identifies after the date range, so the result for a past period can change. A new link can take up to 5 minutes to apply. With Amplitude, Pendo or Smartlook, nothing links the two ids, so keep a funnel on one side of identify. See [Users and identity](/docs/users-and-identity).
+> With the Sequential SDK, PostHog or Mixpanel, a funnel counts a visitor who identifies during the date range as one person. The steps before and after identify join. This also applies when the visitor identifies after the date range, so the result for a past period can change. A new link can take up to about 6 minutes to apply, from when Sequential accepts the identify. Until then, a person who identified in the last few minutes can count as two people, so run the funnel again a few minutes later. With Amplitude, Pendo or Smartlook, nothing links the two ids, so keep a funnel on one side of identify. See [Users and identity](/docs/users-and-identity).
 
 ### How Sequential matches users
 
@@ -313,7 +314,7 @@ Under the people, the panel gives the retention periods of the project, for exam
 
 ### How do I use a saved filter as a step?
 
-Click Step from saved filter. It copies the conditions of the filter into a new step. To swap the conditions of a step for a saved filter, click Replace with saved filter under the header of the step.
+Click Step from saved filter. It copies the conditions and the groups of the filter into a new step. To swap the conditions of a step for a saved filter, click Replace with saved filter under the header of the step.
 
 The menu lists the saved filters of the project, newest first. Type to narrow it. A filter that cannot be a step is grey, with the reason:
 
@@ -322,7 +323,7 @@ The menu lists the saved filters of the project, newest first. Type to narrow it
 | "Only saved filters can be steps" | This filter cannot be a step. | — |
 | "No conditions yet" | This filter cannot be a step. | — |
 | "Too large to use as a step" | This filter cannot be a step. | — |
-| "Uses a filter the Workbench cannot read yet" | This filter cannot be a step. | — |
+| "Uses a filter Analyse cannot read yet" | This filter cannot be a step. | — |
 
 A later change to the saved filter does not change the step. Under a step that came from a saved filter, a line says "From saved filter:" and the name of the filter. The line can add:
 
@@ -373,9 +374,9 @@ If Sequential cannot read who is marked as your team, a funnel with the box sele
 
 ### What does Off show, in the app and to agents?
 
-With Off, the line under the answer and Who left here › The people say "This project does not list people in funnels, so only the counts show.", with a link to Settings. View them in People does not show.
+With Off, the line under the answer and Who left here › The people say "This project does not list people in funnels, so only the counts show.", with a link to Settings. View them in People does not show. From 24 December 2026, Sessions that stopped here does not show either. The counts, how long they stayed and The cases that hit them still show.
 
-To agents, `funnel_analysis` gives empty id lists with `people_withheld: "project_setting_off"`, and its `_total` fields still count the people. The audit log records a change of the setting as `project.config_changed`.
+To agents, `funnel_analysis` gives empty id lists with `people_withheld: "project_setting_off"`, and its `_total` fields still count the people. The audit log records a change of the setting as `project.config_changed`. Other tools still give ids of people, for example `list_sessions`, `list_users` and, with `include_ids`, `retention_analysis`.
 
 If Sequential cannot read the settings of the project and holds no earlier copy of them, it holds the people back for every choice. The page then says "The project’s settings could not be read just now, so the people are not listed. The counts are complete.", and agents get `people_withheld: "setting_unavailable"`.
 
@@ -408,7 +409,7 @@ Before 9 October 2026, each event counted only toward the first step that it mat
 - [Flows](/docs/flows)
 - [Retention](/docs/retention)
 - [Filters, date ranges and saved views](/docs/filters-and-saved-views)
-- [Workbench › Events](/docs/events-explorer)
+- [Analyse › Events](/docs/events-explorer)
 - [Users and accounts](/docs/users-and-accounts)
 - [Users and identity](/docs/users-and-identity)
 - [Identify your users](/docs/identify-users)

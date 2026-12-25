@@ -19,7 +19,7 @@
 
 1. Choose your project.
 
-2. Go to **Workbench › Retention**.
+2. Go to **Analyse › Retention**.
 
 3. In **Start**, add conditions for the start event, as for a funnel step. With no conditions, any event counts.
 
@@ -55,7 +55,7 @@ The key `r` then does nothing. Copy link still works. If Sequential cannot read 
 
 A valid window applies at once. See [Filters, date ranges and saved views](/docs/filters-and-saved-views).
 
-The filter bar and the window work as on the other Workbench views. See [Filters, date ranges and saved views](/docs/filters-and-saved-views).
+The filter bar and the window work as on the other Analyse views. See [Filters, date ranges and saved views](/docs/filters-and-saved-views).
 
 Each day is a chip in Days. A day that you typed has a ×. The page refuses a day that it cannot use, and says why. The list does not change then. With 10 days in the list, Day… and Add are off.
 
@@ -63,7 +63,7 @@ If Sequential refuses a part of the question, the page shows the reason beside t
 
 | Message | Where | What it means | What to do |
 |---|---|---|---|
-| "Counting who came back in the last 30 days. On a busy project this takes a few seconds." | While the page counts the first time | An example of what the page says while it counts. | — |
+| "Counting who came back in the last 30 days (as far back as Sequential keeps data). On a busy project this takes a few seconds." | While the page counts the first time | An example of what the page says while it counts. | — |
 | "Counting again for the new definition…" | After a change | The old answer stays, paler, under this line. | — |
 | "Enter a whole number of days from 1 to 365." | Days | The page refuses the day. The list does not change. | — |
 | "Day N is already measured." | Days | The page refuses the day. The list does not change. | — |
@@ -115,6 +115,8 @@ With `first_in_range`, `cohorts_complete` is always `true`. POST `/api/retention
 
 Through the API, a saved retention view keeps the cohort as `cohort`: `first_time` (New people) or `first_in_range` (Everyone active). A view without `cohort` reads as `first_time`. From 13 October 2026, Sequential refuses any other value with 422 `invalid_definition` at `/cohort`. The page offers only the two values.
 
+From 14 December 2026, the answer of `retention_analysis` also has `return_rule`. Without `return_event`, an agent counts a repeat of its start event (`cohort_event`) as coming back. The page counts any event by default; an agent gets the same with `return_event: {}`. `return_rule` names the rule that the call asked for, `any_event`, `cohort_event` or `given`, not what the filter matches: a `return_event` that matches every event still reads `given`.
+
 ## Read the answer
 
 The answer shows under the controls: a sentence, a definition line, notes, a curve and the cohort table. The sentence uses the latest of your days that has 30 people or more to measure. On the curve, a hollow point is measured on fewer than 30 people. [Each part of the answer](#each-part-of-the-answer) has the rest.
@@ -155,13 +157,13 @@ To copy the address of the question, click Copy link, or press `l`. To keep the 
 
 Result: A saved view keeps the start and return events, the days, the cohort, the grouping and the window. Everyone in the project sees it. Viewers can only open it.
 
-### The address, segments and the Board
+### The address, segments and Analyse › Saved
 
-Workbench › Retention keeps the question in its address: the start and return events, the days, the cohort, the window and the grouping. The page opens on the question in its address. Without one, it opens on the defaults. To keep a question, keep its link.
+Analyse › Retention keeps the question in its address: the start and return events, the days, the cohort, the window and the grouping. The page opens on the question in its address. Without one, it opens on the defaults. To keep a question, keep its link.
 
-A saved view that keeps only some people (a segment) opens with its filter under Only people who match a filter. If the Workbench cannot read that filter, it says "The segment of this view uses a filter the Workbench cannot read yet." See [Save and open views](/docs/filters-and-saved-views#save-and-open-views).
+A saved view that keeps only some people (a segment) opens with its filter under Only people who match a filter. If Analyse cannot read that filter, it says "The segment of this view uses a filter Analyse cannot read yet." See [Save and open views](/docs/filters-and-saved-views#save-and-open-views).
 
-The Board shows the project's saved retention questions that it can run. It names the others in one line. See [Filters, date ranges and saved views](/docs/filters-and-saved-views).
+Analyse › Saved shows the project's saved retention questions that it can run. It names the others in one line. See [Filters, date ranges and saved views](/docs/filters-and-saved-views).
 
 ## How Sequential counts people
 
@@ -169,7 +171,7 @@ Without `identify`, cohorts look bigger and return rates look lower than they re
 
 | Source | Are events from before `identify` joined to the person? |
 |---|---|
-| Sequential SDK, PostHog or Mixpanel | Yes. Retention joins them to the identified person, as the People list does ([People and accounts](/docs/users-and-accounts)). This also applies when the person identifies after the window, so the result for a past period can change. A new identity link can take up to 5 minutes to apply |
+| Sequential SDK, PostHog or Mixpanel | Yes. Retention joins them to the identified person, as the People list does ([People and accounts](/docs/users-and-accounts)). This also applies when the person identifies after the window, so the result for a past period can change. A new identity link can take up to about 6 minutes to apply, from when Sequential accepts the identify |
 | Amplitude, Pendo or Smartlook | No. Nothing links the anonymous id to the identified value. The anonymous id and the identified value count as two user ids |
 
 A person who uses a laptop and a phone counts as two user ids in two cohorts. A return on the second device is not a return for the first.
@@ -190,7 +192,7 @@ Always use the same value for one person. Sequential counts two different values
 Retention counts people by the user id on each event. After your app calls `identify`, that id is the value you passed. Before that, it is an anonymous id that the SDK keeps in that browser or app.
 
 - A private window or cleared browser storage starts a new anonymous id. The same person then joins a new cohort as if they were new.
-- If the browser blocks all storage, the Sequential SDK starts a new id on every page load.
+- If the browser blocks both storage and cookies, the Sequential SDK starts a new id on every page load.
 
 Events with no user id are not a person. They join no cohort.
 

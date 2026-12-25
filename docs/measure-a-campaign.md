@@ -4,17 +4,17 @@
 
 > **At a glance**
 >
-> - **You get:** The campaign that brought each person: Workbench › Funnels › Break down by › Their first … › campaign name.
+> - **You get:** The campaign that brought each person: Analyse › Funnels › Break down by › Their first … › campaign name.
 > - **Know this:** A sign-up page usually has no `utm_` parameters, so sign-ups by `$utm_campaign` show ["(not set)"](#why-utmcampaign-shows-not-set-for-sign-ups).
 > - **Know this:** A first touch comes from all kept data, also before your dates, but never from a visit after the conversion.
 > - **Before you start:** Tag your links with lower-case `utm_source`, `utm_medium` and `utm_campaign`, before any `#`. See [Tag your links](#tag-your-links).
-> - **Default:** A breakdown in a new funnel, and a first touch in Workbench › Events, [leave out your team](#your-team-in-the-counts).
+> - **Default:** A breakdown in a new funnel, and a first touch in Analyse › Events, [leave out your team](#your-team-in-the-counts).
 
 ## Credit each person to a first touch
 
 To find the campaign that brought each person who signed up, use a funnel with your sign-up event as step 1. A new funnel has two steps.
 
-1. In the rail, go to **Workbench › Funnels**.
+1. In the rail, go to **Analyse › Funnels**.
 
 2. In step 1, choose your sign-up event, or another conversion event.
 
@@ -34,7 +34,7 @@ To find the campaign that brought each person who signed up, use a funnel with y
 
 Result: The funnel counts again after each change. There is no Run button. Under the funnel, each group has a card: the 20 largest groups by the people at step 1, then Everyone else for the rest. So the groups add up to the funnel. Each card shows the name of the group, the percent of its step-1 people who did the last step, a bar for each step, and the people at the last step of the people at step 1. Each count is people.
 
-In Workbench › Events, Break down by › First touch (person) › First campaign name credits each person to their first campaign. For accounts, choose a field under First touch (account). See [Credit a first touch in Workbench › Events](#credit-a-first-touch-in-workbench-events).
+In Analyse › Events, Break down by › First touch (person) › First campaign name credits each person to their first campaign. For accounts, choose a field under First touch (account). See [Credit a first touch in Analyse › Events](#credit-a-first-touch-in-analyse-events).
 
 A person can be in another group when old data is deleted, or for a few minutes after `identify()`. See [Limits](#limits).
 
@@ -45,9 +45,9 @@ Sequential reads the campaign of an event from the `utm_` parameters of the even
 1. A person opens `https://example.com/?utm_campaign=spring`. The page view has the campaign name `spring`.
 2. The person goes to `/signup` and creates an account. The sign-up event has the page address `/signup`, with no `utm_campaign`.
 
-In Workbench › Events, with the filter Event is your sign-up event, and Break down by Event property… `$utm_campaign`, the sign-up is in "(not set)". An event that your server sends has no page address, so its campaign fields are always "(not set)". Break down by Event property… with `$utm_campaign` counts the events by their own campaign.
+In Analyse › Events, with the filter Event is your sign-up event, and Break down by Event property… `$utm_campaign`, the sign-up is in "(not set)". An event that your server sends has no page address, so its campaign fields are always "(not set)". Break down by Event property… with `$utm_campaign` counts the events by their own campaign.
 
-To credit the sign-up to the campaign of the first visit, use the person's first touch, in Workbench › Events or in a funnel. See [Credit each person to a first touch](#credit-each-person-to-a-first-touch).
+To credit the sign-up to the campaign of the first visit, use the person's first touch, in Analyse › Events or in a funnel. See [Credit each person to a first touch](#credit-each-person-to-a-first-touch).
 
 ### How Sequential credits a person
 
@@ -123,7 +123,7 @@ Their first …, Their last … before step 1 and Their first visit’s … each
 
 ## Choose what to count
 
-Two Workbench views can split a count by campaign. For Workbench › Funnels, see [Break a funnel down by campaign](#break-a-funnel-down-by-campaign). In Workbench › Events, Break down by has three kinds of campaign choice:
+Two Analyse views can split a count by campaign. For Analyse › Funnels, see [Break a funnel down by campaign](#break-a-funnel-down-by-campaign). In Analyse › Events, Break down by has three kinds of campaign choice:
 
 | Break down by | Each count is | What it reads |
 |---|---|---|
@@ -131,11 +131,11 @@ Two Workbench views can split a count by campaign. For Workbench › Funnels, se
 | A field under First touch (person) | people | the person's visits before the conversion |
 | A field under First touch (account) | accounts | the visits of all the people of the account, before the account's conversion |
 
-## Credit a first touch in Workbench › Events
+## Credit a first touch in Analyse › Events
 
-1. In the rail, go to **Workbench › Events**.
+1. In the rail, go to **Analyse › Events**.
 
-2. Set **Window**.
+2. In the first list of the controls, choose the window.
 
    Result: The conversions in this window count.
 
@@ -169,7 +169,7 @@ Under the table:
 
 A first-touch table has no Only this and no Sessions. For your team, see [Your team in the counts](#your-team-in-the-counts).
 
-- In a funnel, Break down by has one level. In Workbench › Events, Then by adds a second level.
+- In a funnel, Break down by has one level. In Analyse › Events, Then by adds a second level.
 - A first touch pairs only with a first touch of the same kind: a person with a person, an account with an account.
 
 Tip: in Then by, choose Last campaign before converting. If a value splits into different campaigns, some people came from more than one campaign.
@@ -204,20 +204,20 @@ Rules:
 - Put the parameters before a `#`. A `utm_` parameter after `#` is not read.
 - Sequential keeps the first 128 characters of a value.
 
-See [Workbench › Events](/docs/events-explorer) for how Sequential reads them, and [What Sequential keeps from page URLs](/docs/url-policy).
+See [Analyse › Events](/docs/events-explorer) for how Sequential reads them, and [What Sequential keeps from page URLs](/docs/url-policy).
 
 ## Your team in the counts
 
-Workbench › Funnels › Your team has a switch: Leave out people marked as your team. It is off in a new funnel. In a new funnel, a breakdown turns it on, and choosing Nothing in Break down by turns it off again.
+Analyse › Funnels › Your team has a switch: Leave out people marked as your team. It is off in a new funnel. In a new funnel, a breakdown turns it on, and choosing Nothing in Break down by turns it off again.
 
-Workbench › Events › Your team has a box: Leave out your team. With a first touch in Break down by, the box is selected by default. With another breakdown, or none, it is not.
+Analyse › Events has a box at the end of its controls: Leave out your team. With a first touch in Break down by, the box is selected by default. With another breakdown, or none, it is not.
 
 ### Messages and rules for the team switch
 
 - After you set the switch yourself, a breakdown does not change it. While nobody is marked as your team, it stays off.
 - The address of the funnel keeps the switch. A saved funnel keeps it too. In a funnel that you open from a link or from Saved funnels, a breakdown does not change the switch.
-- The help of Settings › Recording & data › Your team says "Marking changes no data: Ask, Evidence, People, the Board’s sessions searches, Workbench › Events, Workbench › Sessions, Workbench › Where people struggle and Workbench › Funnels can leave these people out of their answers, and say how many they left out."
-- In Workbench › Events, with the box selected, the events of your team count neither as conversions nor as touches. So an account that only your team converted is not in the table. See [Workbench › Events](/docs/events-explorer).
+- The help of Settings › Recording & data › Your team says "Marking changes no data: Ask, Problems › Judged sessions, People, the sessions searches in Analyse › Saved, Analyse › Events, Analyse › Sessions, Problems › By page and Analyse › Funnels can leave these people out of their answers, and say how many they left out."
+- In Analyse › Events, with the box selected, the events of your team count neither as conversions nor as touches. So an account that only your team converted is not in the table. See [Analyse › Events](/docs/events-explorer).
 
 #### Messages about your team
 
@@ -243,28 +243,40 @@ Workbench › Events › Your team has a box: Leave out your team. With a first 
 | Limit | What happens |
 |---|---|
 | A new sign-up | Sequential links the earlier anonymous visits to a person a few minutes after `identify()`. Until then, a new person can be in another group, for example (not set) or No website visit before step 1. |
-| A shared device | When two people sign in on the same browser, the visits before the first sign-in stay with the first person. |
-| `reset()` | It starts a new anonymous id. The visits after `reset()` are not linked to the person from before. |
+| A shared device | When two people sign in on the same browser, the visits before the first sign-in usually stay with the first person. Call `sequential.reset()` at sign-out. That makes a mix-up of two people rarer, but does not rule it out: it can still happen when your site is open in several tabs or runs on several subdomains. Without it, visits can go to the wrong person. |
+| `reset()` | It starts a new anonymous id for the visits after it. |
 | Your server's user id | A server event never links a visitor to a person. Only `identify()` in the browser does. So use the same user id on your server as in `identify()`. See [Backend SDK](/docs/backend-sdk). |
-| Another origin | The browser SDK keeps one anonymous id for each origin. For example, `example.com` and `app.example.com` are two origins. A visit on one origin links to the person only if `identify()` also runs on that origin. |
+| Another domain | The Sequential SDK keeps one anonymous id for each domain. Subdomains, such as `example.com` and `app.example.com`, share it by default through [the visitor cookie](/docs/sequential#the-visitor-cookie). `example.com` and `example.de` do not: a visit on one links to the person only if `identify()` also runs there. |
 
 ### Agents
 
 An agent with the scope `analytics:read` can ask the same questions:
 
-- `get_breakdown` takes `user:first:<key>`, `user:first_visit:<key>` and `user:last_before:<key>`, with the key `$utm_source`, `$utm_medium`, `$utm_campaign` or `$page`. Each count is people.
-- `get_breakdown` also takes `session:first:<key>` and `session:last:<key>` with the same four keys. Each count is sessions. `session:first:$page` is the entry page.
+- `get_breakdown` takes `user:first:<key>`, `user:first_visit:<key>` and `user:last_before:<key>`, with the key `$utm_source`, `$utm_medium`, `$utm_campaign`, `$page`, `$paid`, `$ad_network`, `$gad_campaignid` or `$device`. Each count is people.
+- `get_breakdown` also takes `session:first:<key>` and `session:last:<key>` with the same keys. Each count is sessions. `session:first:$page` is the entry page.
 - `funnel_analysis` takes `breakdown` with the `user:` fields, and `conversion_window_days` from 1 to 90.
 - The conversions are in the agent's window: at most the last 30 days, ending now. The first touch comes from all the data that Sequential keeps.
-- In the filters of these tools, an agent can also test a person's first touch: the first or the first-visit value of `$utm_source`, `$utm_medium`, `$utm_campaign` or `$page`, with text operators only. The filters in the app cannot.
+- In the filters of these tools, an agent can also test a person's first touch: the first or the first-visit value of one of the same keys, with text operators only. The filters in the app cannot.
 - `exclude_internal: true` leaves out the people that the project marks as internal, as [Leave out people marked as your team](#your-team-in-the-counts) does in a funnel in the app.
 - Agents cannot use the account fields, the traffic source, `$utm_term` or `$utm_content`. They cannot filter by a session value.
+
+### Visits from ad clicks
+
+Sequential marks each visit as paid or not paid, and names its ad network. It reads the stored address, so this also covers older visits whose address has the click id. A visit is paid when the address of its first page has the click id of an ad platform: `gclid`, `gbraid`, `wbraid`, `dclid`, `gad_source` or `gad_campaignid` (Google Ads), `msclkid` (Microsoft Ads), `fbclid` (Meta), `ttclid` (TikTok) or `li_fat_id` (LinkedIn). A visit with no click id is paid when its `utm_medium` is a paid one, such as `cpc`, `ppc`, `paid`, `cpm` or `display`. Then `utm_source` names the network, or it is Other paid. Sequential keeps the click ids. From 3 December 2026, Workbench, agents and the API show their values as `[click-id]`. See [Click ids in what you see](/docs/url-policy#click-ids-in-what-you-see).
+
+From 28 November 2026, in Analyse, break down or filter by Paid click, Ad network or Google Ads campaign. A funnel can also break down by them, and by Device. An agent uses the keys `$paid`, `$ad_network` and `$gad_campaignid` in `get_breakdown` and `funnel_analysis`, for example `session:first:$ad_network`. On a single event, such as in a breakdown of events by `$paid`, the event's own address decides, so the later page views of a paid visit read not paid.
+
+Google Ads campaign is the campaign id from the address (`gad_campaignid`), not the campaign name: Google Ads can tag a click without `utm_campaign`. `$gad_campaignid` shows (withheld) for addresses stored before 18 November 2026. Device comes from the operating system, not the screen size.
+
+### The clicks on one exact page
+
+Heatmaps group pages by route. To count the clicks on each element of one exact address, call `get_breakdown` with `event_type: "click"`, `field: "selector"` and a filter on the address, for example `{ "wildcard": { "url": "https://example.com/product/42*" } }`. Each bucket gives `count`, `unique_users` and `unique_sessions`. The text of an element, and its ids and classes, show as `…`.
 
 See [Analytics from an agent](/docs/limits#analytics-from-an-agent).
 
 ## Next steps
 
-- [Workbench › Events](/docs/events-explorer): how Sequential reads the `utm_` parameters.
+- [Analyse › Events](/docs/events-explorer): how Sequential reads the `utm_` parameters.
 - [Funnels](/docs/funnels)
 - [Identify users](/docs/identify-users): how Sequential links the visits before `identify()` to the person.
 - [People and accounts](/docs/users-and-accounts): how to send an account id.

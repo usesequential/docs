@@ -1,6 +1,6 @@
 # Troubleshooting Sequential
 
-> Find the cause and the fix: missing events or session replays, an empty Evidence, people counted twice or not found, agents, sign-in and dates.
+> Find the cause and the fix: missing events or session replays, no judged sessions, people counted twice or not found, agents, sign-in and dates.
 
 ## Check these first
 
@@ -12,15 +12,15 @@ Most missing data comes from the wrong project, the wrong window or a source tha
 
 2. Check the window of the view.
 
-   Result: Each view of Workbench shows only the days of its window. Every window is a run of whole UTC days. There is no time-zone setting.
+   Result: Each view of Analyse shows only the days of its window. Every window is a run of whole UTC days. There is no time-zone setting.
 
    **If you share or open a view's link**
 
-   Each view of Workbench opens on the window in its address, or else on its own default, such as the last 7 days. Each view keeps its window in its address. To share your window, copy the address, or click Copy link.
+   Each view of Analyse opens on the window in its address, or else on its own default, such as the last 7 days. Each view keeps its window in its address. To share your window, copy the address, or click Copy link.
 
 3. Go to **Settings › Setup**.
 
-   Result: Under Sources, Sequential and Session replay show "receiving" or "no events yet". Another source shows only after its first event.
+   Result: Under Sources, Sequential and Session replay show "receiving" or "no events yet". The Sequential line can also say "requests arrived …, no events stored yet". Another source shows only after its first event.
 
    **If your source does not show yet**
 
@@ -45,7 +45,7 @@ Recordings:
 
 Judging and cases:
 
-- [Evidence is empty, or sessions stay in Not judged](#evidence-is-empty)
+- [Problems › Judged sessions is empty, or sessions stay in Not judged yet](#problems-judged-sessions-is-empty)
 - [Try on a session judged nothing](#try-on-a-session-nothing-was-judged)
 - [Did the fix work? says that no release names the case](#cases-did-the-fix-work)
 
@@ -88,17 +88,16 @@ The pages tell you why they are empty. The message is in a card.
 | Message | Where | What it means | What to do |
 |---|---|---|---|
 | "<Project> is ready. Nothing has arrived yet." | Brief | The project has never received an event or a recording. | Open Send your sessions in the setup checklist above the card. Install a source there. |
-| "Nothing in the last 30 days" | Your dashboard, on the Brief | No event in the last 30 days makes a tile. | Click Set up <project>. For an owner or admin, it opens the Install step of onboarding. |
-| "No session matches." | Workbench › Sessions | Shown with "Widen the window, or take a condition out of the search." The project has data, but nothing in this window matches your search. | Widen the window, or take a condition out. The list loads again a short time later. |
-| "Nothing to count here" | Workbench › Events | Shown with "Widen the window, or take a condition out of the filter." The project has data, but nothing in this window matches your filter. | Widen the window, or take a condition out. The view counts again a short time later. |
+| "No session matches." | Analyse › Sessions | Shown with "Widen the window, or take a condition out of the search." The project has data, but nothing in this window matches your search. | Widen the window, or take a condition out. The list loads again a short time later. |
+| "Nothing to count here" | Analyse › Events | Shown with "Widen the window, or take a condition out of the filter." The project has data, but nothing in this window matches your filter. | Widen the window, or take a condition out. The view counts again a short time later. |
 | "Nothing has arrived from this project yet." | Settings › Project | Nothing has arrived from the project yet. | Click Set up a source. It opens Settings › Setup. |
-| "No account yet." | Workbench › Accounts | The project has data but no account. The page adds "Accounts appear once your site sends an account id with its events." | See ["Accounts is empty, or sessions have no account"](#accounts-is-empty-or-sessions-have-no-account). |
+| "No account yet." | People › Accounts | The project has data but no account. The page adds "Accounts appear once your site sends an account id with its events." | See ["Accounts is empty, or sessions have no account"](#accounts-is-empty-or-sessions-have-no-account). |
 
-If People, Workbench › Sessions or Workbench › Accounts does not load, the page gives the reason, with Try again. While it loads, it shows placeholder rows, not a count of 0.
+If People, Analyse › Sessions or People › Accounts does not load, the page gives the reason, with Try again. While it loads, it shows placeholder rows, not a count of 0.
 
 These look like faults, but they are not:
 
-- On Settings › Setup, "Waiting for the first event from the sources above" stays while a line on the list reads "no events yet". Only Sequential and Session replay can read so. This includes Session replay when you do not record. Read the line for your own source.
+- On Settings › Setup, "Waiting for the first event from the sources above" stays while a line on the list reads "no events yet" or "no events stored yet". Only Sequential and Session replay can read so. This includes Session replay when you do not record. Read the line for your own source.
 - "Used … ago" on Settings › Keys only means that a request used the key, for example to get settings. It does not prove that Sequential stores events.
 
 ### No events arrive
@@ -121,7 +120,7 @@ These look like faults, but they are not:
 | Requests blocked, no status | Your Content-Security-Policy. | Allow the hosts your SDK's install page lists. |
 | One browser sends nothing (Sequential SDK) | It remembers `sequential.optOut()`, in the `__sq_opt` key. | Call `sequential.optIn()`, for example from your consent banner. |
 | Amplitude events never arrive | Batching (`useBatch`) is on. Today, batched requests do not reach Sequential. | Turn batching off. See [Amplitude](/docs/amplitude). |
-| Settings › Setup says "receiving", but Workbench › Events is empty | Wrong project or window. | Fix both. For today's events, see ["Dates differ by one day"](#dates-differ-by-one-day). |
+| Settings › Setup says "receiving", but Analyse › Events is empty | Wrong project or window. | Fix both. For today's events, see ["Dates differ by one day"](#dates-differ-by-one-day). |
 
 Each status code in detail: [Refused or dropped data](#refused-or-dropped-data).
 
@@ -146,7 +145,7 @@ Keys, consent and sending:
 - Opt-in: check that your consent banner calls `sequential.optIn()` when the person agrees. `data-opt-out` is a default, not a stored choice. So `sequential.optIn()` on one page does not carry to the next page. Do not call it only when the person clicks the banner.
 - Amplitude batching: today, batched requests do not reach Sequential's Amplitude handling.
 - Session ids: instead of the recorder, you can register your own `$session_id` super property. See [Sessions](/docs/sessions).
-- Onboarding: the Install step says "Waiting for the first event." until your first event arrives. Then it says "It works". Settings › Project shows what Sequential refused, on its Refused line. See [Your first hour](/docs/quickstart).
+- Onboarding: the Install step says "Waiting for an event from" the source of the tab you chose, or "Waiting for a recording." on the Replay only tab, until what that source sent shows in Sequential. Then it says "It works". Settings › Project shows what Sequential refused, on its Refused line. See [Your first hour](/docs/quickstart).
 
 ### Refused or dropped data
 
@@ -170,7 +169,7 @@ Ask an agent that has `analytics:read`: "Is Sequential dropping or refusing any 
 - A request with a wrong or revoked ingest key names no project, so Sequential cannot count it for your project. See [No events arrive](#no-events-arrive).
 - If Sequential cannot read the counts in time, the state is `unknown`.
 - A host in a line can be another website that uses your project's public key.
-- GET `/api/projects/:id/status` returns the same lines for the last 7 days, under `refusals`. Settings › Project shows them on its Refused line, with What to do. The Brief says how many uploads Sequential refused, under Health, with Why.
+- GET `/api/projects/:id/status` returns the same lines for the last 7 days, under `refusals`. Settings › Project shows them on its Refused line, with What to do. The line starts with what Sequential refused, dropped or did not store, kind by kind, for example "In the last 7 days: 1,240 clicks dropped and 12 event batches refused."
 
 | Reason | Sequential | What to do |
 |---|---|---|
@@ -188,7 +187,7 @@ Ask an agent that has `analytics:read`: "Is Sequential dropping or refusing any 
 | `malformed`, `replay_event_malformed` | refused uploads, or dropped recording events, that it could not read | Update the SDK |
 | `empty_batch` | received batches that held no events, and stored nothing | Update the SDK |
 | `heat_host_not_allowed` | dropped heatmap data from a page whose host is not in the allowed origins | |
-| `click_flood` | from 18 November 2026: dropped clicks that repeated on one element of one page, in one session, more than 20 times in 10 seconds, faster than a person clicks. An old copy of an SDK can send a click in a loop. Sequential stores the first 20 clicks and the other events of the batch | Update the SDK wherever it is installed. Clear any cached copy of the old script, such as in a CDN, a service worker or a pinned script tag |
+| `click_flood` | from 18 November 2026: dropped clicks that repeated on one element of one page, in one session, faster than a person clicks. From 24 November 2026, this is more than 20 times in 10 seconds, or more than 5 times in a minute in short bursts. For example, a script on the page clicks the element in a loop, or an old copy of an SDK repeats a click. Sequential stores the first clicks and the other events of the batch | Look for a script on the page that clicks this element by itself, for example a consent banner. Also update the SDK wherever it is installed, and clear any cached copy of the old script, such as in a CDN, a service worker or a pinned script tag |
 | `config_unavailable`, `trial_unavailable`, `not_stored` | could not check or store the data. The fault was on Sequential's side | Nothing to change. A sender that tries a 503 again sends the data again. If it continues, contact Sequential support |
 
 ### Console lines about the SDK settings
@@ -202,7 +201,7 @@ When the settings of the [Sequential SDK](/docs/sequential) are wrong, it writes
 | `[sequential] window.sequentialConfig has no key; it is not used.` | The config has no `key`. The SDK looks for a script tag with `data-key` instead. | Set `key`. |
 | `[sequential] window.sequentialConfig.key is not a Sequential ingest key (sq_sequential_…); it is not used.` | The key is not `sq_sequential_` and 1 to 64 letters or digits. The SDK looks for a script tag with `data-key` instead. | Copy the key from Settings › Setup again. |
 | `[sequential] window.sequentialConfig.api must be an https:// origin, such as https://api.usesequential.com.` | `api` has a path, a query, a fragment, user information or `http:`. The SDK then also writes the `data-api` line of this table and sends nothing. | Use an `https://` origin with no path. |
-| `[sequential] window.sequentialConfig.<names>: not read (only key, api and release are). To hold events until consent, fire the tag after consent or call sequential.optOut().` (a warning) | The config has other names. The SDK uses the config, but not those names. | Remove the other names. To wait for consent, fire the tag after consent, or call `sequential.optOut()`. |
+| `[sequential] window.sequentialConfig.<names>: not read (only key, api, release, cookie and cookieDomain are). To hold events until consent, fire the tag after consent or call sequential.optOut().` (a warning) | The config has other names. The SDK uses the config, but not those names. | Remove the other names. To wait for consent, fire the tag after consent, or call `sequential.optOut()`. |
 
 See [Configure without attributes](/docs/sequential#configure-without-attributes).
 
@@ -238,8 +237,9 @@ Owners and admins change each project's recording settings under Settings › Re
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| No recordings at all | Record sessions is off, the platform is off under Record on, or the project is archived. | Turn on Record sessions, or select the platform under Record on, for example iOS. Click Save changes. If archived, see the 401 row in [No events arrive](#no-events-arrive). |
+| No recordings at all | Record sessions is off, the platform is off under Record on, or the project is archived. | Turn on Record sessions, or select the platform under Record on, for example iOS. For a React Native or Flutter app, select both iOS and Android. Click Save changes. If archived, see the 401 row in [No events arrive](#no-events-arrive). |
 | A website with PostHog, Mixpanel, Amplitude or Pendo records nothing | Their web recorders do not send to Sequential. | Add Sequential's recorder. See [Session replay (web)](/docs/session-replay). |
+| A page with a `data-opt-out` attribute on any script tag records nothing | Sequential’s recorder treats `data-opt-out` on any script tag of the page as an opt-out, until `sequential.optIn()` or `sequentialReplay.optIn()` runs. | After consent, call `sequential.optIn()` if the page has the Sequential SDK, or `sequentialReplay.optIn()` if it has only the recorder tag. |
 | Only some sessions are recorded | Share of sessions recorded is below 100 %. | Raise Share of sessions recorded to record every session. |
 
 Other causes are in [Session replay settings in detail](#session-replay-settings-in-detail).
@@ -251,7 +251,8 @@ Other causes are in [Session replay settings in detail](#session-replay-settings
 | A recording stops partway, with a 413 on `/rec/` | Largest recording (default 25 MB) or one upload too large. | Raise Largest recording under Settings › Recording & data › Recording. |
 | A recording stops partway, with no 413 | Longest recording (default 60 minutes). | Raise Longest recording under Settings › Recording & data › Recording. |
 | A recording has gaps, with 429 responses | The project, or one IP address, reached the upload rate limit of 50 MB a minute. | Lower Share of sessions recorded on busy projects. |
-| A session does not play from Workbench › Sessions or Evidence | The Recording column, or the card on Evidence, says why. | Look up what it says in ["What the Recording column says"](#what-the-recording-column-says). |
+| A session does not play from Analyse › Sessions or Problems › Judged sessions | The Recording column, or the card in Problems › Judged sessions, says why. | Look up what it says in ["What the Recording column says"](#what-the-recording-column-says). |
+| A replay from a phone shows the page wider than the phone's screen | In a recording from before 24 December 2026, some browsers gave a larger width when something on the page was wider than the screen. | An older recording cannot be corrected. Newer recordings keep the width that the page had on the phone. |
 
 The messages of the player are in [Session replay settings in detail](#session-replay-settings-in-detail).
 
@@ -296,7 +297,7 @@ To add Sequential's recorder to a website, see [Session replay (web)](/docs/sess
 Settings:
 
 - Saved changes: each project has its own recording settings. A saved change reaches websites on the next page load and apps on the next launch.
-- Platforms: Record on has a box for each of Web, iOS and Android. Uploads that still arrive from a platform that is off get 403 `replay disabled for tenant` or `replay disabled for platform`.
+- Platforms: Record on has a box for each of Web, iOS and Android. From 23 December 2026, React Native and Flutter apps are recorded only while both iOS and Android are on. Uploads that still arrive from a platform that is off get 403 `replay disabled for tenant` or `replay disabled for platform`.
 - Archived project: it refuses its keys. An owner or admin clicks "Unarchive and take data again" under Settings › Recording & data › The project, or Unarchive under Archived on All projects.
 - PostHog mobile: PostHog's mobile recorder sends app recordings to Sequential. Sequential's own recorder is for websites.
 - Session replay key: Sequential SDK and Smartlook installs get the key from Sequential. The project must have a live replay key. Then Settings › Setup says "Session replay is included in this tag." Without one, Settings › Setup says that session replay needs a live replay key, with a link to Keys.
@@ -309,7 +310,7 @@ Messages in the player:
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| The player shows "The recording is still being put together. It should be ready by 14:05.", with the time when it is ready | Sequential has not prepared all the uploads of the recording yet. With the default settings, that time is at most about 6.5 minutes after the last upload. | Wait until that time. Then click Check again. |
+| The player shows "The recording is still being put together. It should be ready by 14:05.", with the time when it is ready | Sequential has not prepared all the uploads of the recording yet. With the default settings, that time is at most about 6.5 minutes after the last upload. | Wait until that time. From 22 November 2026, the player then plays the recording by itself. If it does not, click Check again. |
 | The player shows "This recording has expired." | The replay period of the first part of the recording ended. By default, a recording stops playing 30 days after its first part arrived. The player also says how long the project keeps recordings. | See [Retention and deletion](/docs/retention-and-deletion). |
 | The player shows "This recording can't be played: it was never fully received." | Sequential did not receive the start of the recording, so the player cannot show it. | Check the session's events instead. |
 | The player shows "That part of the backend is not available right now." and Try again | Sequential could not read the stored recording for a moment. Its answer is 503 `replay_store_unavailable`, "The recording could not be read right now. Retry shortly." | Click Try again. |
@@ -341,35 +342,35 @@ Upload and retention limits:
 - Rate limit: the 50 MB a minute limit applies unless your server sets another value.
 - Upload rate limit per IP address: the 50 MB a minute limit also applies to each IP address. So testers on one office network share it.
 - Retries: after a 429, the recorder retries after the time that the answer asks for, or after 30 seconds when the answer gives none. It keeps only its last 5 waiting uploads.
-- When a recording stops playing: the number of days is Recordings under How long data is kept, on Settings › Recording & data. For a new project, it is 30. After it, the Recording column of Workbench › Sessions shows "Expired".
+- When a recording stops playing: the number of days is Recordings under How long data is kept, on Settings › Recording & data. For a new project, it is 30. After it, the Recording column of Analyse › Sessions shows "Expired".
 - Missing recording: the recording and your events do not share a session id. [Sessions](/docs/sessions) explains how ids are matched. The list stops showing a recording a fixed number of days after its last activity.
 
 ## Judging and cases
 
-An empty Evidence, Try on a session, and Did the fix work?
+No judged sessions, Try on a session, and Did the fix work?
 
-### Evidence is empty
+### Problems › Judged sessions is empty
 
-Evidence ranks only judged sessions. The sessions that the judge did not read are in Not judged. Evidence always shows the last 7 days, as whole UTC days.
+Problems › Judged sessions ranks only the sessions that the judge read. The sessions that the judge did not read are in Not judged yet. Problems › Judged sessions always shows the last 7 days, as whole UTC days.
 
 Sequential judges a session about 30 minutes after its last event. It never judges sessions with fewer than 3 meaningful events.
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| "Nothing the judge could read in the 7 calendar days to today." | Every session was too short, is waiting to be read, or the judge could not read it. | Read the line under it. Wait, then reload. |
+| "Nothing the AI could read in the 7 calendar days to today." | Every session was too short, is waiting to be read, or the judge could not read it. | Read the line under it. Wait, then reload. |
 | "No session in the 7 calendar days to today." | Sequential received no session in these days. | See ["No events arrive"](#no-events-arrive). |
-| "Judging is off for this project, so new sessions are not judged.", or new sessions stay in Not judged | Background judging is off. | An owner or admin turns on Judge new sessions automatically under Settings › Recording & data › Judging. |
+| "Judging is off for this project, so new sessions are not judged.", or new sessions stay in Not judged yet | Background judging is off. | An owner or admin turns on Judge new sessions automatically under Settings › Recording & data › Judging. |
 | "This Sequential server has no AI key set up, so it can't judge sessions." | The server has no key for the judge. | Ask whoever runs your Sequential server. |
 
-Other messages on Evidence are in [How judging fills Evidence](#how-judging-fills-evidence).
+Other messages in Problems › Judged sessions are in [How judging fills Problems › Judged sessions](#how-judging-fills-evidence).
 
-### How judging fills Evidence
+### How judging fills Problems › Judged sessions
 
-The line under the title says why the judge did not read the other sessions: too short, waiting to be read, the judge could not read them, or judging is off. These counts also include sessions that never get a judgment. See [Evidence: the sessions worth a look](/docs/watch).
+The line under the title says why the judge did not read the other sessions: too short, waiting to be read, the judge could not read them, or judging is off. These counts also include sessions that never get a judgment. See [Problems › Judged sessions: the sessions worth a look](/docs/watch).
 
 - Turning judging on: owners and admins turn on Judge new sessions automatically under Settings › Recording & data › Judging. Sequential then also judges the unjudged sessions from the past 7 days.
-- Judging off, with verdicts: Evidence keeps the sessions that already have verdicts, and new sessions show in Not judged. When background judging is switched off for this project, the line under the title says "Judging is off for this project, so new sessions are not judged." When your Sequential server keeps judging off, Evidence does not say so.
-- Older sessions: Evidence has no window. It always shows the last 7 days.
+- Judging off, with verdicts: Problems › Judged sessions keeps the sessions that already have verdicts, and new sessions show in Not judged yet. When background judging is switched off for this project, the line under the title says "Judging is off for this project, so new sessions are not judged." When your Sequential server keeps judging off, Problems › Judged sessions does not say so.
+- Older sessions: Problems › Judged sessions has no window. It always shows the last 7 days.
 - Delay: Sequential judges a session about 30 minutes after its last event. Sequential checks every 5 minutes. A busy project adds delay. When the daily allowance runs out, this also adds delay.
 - Counts: the counts in the line under the title count all sessions in the last 7 days that have no judgment.
 
@@ -380,21 +381,21 @@ Sequential never judges sessions with fewer than 3 meaningful events, sessions o
 - Sessions whose last event was already more than 7 days old when judging reached them.
 - Sessions where the judge returned an error.
 
-Other messages on Evidence:
+Other messages in Problems › Judged sessions:
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| "Background judging is switched off for this project.", or on Evidence: "Judging is off for this project, so new sessions are not judged." | Background judging is off. With the first message, an owner or admin switched it off. With the message on Evidence, background judging is switched off for this project. | Read Background judging, under Settings › Recording & data › What applies. To turn judging on, see "Turning judging on" below. |
+| "Background judging is switched off for this project.", or in Problems › Judged sessions: "Judging is off for this project, so new sessions are not judged." | Background judging is off. With the first message, an owner or admin switched it off. With the message in Problems › Judged sessions, background judging is switched off for this project. | Read Background judging, under Settings › Recording & data › What applies. To turn judging on, see "Turning judging on" below. |
 | On Settings › Recording & data: "Nothing is judged until you accept this trial’s terms." | The project is an [agent trial](/docs/agent-trial), and you did not accept its terms. | Accept the terms. They show in place of the other pages. Accepting them turns Judge new sessions automatically on. |
-| Not judged never empties | Some sessions never get a judgment, and events that have no session id never do. | For events that have no session id: send a session id with every event. See [Sessions](/docs/sessions). |
-| A session you expect is not listed | Its last event is outside the last 7 days. | Find it on Workbench › Sessions. |
+| Not judged yet never empties | Some sessions never get a judgment, and events that have no session id never do. | For events that have no session id: send a session id with every event. See [Sessions](/docs/sessions). |
+| A session you expect is not listed | Its last event is outside the last 7 days. | Find it in Analyse › Sessions. |
 | "Background judging is off for every project on this Sequential server." | The server does not run background judging. | Ask whoever runs your Sequential server. |
 | "Sequential can't tell right now whether background judging is running for this project." | Sequential could not read the project's settings. | Reload the page later. |
-| "The judge could not read N sessions. Sequential does not try them again." | The judge returned an error for these sessions. | Nothing. These sessions stay in Not judged. |
+| "The judge could not read N sessions. Sequential does not try them again." | The judge returned an error for these sessions. | Nothing. These sessions stay in Not judged yet. |
 
 ### Try on a session: nothing was judged
 
-Try on a session on the Questions page judges your draft on one session. See [Customise the questions](/docs/rubric).
+Try on a session in Settings › Judge › Questions judges your draft on one session. See [Customise the questions](/docs/rubric).
 
 | Message | Likely cause | What to do |
 |---|---|---|
@@ -402,11 +403,10 @@ Try on a session on the Questions page judges your draft on one session. See [Cu
 
 ### Cases: Did the fix work?
 
-Did the fix work? on a case shows what the rate did after a release. See [Cases and fixes](/docs/findings).
+The result of a fix, under the stage question of a case, shows what the rate did after a release. See [Cases and fixes](/docs/findings).
 
 | Message | Likely cause | What to do |
 |---|---|---|
-| "No release names F-12 yet. Sequential measures a fix once a release names it." | No release marker for the project's environment names the case. Sequential measures only markers for the project's environment. | Name the case in `finding_ids` of the marker. Check the `environment` that your CI job sends. An owner or an admin can also click **The fix is live** on the case page. See [Record that the fix is live](/docs/findings#record-that-the-fix-is-live). |
 | "Sequential could not check the releases just now." | Sequential could not read the release markers. It does not mean that no release named the case. | Reload the page. |
 
 ## People and accounts
@@ -421,7 +421,7 @@ Each event has one user id: the identify value, or before identify, an anonymous
 |---|---|---|
 | The same person counts as several users | Your app does not identify them. | Call identify at sign-in, and on page load for signed-in people. See [Identify your users](/docs/identify-users). |
 | Two people show as one on a shared device | The next person keeps the previous person's user id. | Call your SDK's reset on sign-out, for example `sequential.reset()`. |
-| A person who signs up during a session appears twice on People (Sequential SDK) | The link to the anonymous id can take up to 5 minutes to show. | Wait 5 minutes, then reload. |
+| A person who signs up during a session appears twice on People (Sequential SDK) | The link to the anonymous id can take up to about 6 minutes to show, from when Sequential accepts the identify. | Wait about 6 minutes, then reload. |
 | A person who signs up during a session appears twice on People (Amplitude, Pendo or Smartlook) | Sequential joins the two ids only for the Sequential SDK, PostHog or Mixpanel. | None yet. This is a [known limitation](#known-limitations). |
 
 More cases are in [How user ids work in detail](#how-user-ids-work-in-detail).
@@ -436,14 +436,14 @@ More is in [How user ids work in detail](#how-user-ids-work-in-detail).
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| A new user id on every page load (Sequential SDK) | The browser blocks storage. | Identify signed-in users on every page load. |
-| Funnels, flows or retention count one person twice | Sequential SDK, PostHog or Mixpanel: the link to the anonymous id can take up to 5 minutes to apply. Amplitude, Pendo or Smartlook: nothing links the two ids. | Sequential SDK, PostHog or Mixpanel: wait 5 minutes, then run it again. Amplitude, Pendo or Smartlook: keep a funnel on one side of identify. |
+| A new user id on every page load (Sequential SDK) | The browser blocks both storage and cookies. | Identify signed-in users on every page load. |
+| Funnels, flows or retention count one person twice | Sequential SDK, PostHog or Mixpanel: the link to the anonymous id can take up to about 6 minutes to apply, from when Sequential accepts the identify. Amplitude, Pendo or Smartlook: nothing links the two ids. | Sequential SDK, PostHog or Mixpanel: wait about 6 minutes, then run it again. Amplitude, Pendo or Smartlook: keep a funnel on one side of identify. |
 | One person appears under two values you recognise | Your app passes different values to identify. Sequential does not merge identities. | Pass one value per person. |
 | Smartlook: each person appears twice | Only the identify call carries the user id. | See [Moving from Smartlook](/docs/smartlook). |
 
 - Storage: Sequential stores every event under one user id. After identify, it is the value your app passes.
 - New users from one person: before identify, each browser has its own anonymous id. So a second device, a private window or cleared storage makes a new user id.
-- Blocked storage: the browser does not keep the anonymous id between pages.
+- Blocked storage and cookies: the browser does not keep the anonymous id between pages.
 - Sign-up during a session: later events go under your id. With the Sequential SDK, PostHog or Mixpanel, People lists one user and counts that session once. With Amplitude, Pendo or Smartlook, People lists both ids. With every SDK, a funnel across sign-up loses people at that step.
 - Two values: for example, an email on one screen and an account id on another. Sequential takes the value you pass at face value. Use one identifier for each person. Pass the same value everywhere, every time.
 - Smartlook: other events stay under Smartlook's visitor id.
@@ -452,20 +452,20 @@ Finding a person:
 
 The page searches for the exact user id. With the Sequential SDK, PostHog or Mixpanel, an anonymous id that is linked to the person opens the same page.
 
-If Visits, last 30 days says "No visit in the last 30 days.", the person had no session in that time. Visits, last 30 days always shows the last 30 days. It does not take the window of another page. To find older sessions, add a Person id condition on Workbench › Sessions, and widen the window.
+If Visits says "No visit …", the person had no session in that time, as far back as Sequential keeps data. Visits always reads the last 30 days (as far back as Sequential keeps data): its title says "Visits, last 30 days" when Sequential keeps all of them, and otherwise "Visits, since 3 Dec" or "Visits, up to the last 30 days". It does not take the window of another page. To find older sessions, add a Person id condition in Analyse › Sessions, and widen the window.
 
 See [Users and identity](/docs/users-and-identity).
 
 ### Accounts is empty, or sessions have no account
 
-On Workbench › Accounts, a session without an account id is never a row. See [Users and accounts](/docs/users-and-accounts#the-accounts-list).
+In People › Accounts, a session without an account id is never a row. See [Users and accounts](/docs/users-and-accounts#the-accounts-list).
 
 | Message | Likely cause | What to do |
 |---|---|---|
 | "No account yet." | The project has data, but no account. | With the Sequential SDK, call `sequential.account(id)` after sign-in. With Pendo, add `account: { id: … }` next to `visitor` in `pendo.initialize`. |
-| "N sessions in the last 30 days carried no account id, so they are in no account here." | These sessions have no account id. Accounts counts them, but does not list them. | With Pendo, set the account before the first event on each page. With the Sequential SDK, call `sequential.account()` before those events. |
+| "N sessions in the last 30 days carried no account id, so they are in no account here." When Sequential keeps less, it says, for example, "since 3 Dec (as far back as Sequential keeps data)" in place of "in the last 30 days". | These sessions have no account id. Accounts counts them, but does not list them. | With Pendo, set the account before the first event on each page. With the Sequential SDK, call `sequential.account()` before those events. |
 
-Where accounts come from, and the other messages of Workbench › Accounts, are in the FAQ at the end of the page: [Where do accounts come from, and what do other messages mean?](#where-do-accounts-come-from-and-what-do-other-messages-mean).
+Where accounts come from, and the other messages of People › Accounts, are in the FAQ at the end of the page: [Where do accounts come from, and what do other messages mean?](#where-do-accounts-come-from-and-what-do-other-messages-mean).
 
 ## Agents and connections
 
@@ -490,9 +490,10 @@ For the steps to connect, see [Connect claude.ai](/docs/connect-claude-ai).
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| You removed the connector in claude.ai, but the connection still shows under Agents | In Sequential's tests, claude.ai did not tell Sequential when a connector was removed. | Click Disconnect… on its row under Agents. |
+| You removed the connector in claude.ai, but the connection still shows under Settings › Connected agents | In Sequential's tests, claude.ai did not tell Sequential when a connector was removed. | Click Disconnect… on its row under Settings › Connected agents. |
 | claude.ai stops working after you changed or reset your password | A password change or reset ends every claude.ai connection that you made. | Connect claude.ai again. |
 | "You have reached your connection limit for this project. …", or the project shows "at your connection limit" | You have 10 connections to this project. Connections that you removed only in claude.ai still count. Connections that are still being set up count too. | Disconnect the connections that you no longer use. |
+| claude.ai shows an older description of a tool than [Agent tools](/docs/agent-tools) | claude.ai can keep its old copy of a tool's description after a Sequential release. | Remove the connector in claude.ai and add it again. Then disconnect the old connection under Settings › Connected agents. |
 
 The limits of the project and the organisation, and other messages, are in [Agents and connections in detail](#agents-and-connections-in-detail).
 
@@ -510,6 +511,10 @@ An agent gets a host or a URL with `[person]` in it, for example `www.[person].c
 
 To fix it, add your site to the list of allowed websites: Settings › Recording & data › Who may send data › Allowed sites. Why this happens, and what else the list does: [Agents and connections in detail](#agents-and-connections-in-detail).
 
+### A case link opened a different case
+
+Case numbers are counted per project, so F-28 can exist in each of your projects. A link with `project=` always opens its own project. An older link without it opens in the project that you have open, and the case page says which one.
+
 ### Agents and connections in detail
 
 Tokens and the onboarding step (more about [Agents: "No call with this token yet."](#agents-no-call-with-this-token-yet)):
@@ -518,25 +523,25 @@ Tokens and the onboarding step (more about [Agents: "No call with this token yet
 
 | Likely cause | What to do |
 |---|---|
-| The new token no longer works | The step counts a use only while the token works: not revoked, not expired, and its project not archived. Open Agents and use Connect an agent to get a new token. |
+| The new token no longer works | The step counts a use only while the token works: not revoked, not expired, and its project not archived. Open Settings › Connected agents and use Connect an agent to get a new token. |
 
-To leave the step, click Skip for now. The token stays. Later, when the agent calls Sequential, its row on Agents shows a time under Last used.
+To leave the step, click Skip for now. The token stays. Later, when the agent calls Sequential, its row in Settings › Connected agents shows a time under Last used.
 
-If Agents cannot read its list, it gives the reason, with Try again. Zero calls shows "No call in this window." under What they did. If Sequential could not read the names of the agents, the page says "Agent names could not be read just now."
+If Settings › Connected agents cannot read its list, it gives the reason, with Try again. Zero calls shows "No call in this window." under What they did. If Sequential could not read the names of the agents, the page says "Agent names could not be read just now."
 
 claude.ai connections (more about [Agents: claude.ai](#agents-claude-ai)):
 
 - A removed connector: the connection stays live, and it counts toward your limit until it goes idle 30 days after claude.ai last renewed it. Every role can click Disconnect… for its own connections, and an owner or admin for every connection. Every role can also disconnect its own connections under Settings › Agents & tokens › Your connections. If you connected claude.ai again, both connections show under one heading, each in its own row. See [An older connection that stays live](/docs/connect-claude-ai#an-older-connection-that-stays-live).
-- Pending: a connection that is still being set up shows Pending. Click Cancel… on it under Agents, or wait: it clears within 10 minutes. Every role can cancel its own connection, and an owner or admin any connection.
+- Pending: a connection that is still being set up shows Pending. Click Cancel… on it under Settings › Connected agents, or wait: it clears within 10 minutes. Every role can cancel its own connection, and an owner or admin any connection.
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| "This project has reached its connection limit. …" | The project has 50 connections, from all people. | An owner or admin disconnects old ones under Agents. |
-| "You have reached your limit of connections to all projects of this organisation. …" | You have 10 connections to all projects of the organisation. Connections still being set up count too. | Disconnect one under Agents, then try again. |
-| "This organisation has reached its limit of connections to all its projects. …" | The organisation has 50 connections to all its projects, from all people. | An owner or admin disconnects one under Agents. |
+| "This project has reached its connection limit. …" | The project has 50 connections, from all people. | An owner or admin disconnects old ones under Settings › Connected agents. |
+| "You have reached your limit of connections to all projects of this organisation. …" | You have 10 connections to all projects of the organisation. Connections still being set up count too. | Disconnect one under Settings › Connected agents, then try again. |
+| "This organisation has reached its limit of connections to all its projects. …" | The organisation has 50 connections to all its projects, from all people. | An owner or admin disconnects one under Settings › Connected agents. |
 | claude.ai does not follow the instructions of the Sequential server | When Sequential tested it (October 2026), claude.ai did not give the server's instructions to its model. The model does get each tool's description and the answers to its tool calls. | Say in your message what you want claude.ai to do. |
 | A call fails with "This connection is paused while its project is archived" | The project is archived. | Unarchive the project. The connection works again. |
-| On Agents, a claude.ai connection is under Revoked and expired as Revoked, and nobody clicked Disconnect… | Sequential ended the connection, for example after a password change under Settings › Security. See [When a connection stops working](/docs/connect-claude-ai#when-a-connection-stops-working). The [Audit log](/docs/audit-log) shows how it ended. | Connect claude.ai again. |
+| In Settings › Connected agents, a claude.ai connection is under Revoked and expired as Revoked, and nobody clicked Disconnect… | Sequential ended the connection, for example after a password change under Settings › Security. See [When a connection stops working](/docs/connect-claude-ai#when-a-connection-stops-working). The [Audit log](/docs/audit-log) shows how it ended. | Connect claude.ai again. |
 | Under Connect an agent, or on the onboarding step Connect your agent, claude.ai shows "Couldn’t check whether claude.ai and ChatGPT are available" and Retry | Sequential checks once, when the page loads, that the claude.ai sign-in is on. The check got no answer: a network error, a server error, or no answer within 5 seconds. | Click Retry. If it stays, ask whoever runs your Sequential server. |
 | Under Connect an agent, or on the onboarding step Connect your agent, claude.ai shows "Not available yet." | Your Sequential server answered that the claude.ai sign-in is off. | Ask whoever runs your Sequential server. |
 | In onboarding, "… with a project token, and only owners and admins make tokens." | Your role is member or viewer. Only an owner or admin can create a token for a coding agent. | If the step has a claude.ai tab, connect claude.ai there. See [Connect claude.ai](/docs/connect-claude-ai#connect-claude-ai). Claude Code can also connect with a sign-in. See [Connect Claude Code](/docs/connect-claude-code#connect-with-a-sign-in). For a token, ask an owner or admin. |
@@ -656,17 +661,17 @@ Sequential stores times in UTC, and windows are whole UTC days.
 
 - A window of the last N days includes today, as a UTC day.
 - The window includes the whole last day, on every view.
-- Days on the Workbench › Events chart and Workbench › Retention cohorts are UTC days.
+- Days on the Analyse › Events chart and Analyse › Retention cohorts are UTC days.
 - The First day and Last day of a Custom window are UTC dates.
 - A chart day runs from midnight to midnight UTC. So evening activity in the Americas counts on the next UTC day.
 
-The Matching events list on Workbench › Events and the table on Workbench › Sessions show your local time.
+The Matching events list in Analyse › Events and the table in Analyse › Sessions show your local time.
 
 ### Custom event properties are missing
 
 To see what Sequential stored:
 
-1. Go to **Workbench › Events**.
+1. Go to **Analyse › Events**.
 
 2. In **Break down by**, choose **Event property…**.
 
@@ -681,6 +686,7 @@ The Event property filter matches only the event's own properties.
 | In the breakdown, but a filter finds nothing | "is" on Text matches only the exact text of the whole value. | Copy the value from the breakdown exactly, or use "contains". |
 | User properties you set do not appear | The Sequential SDK and PostHog do not store them as user properties. For Mixpanel's `people.set`, see [Known limitations](#known-limitations). | Read them on the event. With PostHog, use `posthog.setPersonProperties()`. |
 | A URL in a property reads `[redacted]` | The value looks like an email address, a JWT, a credential or a card number. Or the project has **Remove query values** on: then Sequential redacts URL query values, except attribution parameters such as `utm_*`. Events stored before 18 November 2026 follow that rule too. | See [What Sequential keeps from page URLs](/docs/url-policy). |
+| A URL reads `gclid=[click-id]` | From 3 December 2026, Sequential shows the value of an ad click id as `[click-id]`. It still stores the value. | Nothing to fix. To filter, put `[click-id]` in the value, not the real click id. See [What Sequential keeps from page URLs](/docs/url-policy#click-ids-in-what-you-see). |
 
 More causes, also for these symptoms, are in [Event property values in detail](#event-property-values-in-detail).
 
@@ -736,7 +742,7 @@ These have no fix yet:
 
 ## FAQ
 
-Where accounts come from, and the other messages of Workbench › Accounts.
+Where accounts come from, and the other messages of People › Accounts.
 
 ### Where do accounts come from, and what do other messages mean?
 
@@ -744,10 +750,10 @@ Accounts come from Pendo and from the Sequential SDK's `sequential.account()`. G
 
 | Message | Where | Likely cause | What to do |
 |---|---|---|---|
-| "No account yet." | Workbench › Accounts | Shown with "Accounts appear once your site sends an account id with its events." The project has data, but no account. | See the table in [Accounts is empty, or sessions have no account](#accounts-is-empty-or-sessions-have-no-account). |
-| "No account matches." | Workbench › Accounts | Shown with "Clear the plan or the search to see every account.", or a sentence about a health. No account matches your filters in this window. | Clear the plan or the search. |
-| "Accounts could not be read right now." | Workbench › Accounts | Sequential could not read the list. | Click Try again, or wait the time that the message gives. |
-| "Accounts show by their id because your site sends no account name or plan." | Workbench › Accounts | Your app sends no name for the account. | Send a name property, such as `name` or `company_name`, with the account. See [Name and plan](/docs/users-and-accounts#name-and-plan). |
+| "No account yet." | People › Accounts | Shown with "Accounts appear once your site sends an account id with its events." The project has data, but no account. | See the table in [Accounts is empty, or sessions have no account](#accounts-is-empty-or-sessions-have-no-account). |
+| "No account matches." | People › Accounts | Shown with "Clear the plan or the search to see every account.", or a sentence about a health. No account matches your filters in this window. | Clear the plan or the search. |
+| "Accounts could not be read right now." | People › Accounts | Sequential could not read the list. | Click Try again, or wait the time that the message gives. |
+| "Accounts show by their id because your site sends no account name or plan." | People › Accounts | Your app sends no name for the account. | Send a name property, such as `name` or `company_name`, with the account. See [Name and plan](/docs/users-and-accounts#name-and-plan). |
 
 ## Still stuck?
 
@@ -757,6 +763,6 @@ If this page does not solve your problem, write to support@usesequential.com.
 
 - [Check your install](/docs/verify)
 - [Recording settings](/docs/recording-settings)
-- [Evidence: the sessions worth a look](/docs/watch)
+- [Problems › Judged sessions: the sessions worth a look](/docs/watch)
 - [Identify your users](/docs/identify-users)
 - [Filters, date ranges and saved views](/docs/filters-and-saved-views)

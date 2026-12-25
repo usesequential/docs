@@ -46,11 +46,11 @@ A recording can take up to about 7 minutes to show.
 
 ## Where Sequential shows the first event
 
-Step 3 of the project setup and Settings › Setup show when the first event arrives.
+Step 3 of the project setup and Settings › Setup show when events arrive.
 
 ### What does each screen say, and how often does it check again?
 
-Step 3 of the project setup ("Install Sequential on" your project) says "Waiting for the first event." until the first event arrives from any source. Then it says "It works" and names the source, for example "The first event came from a recording". It checks again every 5 seconds while the tab shows, for 30 minutes.
+Step 3 of the project setup ("Install Sequential on" your project) waits for the source of the tab you chose, counted from when you opened the step: the Sequential tag on the Ask your coding agent tab. It says "Waiting for an event from" that source, or on the Replay only tab "Waiting for a recording." When requests with the key arrive but no event is stored, it says so. When an event is stored and shows in Sequential, it says "It works" and names the source, for example "Sequential stored an event from the Sequential tag 2 minutes ago." It checks again every 5 seconds while the tab shows, for 30 minutes. Then it says "Stopped checking after 30 minutes." and shows Check again.
 
 On Settings › Setup, Sources has a line for each source. Settings › Project shows the same lines.
 
@@ -59,5 +59,6 @@ On Settings › Setup, Sources has a line for each source. Settings › Project 
 | "receiving" and how long ago | The source sent an event in the last 7 days. |
 | When the last event came | The source sent no event in the last 7 days. |
 | "no events yet" | The source has no events. |
+| "requests arrived" and how long ago, then "no events stored yet" | Requests with the key reach Sequential, but it stores no event from them. Only the Sequential line can say so. |
 
 While a source has no events, Settings › Setup checks every 5 seconds, for 5 minutes.

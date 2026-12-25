@@ -7,13 +7,13 @@
 > - Sequential takes events from your analytics SDK or its own SDK. Funnels, flows and retention use the same events.
 > - It replays sessions with your events on the timeline and DevTools tabs under the player.
 > - Expect a judgment 30 to 35 minutes after the session ends, or later if there is a queue.
-> - Evidence ranks the judged sessions that need a look. Ask finds sessions from a description.
+> - Problems › Judged sessions ranks the sessions that the judge read and that need a look. Ask finds sessions from a description.
 > - Background judging reads a reduced text summary of your stored events, not the screen recording.
 
 ## What it needs from you
 
 1. A project and its keys: [Organisations, projects and keys](/docs/organisations-and-projects).
-2. Your SDK sending events, each with a session id: [Install Sequential](/docs/install). Evidence, Workbench › Sessions and Ask group events by session id. [Sessions](/docs/sessions) explains where it comes from.
+2. Your SDK sending events, each with a session id: [Install Sequential](/docs/install). Problems › Judged sessions, Analyse › Sessions and Ask group events by session id. [Sessions](/docs/sessions) explains where it comes from.
 3. For website replays with PostHog, Mixpanel, Amplitude or Pendo, the recorder script: [Session replay (web)](/docs/session-replay).
 4. One identifier for each person, passed the same way every time: [Identify your users](/docs/identify-users). Pick one, such as a user id, an email or an account key. Sequential uses the value exactly as you send it. It does not merge two different values for one person.
 5. Events the judge can read: page views with URLs, or named screens in apps, clicks with visible text, and clearly named [custom events](/docs/custom-events). The judge also reads a few session facts and error counts.
@@ -46,12 +46,12 @@ You do not have to watch recordings at random or guess which filter finds the pr
 
 | You want to know (examples from a SaaS product) | Where you look |
 |---|---|
-| Which of yesterday's sessions need a look, such as a trial user stuck setting up a first project? | [Evidence](/docs/watch): ranks judged sessions by how much they need a look |
+| Which of yesterday's sessions need a look, such as a trial user stuck setting up a first project? | [Problems › Judged sessions](/docs/watch): ranks judged sessions by how much they need a look |
 | Who tried to change their billing address and gave up? | [Ask](/docs/ask): finds sessions from a description |
 | A customer says export did nothing. What did they see, and did a request fail? | [People](/docs/users-and-accounts) (who used the product) → the customer → their session's replay and its DevTools tabs |
-| Of the people who started checkout this week, how many paid, and who dropped out at the card step? | [Workbench › Funnels](/docs/funnels) (Workbench holds the analytics views) |
-| Of the people who signed up this month, what share came back to create an invoice 1, 7 and 30 days later? | [Workbench › Retention](/docs/retention) |
-| Which recorded sessions hit a JavaScript error or a failed request? | [Workbench › Sessions](/docs/devtools) → “The recording measured an error” or “The recording measured a failed request” |
+| Of the people who started checkout this week, how many paid, and who dropped out at the card step? | [Analyse › Funnels](/docs/funnels) (Analyse holds the analytics views) |
+| Of the people who signed up this month, what share came back to create an invoice 1, 7 and 30 days later? | [Analyse › Retention](/docs/retention) |
+| Which recorded sessions hit a JavaScript error or a failed request? | [Analyse › Sessions](/docs/devtools) → “The recording measured an error” or “The recording measured a failed request” |
 
 ### What Sequential does
 
@@ -60,9 +60,9 @@ You do not have to watch recordings at random or guess which filter finds the pr
 | Records events | Takes the events from the analytics SDK you already use, in the browser or in mobile apps. |
 | Replays sessions | Shows your events on the timeline at the moment they happened. The DevTools tabs under the player show console calls and network requests ([DevTools in replays](/docs/devtools)). |
 | Judges sessions | The judge answers your project's questions, such as Intent, Outcome and Friction ([Customise the questions](/docs/rubric)). What the judge gets is in What the judge receives and returns. |
-| Evidence | Ranks judged sessions by how much they need a look. Each card has a line that says why. |
+| Problems › Judged sessions | Ranks the sessions that the judge read by how much they need a look. Each card has a line that says why. |
 | Ask | Answers a question in one line about sessions, funnels, retention or people. For example, "tried to change their billing address and gave up" finds those sessions. |
-| Product analytics | The views of Workbench in the left rail use the same events: Events, Funnels, Retention, Flows, Heatmaps, Accounts and Sessions. People has its own page in the rail. |
+| Product analytics | The views of Analyse use the same events: Events, Funnels, Retention, Flows, Heatmaps and Sessions. People › Accounts uses them too. People has its own page in the rail. |
 
 The analytics pages:
 
@@ -75,18 +75,18 @@ The analytics pages:
 - Sessions: find the sessions where something happened, by page, place, problems or what the judge read, and watch them. “The recording measured an error” and “The recording measured a failed request” read counts taken from the recording. So they return only recorded sessions that Sequential checked.
 - People, in the rail: who used the product, with their sessions.
 
-### Evidence and Ask in detail
+### Problems › Judged sessions and Ask in detail
 
-Evidence:
+Problems › Judged sessions:
 
-- Where it can, Evidence links to the key moment in the replay.
+- Where it can, Problems › Judged sessions links to the key moment in the replay.
 - Watch ↵ opens the session in the peek, at the key moment, such as where they struggled or gave up.
-- Right and Wrong on each reading, on the page of the session, record whether the reading was right. They never re-judge. See [Evidence](/docs/watch).
+- Right and Wrong on each reading, on the page of the session, record whether the reading was right. They never re-judge. See [Problems › Judged sessions](/docs/watch).
 
 Ask:
 
-- Each search judges up to 200 of the newest 2,000 sessions of the last 7 days. The sessions that Evidence ranks highest go first.
-- Each matching session opens at the moment that matched.
+- Each search judges up to 200 of the newest 2,000 sessions of the last 7 days. The sessions that Problems › Judged sessions ranks highest go first.
+- A matching session opens at the moment that matched, when Sequential can pick one.
 - Ask leaves out weaker matches.
 - A sessions answer finds sessions. It does not count them.
 - Ask in the app has its own daily allowance. It does not use the allowance of background judging.
@@ -117,7 +117,7 @@ Background judging is on by default for each project. An owner or admin turns it
 
 When no new events arrive for a session, Sequential sends a reduced text summary of its events to a third-party AI model. Background judging reads your stored events, not the screen recording.
 
-The summary leaves out the user id. Page addresses lose their host and query string. Page paths and short labels, such as visible click text, stay in the summary. So an id inside a path (`/users/123`) or on a button still reaches the model. See [AI and third parties](/docs/ai-and-third-parties).
+The summary leaves out the user id field. Page addresses lose their host and query string. Page paths and short labels, such as visible click text, stay in the summary. So an id inside a path (`/users/123`) or on a button can still reach the model. See [AI and third parties](/docs/ai-and-third-parties).
 
 ### The questions the judge answers
 
@@ -131,9 +131,9 @@ The default questions cover:
 
 Sequential keeps each answer as a probability. The model writes no prose. Sequential assembles the sentences you read from those numbers.
 
-Owners and admins can change the questions. To change them, click Questions in the left rail.
+Owners and admins can change the questions. To change them, open Settings › Judge › Questions.
 
-The judge's summary keeps page paths and short labels, such as visible click text. So an id in a path, such as `/users/123`, or on a button reaches the AI model. For what the summary keeps and leaves out, see [AI and third parties](/docs/ai-and-third-parties).
+The judge's summary keeps page paths and short labels, such as visible click text. So an id in a path, such as `/users/123`, or on a button can reach the AI model. For what the summary keeps and leaves out, see [AI and third parties](/docs/ai-and-third-parties).
 
 ## Limits
 
@@ -142,75 +142,64 @@ The judge's summary keeps page paths and short labels, such as visible click tex
 
 ## Find your way around the app
 
-The Brief is the first page of a project. The left rail shows, from the top: the project switcher, Ask or jump, Brief, Cases, Ask, Evidence, People, Changes, Agents, Questions, Workbench, Board and Settings. [Cases and fixes](/docs/findings) explains Cases.
+The Brief is the first page of a project. The left rail shows, from the top: the project switcher, Ask or jump, Brief, Problems, People, Analyse, Changes and Settings. [Cases and fixes](/docs/findings) explains Problems › Cases.
 
-### The Brief and your dashboard
+### The Brief
 
-At the top of the Brief, Sessions recorded, 7 days counts the sessions of today and the 6 days before. Next to it, a line shows the sessions per day over the last 30 days. People, 30 days counts the people, with the pageviews in 30 days.
+From 26 November 2026, the Brief starts with For you: what you can do at your own pace, in one place. It holds an invitation to join another organisation, Add your name, the setup checklist and, until the project has its first case, one Tune-up step. From 14 December 2026, once the project has a case, open or fixed, the step is one line under Needs you instead. The heading For you shows only when one of them is there.
 
-The line has a name such as "Sessions per day, last 30 days", with its first and last day. The days are UTC days. To read one day, put the pointer on the line. With the keyboard, focus the line and use the left and right arrow keys, Home and End.
+Under For you, Ask about this week asks the judge about the sessions of this week: today and the 6 days before. See [Ask](/docs/ask).
 
-Under Needs you, Your dashboard shows your own tiles for the last 30 days. Each person has their own tiles in each project. Sequential keeps them on its server, not in your browser.
+From 14 December 2026, Needs you has two parts, and each shows only when something is in it:
+- Decide today: an agent's request to hand off a case, proposed questions and proposed changes, fixes that did not hold, and agent reviews. Two or more agent reviews show as one row, for example "3 agent reviews waiting", with Review, which opens Problems with Agent says… on. Where Sequential knows when a request came, the row says how long it has waited, for example "waiting 3 h".
+- New problems: the cases that are new and still happening, the most harmful first: the people that each one reached, weighted by the share who gave up. Two or more new cases of one pattern show as one row, for example "4 new cases are still happening: up to 31 people so far, the last 2 min ago.", with the pattern under it, such as "People go straight back through the browser's history". Open shows them in Problems.
+- Each part shows at most 3 rows. Decide today then has "Show all", and New problems a link such as "5 more in Problems".
 
-- On your first visit, Sequential sets up the tiles from the data of the project. A tile shows only when the data has something for it.
-- The tiles are Traffic, Worth watching, Key actions, Most frequent events, Errors, Rage & dead clicks, Failed or abandoned and Top pages.
-- Traffic shows Sessions, People and Pageviews, and the same line of sessions per day. When the first event is 14 days old or older, and the week before had sessions, Sessions also compares the last 7 days with the week before, for example "+12% in the last 7 days vs the week before".
-- Worth watching reads the last 7 days of Evidence. It shows the first three judged sessions, each in the words of the judge. Each one opens its session. With none, it says how many sessions were too close to call, or "No sessions judged in the last 7 days".
-- Errors and Rage & dead clicks start with one sentence that gives the share of sessions. Then they show a short list. An error that is a case opens the case. A page opens the sessions with a rage or dead click there.
-- At the bottom, each tile has a link, such as Open Evidence, See sessions with errors or Open in Workbench. It opens the same days.
+The number next to Needs you counts the same items as the Brief in the rail: each row once, a folded row as one.
 
-The Brief can also show a Calibration tile: how often people agree with the judge. From 20 checks it shows a rate. The rate counts only people's checks. Agents' checks show apart. The tile has Check 5 sessions, Ask your agent and See it by question. Its messages are under Messages on the Calibration tile, below.
+Under Needs you, three tiles show the last 7 days: Problems, People and Changes. Each tile has a link to its place: Open Problems, Open People or Open Changes.
 
-Add tile opens a list of the tiles that your dashboard does not have. A tile that you cannot add says why. Click a tile to add it. It goes at the end. When you add Key actions or Failed or abandoned, Sequential can send your custom event names to the AI provider. See [AI and third parties](/docs/ai-and-third-parties).
-
-To remove a tile, click its remove button ("Remove from dashboard"). Apart from Calibration, Sequential never adds a tile by itself.
-
-Sequential added the Calibration tile once to every Brief that existed, as its first tile. If you remove it, it does not come back. A new Brief gets it while people have made fewer than 20 checks and the judge read sessions in the last 7 days.
+- Problems shows the cases that are new this week and the cases that are open, for example "3 new this week · 12 cases open". The first number is the same as the New this week pill. A number with + is a minimum.
+- People shows Visits, 7 days: the number of sessions in the last 7 days. It is not a count of people. When the 7 days before had sessions and Sequential keeps all of them, it also compares the two weeks, for example "+12% vs the week before".
+- Changes shows Recorded this week: the number of changes on the timeline in the last 7 days. When the 7 days before had changes, it also compares the two weeks.
+- People and Changes each have a line with one point for each day. The days are UTC days. To read one day, put the pointer on the line. With the keyboard, focus the line and use the left and right arrow keys, Home and End.
+- When Sequential cannot read a number, the tile shows its words and its link, without the number.
 
 On the first run of a project, the setup checklist is at the top of the Brief. See [The first run on the Brief](/docs/quickstart).
+
+### Pins
+
+Brief › Pinned shows two kinds of pin. Each pin is a card that opens its saved view. The Brief does not run it.
+
+- **For everyone in the project:** one saved funnel. An owner, an admin or a member pins it with Pin to Brief for everyone, on a saved funnel in Analyse › Funnels, or through the API. Every role sees it on the Brief. A new pin replaces the old one, with no question. Unpin from Brief for everyone takes it off. Each change is in the [audit log](/docs/audit-log).
+- **On this browser:** up to 3 saved views of this project, of any kind. Anyone can pin one with Pin to Brief on this browser, on a saved view in Analyse › Saved or on an Ask answer. Sequential keeps these pins in this browser only. Other people and your other browsers do not see them, and they are not in the audit log. With 3 pins, unpin one before you pin another.
+
+A pin whose saved view was deleted does not show.
 
 #### Messages on the Brief
 
 | Message | Where | What it means | What to do |
 |---|---|---|---|
-| "not measured" | A day on the line of sessions per day | The day is before the first event. | — |
-| "so far" | The last day on the line | The day still runs. | — |
-| "None seen in the last 30 days" | A tile | The tile has nothing in its days. | — |
-| "No data yet" | Add tile | An example of why you cannot add a tile. | — |
-| "Removed Traffic." | The line above the tiles | An example, after you remove the Traffic tile. Undo shows with it. | Undo adds a new tile of that kind at the end. |
-| "You removed every tile. Add one back from Add tile." | Your dashboard | You removed every tile. | — |
-| "Nothing in the last 30 days" | Your dashboard, with Set up <project> | No event in the last 30 days makes a tile. | — |
-| "No tiles yet" | Your dashboard | Events arrive, but none makes a tile. | — |
-
-#### Messages on the Calibration tile
-
-| Message | Where | What it means | What to do |
-|---|---|---|---|
-| "12 of 20 checks" | The Calibration tile, with fewer than 20 checks | An example of how many checks people made so far. | — |
-| "At 20, Sequential can say how far to trust the judge." | The Calibration tile, with fewer than 20 checks | From 20 checks, the tile shows how often people agree with the judge. | — |
-| "85.4% right" | The Calibration tile, from 20 checks | An example of the rate. It counts only people's checks. | — |
-| "41 of 48 checks" | The Calibration tile, from 20 checks | An example, with the rate. | — |
-| "Agents: 20 checks, counted apart." | The Calibration tile | An example. Agents' checks show apart from people's checks. | — |
+| "not measured" | A day on the People tile's line | The day is before the first event. | — |
+| "so far" | The last day on the People tile's line | The day still runs. | — |
 
 ### Move around the app
 
-Every role sees every item when [Simple view](/docs/simple-view) is off. In Simple view, the rail shows only Brief, Evidence, Funnels and Heatmaps. A viewer starts in Simple view.
+Under them are Invite people, Get more sessions and Help. At the bottom are your name, Send feedback to Sequential, Light or dark and Sign out. Click your name to open a menu: Profile, Security, Organisation and Audit log for owners and admins, Your feedback and Sign out.
 
-Under them are Invite people, Get more sessions and Help. At the bottom are your name, Send feedback to Sequential, Light or dark and Sign out. Click your name to open a menu: Profile, Security, Organisation and Audit log for owners and admins, Your feedback, the Simple view switch and Sign out.
-
-- Brief shows how many decisions wait for you, for example "4 decisions wait for you." From 8 November 2026, it says "Nothing waits for you." when none does. In Simple view, it does not.
-- Cases, Evidence and Questions can show a number. Cases: the open cases that are new. Evidence: the sessions that broke in the 7 calendar days to today, as in the Broke group of Evidence. Questions: the proposed changes to the questions that wait for review.
-- Hold the pointer on the number to read it in words. No number shows when the count is 0 or Sequential cannot read it. Above 99, it shows 99+. A number with + is a minimum, because Sequential reads at most 100 open cases and 50 proposed changes. The counts are read again after 5 minutes, when you open the project or come back to the tab.
+- Brief can show a number: the items that need you, the same number as next to Needs you. From 14 December 2026, an item is one decision, one new problem, or one row that folds several: agent reviews, or new cases of one pattern. Before, the number counted the decisions only.
+- Problems can show a number. Problems: the cases that opened this week and nobody has acted on. It is the same number as the New this week pill. Proposed changes to the questions wait in Brief › Needs you.
+- Hold the pointer on the number to read it in words. No number shows when the count is 0 or Sequential cannot read it. Above 99, Problems shows 99+. A number with + is a minimum, because Sequential reads at most 100 open cases and 50 proposed changes. The counts are read again after 5 minutes, when you open the project or come back to the tab.
 - Invite people opens the invite sheet in place. It shows how many invitations wait. See [Sign-up and invitations](/docs/sign-up-and-invitations).
 - Get more sessions opens a panel over the page. See [Usage and session limits](/docs/usage-and-limits).
 - Send feedback to Sequential opens the feedback panel. See [Send feedback to the Sequential team](/docs/send-feedback).
-- Questions opens the questions that the judge asks about each session it judges. See [Customise the questions](/docs/rubric).
-- Workbench holds the analytics views (the list is in What Sequential does).
+- Settings › Judge › Questions holds the questions that the judge asks about each session it judges. See [Customise the questions](/docs/rubric).
+- Analyse holds the analytics views (the list is in What Sequential does).
 - On a phone, the same items are in the menu. Ask or jump is at the top.
 
 | Key | What it does |
 |---|---|
-| G, then the key of the page | Goes to the page fast. The rail shows each key, for example G then S for Evidence. |
+| G, then the key of the page | Goes to the page fast. The rail shows each key, for example G then R for Problems. |
 | ⌘K on a Mac, Ctrl K on other computers | Asks a question, or opens a case, a person or a page. You can also click Ask or jump at the top of the rail ([Ask or jump (⌘K)](/docs/search-or-jump-to)). |
 | Shift H, or click Help | Opens Help. It searches these docs, lists the pages for the screen you are on, shows the keys that you can use on the page now, and has Send feedback to Sequential. Pages from Help open in a new tab. |
 | ? | Shows the keys. |

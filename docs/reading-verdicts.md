@@ -7,12 +7,12 @@
 > - A verdict is a likelihood, not a case. A 90 % answer should be wrong about one time in ten.
 > - "Unclear" means the events did not settle the question. It is not "no" and it is not an error.
 > - The judge reads your events and a few facts, never the recording. Missing events give weak verdicts. Wrong events give confident wrong ones. If Sequential did not measure the error counts, it never sends a zero in their place.
-> - Ask leaves out sessions judged less than 40 % likely to match. Evidence and the judge's reading of a session hide yes-or-no answers below 40 %. A short or empty result does not mean that nothing happened.
+> - Ask leaves out sessions judged less than 40 % likely to match. Problems › Judged sessions and the judge's reading of a session hide yes-or-no answers below 40 %. A short or empty result does not mean that nothing happened.
 > - The replay shows what really happened. Check a verdict there, then answer Right or Wrong on each reading.
 
 ## Check a verdict
 
-1. Click **Evidence** in the left rail, or press G, then S.
+1. In the left rail, click **Problems**, or press G, then R. Then click the **Judged sessions** tab.
 
 2. Click the card of the session.
 
@@ -20,17 +20,17 @@
 
 3. Click **Open full**, or press O, to open the full page of the session.
 
-   Result: The judge's reading is beside the recording.
+   Result: AI reading is beside the recording.
 
 4. Press play.
 
-   Result: Under the recording, "The judge's moments" lists the moments that the judge found.
+   Result: Under the recording, "Moments from the AI reading" lists the moments that the judge found.
 
 5. Click a moment to go to it.
 
    **If the moment is wrong**
 
-   Go back a few seconds. Or click the event in "What they did" under the recording.
+   Go back a few seconds. Or click the event in "Steps" under the recording.
 
    The judge's moments count from the session's first event, not the start of the recording. The replay can start early or late for this reason. A moment after the end of the recording reads "after the recording ended". It is not a button.
 
@@ -47,7 +47,7 @@ Result: Your answer counts towards Calibration: how often people agree with the 
 When the recording cannot play:
 
 - If you cannot play the recording now, the player says why. Examples are "This session was not recorded." and "The recording is still being put together."
-- In that case, a click on a moment marks its event in "What they did". Check the events instead of the replay.
+- In that case, a click on a moment marks its event in "Steps". Check the events instead of the replay.
 
 When the replay makes the answer obvious but the reading was unclear or wrong:
 
@@ -64,9 +64,9 @@ When you answer:
 
 ## Judge a recording now
 
-The judge's reading, on the full page of a session, has the button Judge this recording now. When the page already shows a reading, the button says Judge again. It asks the judge for a reading now, with your current questions. From 11 November 2026, a viewer gets **Show a judgement already made** instead. It shows a judgement that the judge already made for these events, and starts no new one. Under it, the page says: "Judging a recording needs a member role or higher; a viewer can read judgements already made." A viewer never gets Judge again. For staff who view as a customer, the button is off, with "Viewing as a customer is read-only: judging spends the customer’s allowance, so it is not offered here."
+AI reading, on the full page of a session, has the button Judge this recording now. When the page already shows a reading, the button says Judge again. It asks the judge for a reading now, with your current questions. From 11 November 2026, a viewer gets **Show a judgement already made** instead. It shows a judgement that the judge already made for these events, and starts no new one. Under it, the page says: "Judging a recording needs a member role or higher; a viewer can read judgements already made." A viewer never gets Judge again. For staff who view as a customer, the button is off, with "Viewing as a customer is read-only: judging spends the customer’s allowance, so it is not offered here."
 
-The new reading replaces the stored reading on this page until you leave the page. Evidence, the lists and the stored judgment keep the stored reading.
+The new reading replaces the stored reading on this page until you leave the page. Problems › Judged sessions, the lists and the stored judgment keep the stored reading.
 
 ### How to judge a recording now
 
@@ -74,9 +74,9 @@ The new reading replaces the stored reading on this page until you leave the pag
 
    Result: The button shows only when the recording can play.
 
-2. Wait until "What they did" has loaded.
+2. Wait until "Steps" has loaded.
 
-   Result: Until then, the line under the button says "Ready once “What they did” has loaded."
+   Result: Until then, the line under the button says "Ready once “Steps” has loaded."
 
 3. Click **Judge this recording now**, or **Judge again**.
 
@@ -96,7 +96,7 @@ Result: You can check the new reading with Right or Wrong, as any other reading.
 | Allowance | It uses the project's daily allowance for judging on demand. Background judging, Ask and Try on a session each have their own allowance. The line under the button says "Uses this project’s allowance for judging on demand today. An answer already made for these events is free." |
 | Saved answers | Sequential keeps the judge's answer for the same events and questions for up to 7 days. The first click can return that answer, free. The line under the reading then says that it is "the judge’s earlier answer for this recording (nothing was spent)". |
 | Judge again | Judge again asks for a fresh answer only after a reading made on this page. After a fresh answer from Judge again, the session gets the next fresh answer 10 minutes later at the earliest. Before then, the line says "This is the reading made at …: a session can be judged again 10 minutes after its last fresh reading." |
-| What it sends | Your browser builds a digest from the session's events that "What they did" loads, whatever its search or chips show: the event lines and a few session facts. It sends no custom-event properties, no error counts and no user id. The server scans the text again before the judge reads it. See [AI and third parties](/docs/ai-and-third-parties). |
+| What it sends | Your browser builds a digest from the session's events that "Steps" loads, whatever its search or chips show: the event lines and a few session facts. It sends no custom-event properties, no error counts and no user id field. The server scans the text again before the judge reads it. See [AI and third parties](/docs/ai-and-third-parties). |
 | Moments | The moments of the new reading count on the player's timeline. Each moment that can play is a button. |
 | Events needed | The judge needs at least 3 events that it reads. With fewer, the page says "Judging on demand needs 3 events the judge reads; this session has fewer." |
 
@@ -112,7 +112,7 @@ Result: You can check the new reading with Right or Wrong, as any other reading.
 | "Too many requests for this project right now. Try again …" | — | The project sent too many requests. | The message says when to click Try again. |
 | "The judge did not answer within 45 seconds; it may still finish. Try again." | — | The page stopped waiting. | Click Try again. |
 | "Your role cannot watch recordings in this project, so it cannot judge them." | — | Your role has no access to the recordings of this project. | — |
-| "Judging on demand sends what “What they did” shows, which did not load. Try it again there." | — | "What they did" did not load, so there is nothing to send. | — |
+| "Judging on demand sends what “Steps” shows, which did not load. Try it again there." | — | "Steps" did not load, so there is nothing to send. | — |
 
 ## Verdicts depend on your events
 
@@ -134,7 +134,7 @@ Sequential does not judge a session with fewer than 3 meaningful events. It trim
 2. Then it drops custom events.
 3. Then it drops identify events.
 
-Errors, rage clicks, dead clicks, form submits and page views survive longest. The judge also gets u-turns (where someone went back). The trim keeps them longer than form submits.
+Errors, rage clicks, dead clicks, form submits and page views survive longest. The judge also gets u-turns (where someone went back or forward to another page). The trim keeps them longer than form submits.
 
 To see if a verdict was trimmed, read the line under the judge's reading of the session. It says "Read", then when, then "from" the count of events that the judge read, of all the events, for example "from 255 of 312 events". When nothing was trimmed, it says "from all" and the count.
 
@@ -166,7 +166,7 @@ The default cause questions name their evidence: the session's error counts. The
 
 If a cause question does not name its evidence, the judge reasons from behaviour. That answer can sound certain. Customised questions keep their saved wording. It does not get later changes to the defaults.
 
-1. Open each cause question on the **Questions** page. Make sure that it names the error counts in the same words as the defaults:
+1. Open each cause question in **Settings › Judge › Questions**. Make sure that it names the error counts in the same words as the defaults:
 
    "the session's error counts (`js_errors`, `failed_requests`, `console_errors`; absent when not measured)"
 
@@ -178,7 +178,7 @@ FAQ: [Why can a struggling session still rank high?](#why-can-a-struggling-sessi
 
 An owner or admin can reset the questions to the defaults instead of the 2 steps in Make customised questions name the error counts ([Questions: what the judge asks](/docs/rubric)).
 
-To do it, click "Restore defaults" on the Questions page, then "Yes, go back to the defaults". This replaces your questions with the defaults. The button shows only while the project has its own questions.
+To do it, click "Restore defaults" in Settings › Judge › Questions, then "Yes, go back to the defaults". This replaces your questions with the defaults. The button shows only while the project has its own questions.
 
 ## A verdict is a likelihood
 
@@ -189,25 +189,25 @@ A verdict is the judge's answer to one of your project's [questions](/docs/rubri
 
 The session that you look at can be the one time in ten that a 90 % answer is wrong.
 
-To see how often people agree with the judge on each question, open Calibration on the Questions page ([Check the judge and read Calibration](/docs/feedback-and-calibration)).
+To see how often people agree with the judge on each question, open Calibration in Settings › Judge › Questions ([Check the judge and read Calibration](/docs/feedback-and-calibration)).
 
 ## Answers below 40 % are not shown
 
 | Where | What is left out | How a leaning answer shows |
 |---|---|---|
 | Ask | Sessions that the judge rated less than 40 % likely to match | — |
-| Evidence cards | Yes-or-no answers judged less than 40 % likely | From 60 %, an Evidence card shows it as "Maybe:" and the answer |
+| Session cards in Problems › Judged sessions | Yes-or-no answers judged less than 40 % likely | From 60 %, a session card shows it as "Maybe:" and the answer |
 | The judge's reading of a session | Yes-or-no answers judged less than 40 % likely | From 9 November 2026, a signal with a likelihood between 40 % and 70 % is a reading of its own, with Right and Wrong |
 
-A missing answer means that the judge rated it unlikely, not that it skipped it. There are two exceptions, both on Evidence cards ([When does a missing answer not mean unlikely?](#when-does-a-missing-answer-not-mean-unlikely)).
+A missing answer means that the judge rated it unlikely, not that it skipped it. There are two exceptions, both on the session cards in Problems › Judged sessions ([When does a missing answer not mean unlikely?](#when-does-a-missing-answer-not-mean-unlikely)).
 
 ## Unclear means the judge could not tell
 
 Unclear means that the session's events did not settle the question. The evidence was not there, or it pointed both ways.
 
-Unclear is an answer. It is not an error and it is not no. Unclear is a reason to look, not to skip. On Evidence, Sequential does not drop these sessions.
+Unclear is an answer. It is not an error and it is not no. Unclear is a reason to look, not to skip. In Problems › Judged sessions, Sequential does not drop these sessions.
 
-When the judge could not tell what the person came to do, or how the session ended, and no signal fired, the session goes in the lane "The judge was unsure" ([Evidence: the sessions worth a look](/docs/watch)).
+When the judge could not tell what the person came to do, or how the session ended, and no signal fired, the session goes in the lane "The AI reading is unsure" ([Problems › Judged sessions: the sessions worth a look](/docs/watch)).
 
 FAQ: [Why is unclear not no?](#why-is-unclear-not-no)
 
@@ -225,14 +225,14 @@ FAQ: [Why is unclear not no?](#why-is-unclear-not-no)
 Calibration compares the stated likelihood with your team's Right and Wrong, on your sessions and your wording.
 
 - Right or Wrong on a reading of a session rates the question of that reading. So each question that people check has evidence.
-- Calibration shows one card for each question that people checked in the last 90 days. Checks under an earlier wording stay apart from today's.
+- Calibration shows one card for each question that people checked in the last 90 days (as far back as Sequential keeps checks). Checks under an earlier wording stay apart from today's.
 
 ### When does a missing answer not mean unlikely?
 
 There are two exceptions to the rule that a missing answer means that the judge rated it unlikely:
 
-- An Evidence card shows at most three "Maybe:" pills.
-- An Evidence card never shows Worth watching as a pill, because that answer drives the ranking instead. The judge's reading of a session shows it as Worth watching or Not worth watching.
+- A session card in Problems › Judged sessions shows at most three "Maybe:" pills.
+- A session card in Problems › Judged sessions never shows Worth watching as a pill, because that answer drives the ranking instead. The judge's reading of a session shows it as Worth watching or Not worth watching.
 
 ### Why is unclear not no?
 
@@ -242,7 +242,7 @@ Take Hit an error on a session where someone clicked "Save" again and again, and
 
 If Sequential sent a zero for errors that nobody counted, the judge would tend to answer no. The evidence does not support that answer.
 
-On Evidence, the sessions that the judge could not place stay in their own lane, "The judge was unsure".
+In Problems › Judged sessions, the sessions that the judge could not place stay in their own lane, "The AI reading is unsure".
 
 ### Why can a struggling session still rank high?
 
@@ -257,7 +257,7 @@ The judge answers what it is asked.
 ## Related pages
 
 - [How the judge works](/docs/judgments): what the judge reads and how it answers.
-- [Evidence: the sessions worth a look](/docs/watch): the sessions in their lanes.
+- [Problems › Judged sessions: the sessions worth a look](/docs/watch): the sessions in their lanes.
 - [Ask: one line about sessions, funnels, retention or people](/docs/ask): ask a question in one line.
 - [Questions: what the judge asks](/docs/rubric): change the questions.
 - [Check the judge and read Calibration](/docs/feedback-and-calibration): how often people agree with the judge, question by question.

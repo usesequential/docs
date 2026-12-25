@@ -22,9 +22,9 @@
 
 4. Click the person.
 
-   Result: The person's page opens. It shows who the person is and their sessions of the last 30 days, by day. It also shows the cases they ran into and what your app sent about them.
+   Result: The person's page opens. It shows who the person is and their sessions of the last 30 days that Sequential keeps, by day. It also shows the cases they ran into and what your app sent about them.
 
-5. Under Visits, last 30 days, click a session.
+5. Under Visits, click a session.
 
 Result: The replay of that session opens in the peek. In the app, a visit is a session.
 
@@ -40,25 +40,31 @@ If the search finds nobody, it says "Nobody matching" and your text, then "was h
 
 1. Click **People** in the sidebar.
 
-2. Click **Add a filter**.
+2. Click **Filter**, or press F.
 
-3. Choose a field, an operator and a value, for example **Event** **is** `checkout_started`.
+   Result: The filter panel opens under the row of buttons. With conditions, the button says how many, for example **Filter · 2**.
 
-4. Press Enter, or click outside the condition.
+3. Click **Add a filter**.
+
+4. Choose a field, an operator and a value, for example **Event** **is** `checkout_started`.
+
+5. Press Enter, or click outside the condition.
 
 Result: The list shows only the people who had a matching event in the window.
 
-A row counts all of the person's sessions in the window, not only the sessions with a matching event. The filter works as the filter bar on the Workbench pages: [Build a filter](/docs/filters-and-saved-views#build-a-filter).
+A row counts all of the person's sessions in the window, not only the sessions with a matching event. The filter works as the filter bar on Analyse pages: [Build a filter](/docs/filters-and-saved-views#build-a-filter).
 
 ### How filters on People work in detail
 
-From 2 November 2026, under the chips and the box, People has one bar for the filter, the window and the order. On a wide screen, it holds Add a filter (with conditions: the conditions and Add), Saved filters with their count, Save…, Past filters, Window, Order and Hide our team. On a phone, Window, Order, Past filters and Hide our team are behind one button, for example 7 days · Latest.
+From 9 December 2026, one row holds Everyone, Identified, Came back and Hit a problem, the search box, **Filter**, Order and Hide our team. Window is at the end of the People and Accounts tabs. Filter opens the panel with Add a filter (with conditions: the conditions and Add), Saved filters with their count, Save… and Past filters. On a phone, Window, Order and Hide our team are behind one button, for example 7 days · Latest. Press / to go to the search box, and F to open or close the filter.
+
+Before 9 December 2026, under the chips and the box, People had one bar for the filter, the window and the order. On a wide screen, it held Add a filter, Saved filters with their count, Save…, Past filters, Window, Order and Hide our team. On a phone, Window, Order, Past filters and Hide our team were behind one button.
 
 - With a condition, the page shows the filter as a sentence, with Clear. Without a condition, it shows neither. Each top-level condition can match a different event.
 - An All of or Any of group needs one event that matches the whole group. See [Groups](/docs/filters-and-saved-views#groups).
 - A top-level negative condition finds the people who have no such event.
 - Past filters lists your own last filters on People. See [Past filters](/docs/filters-and-saved-views#past-filters).
-- Saved filters in the bar opens a menu of the filters that the project keeps for everyone. With a filter, Save… opens the menu at the name of the new saved filter. Viewers do not see Save…. Workbench › Sessions and Events list the same saved filters. Opening one sets what they did. The window, the order and the team stay as they are. See [Save and open views](/docs/filters-and-saved-views#save-and-open-views).
+- Saved filters in the bar opens a menu of the filters that the project keeps for everyone. With a filter, Save… opens the menu at the name of the new saved filter. Viewers do not see Save…. Analyse › Sessions and Events list the same saved filters. Opening one sets what they did. The window, the order and the team stay as they are. See [Save and open views](/docs/filters-and-saved-views#save-and-open-views).
 - With a filter, the scope line under the headline starts with "With this filter". The sentence behind How counted ▾ starts with "With this filter:". The headline and the sentence then count only the people who match.
 - Sequential checks at most 5 conditions on what people did together. See A filter on People: 5 conditions, in How the People and Accounts limits work in detail, under Limits.
 - If Sequential refuses the filter, the reason shows under the bar.
@@ -78,7 +84,7 @@ People of one account: for example, `/people?account_id=acme` adds the condition
 
 ### Window and order
 
-| In the bar | What it does |
+| Choice | What it does |
 |---|---|
 | Window | Sets the days of the list: Last 7 days, Last 14 days, Last 30 days or Last 90 days. Each window ends now. Sequential writes your choice into the address as `?days=`. |
 | Order: Latest activity first | The person with the latest event comes first. This is the default. |
@@ -88,9 +94,9 @@ People of one account: for example, `/people?account_id=acme` adds the condition
 
 With Most visits or Most actions, when two people have the same count, the person with the latest event comes first.
 
-The one-page visitors are hidden at first. A chip at the end of the scope line, for example Show 12 one-page visitors, shows them.
+The one-page visitors are hidden at first. A chip shows them, for example Show 12 one-page visitors. From 9 December 2026, the chip is in the line under the list, after the count of the list, for example "Showing 50 of 1,140 people". Before, it was at the end of the scope line.
 
-From 8 November 2026, a project whose events of the last 30 days come from a mobile app uses app words. The chip says, for example, "Show 12 one-event visitors" or "Hide one-event visitors", and the headline says "Everyone did one thing and left." A one-event visitor is an anonymous person with one event in the window, such as one screen view or one app start. A project with both a website and an app uses the app words too. A project with only a website keeps the page words.
+From 8 November 2026, a project whose events of the last 30 days that Sequential keeps come from a mobile app uses app words. The chip says, for example, "Show 12 one-event visitors" or "Hide one-event visitors", and the headline says "Everyone did one thing and left." A one-event visitor is an anonymous person with one event in the window, such as one screen view or one app start. A project with both a website and an app uses the app words too. A project with only a website keeps the page words.
 
 ### How the People page and dates work
 
@@ -98,34 +104,34 @@ Sequential does not rank identifier types, and it does not guess that two values
 
 The People page groups the events of the window by the id, after that link, for the project selected in the sidebar. A row shows:
 
-- Person: the person, as How People names and counts a person describes. The avatar shows the initials of the name. A person without a name has a dashed avatar. A flag shows the person's country. A red dot means a session with an error or a failed request in the window. For the line under the name, see Identified uses all the data, in How People names and counts a person.
-- Visits, 7 days: the person's sessions in the window. With another window, the head names its days, for example "Visits, 30 days".
+- Person: the person, as How People names and counts a person describes. The avatar shows the initials of the name. A person without a name has a dashed avatar. A flag shows the person's country. An amber triangle means a session with an error or a failed request in the window. For the line under the name, see Identified uses all the data, in How People names and counts a person.
+- Visits, 7 days: the person's sessions in the window. With another window, the head names its days, for example "Visits, up to 30 days".
 - Last seen: their latest event, as a time ago.
 
 From 8 November 2026, the top of People has a headline and a scope line:
 
 - The headline counts the people that the list shows, for example "33 of 147 people hit a problem." When none of them hit a problem, it says "Nobody hit a problem." When nobody used the product in the window, it says "Nobody used the product." When the list hides everyone as one-page visitors, it says "Everyone viewed one page and left." When Sequential cannot count the segments in time, it says only how many people visited, for example "120 people visited."
-- The scope line gives the window, for example "Last 7 days, rolling". With a filter, it starts with "With this filter". When Hide our team leaves out people, it adds, for example, "Your team’s 12 left out". The one-page visitors chip is at its end. Then comes "How counted ▾".
-- "How counted ▾" shows the sentence that the page showed before, word for word. It counts all the people of the window, for example "120 people visited in the last 7 days; 40 of them are identified, 31 came back, 12 hit a problem." With a filter, it counts only the people who match, and it starts with "With this filter:". While the one-page visitors are hidden, it adds, for example, "The headline and the chips count the 147 people the list shows." When Sequential cannot count the people of the list, the sentence shows under the headline. When the sentence only repeats the headline, it does not show.
+- The scope line gives the window, for example "Last 7 days, rolling". With a filter, it starts with "With this filter". When Hide our team leaves out people, it adds, for example, "Your team’s 12 left out". Then comes "How counted ▾".
+- "How counted ▾" shows the sentence that the page showed before, word for word. It counts all the people of the window, for example "120 people visited in the last 7 days; 40 of them are identified, 31 came back, 12 hit a problem." With a filter, it counts only the people who match, and it starts with "With this filter:". While the one-page visitors are hidden, it adds, for example, "The headline and the counts above the list count the 147 people the list shows." When Sequential cannot count the people of the list, the sentence shows under the headline. When the sentence only repeats the headline, it does not show.
 
-The chips above the list are its segments. From 8 November 2026, each chip shows the number of people that it lists. While the search box shows its results, the chips show no number:
+Everyone, Identified, Came back and Hit a problem above the list are its segments. From 8 November 2026, each segment shows the number of people that it lists. While the search box shows its results, the segments show no number:
 
 - Everyone.
 - Identified: the people of the list's days who are identified by the rule in Identified uses all the data.
 - Came back: 2 or more sessions in the window.
 - Hit a problem: a session with a JS error or a failed request in the window.
 
-Click a chip to show that segment in the list. With a segment that has nobody, the list says so, for example "Nobody came back in the last 7 days."
+Click a segment to show it in the list. With a segment that has nobody, the list says so, for example "Nobody came back in the last 7 days."
 
 The person seen most recently comes first. Order can put the most visits or the most actions first. See Window and order.
 
-The one-page visitors are hidden at first. They are the people who are not identified and sent at most one event in the window. A chip at the end of the scope line, for example Show 12 one-page visitors, shows them. Hide one-page visitors hides them again.
+The one-page visitors are hidden at first. They are the people who are not identified and sent at most one event in the window. A toggle in the line under the list, for example Show 12 one-page visitors, shows them. Hide one-page visitors hides them again.
 
 The window is the last 7 days to the hour, up to now. Window changes it to the last 14, 30 or 90 days. An address with `?days=30` opens the last 30 days: the Brief links to it. `?days=` takes 7, 14, 30 or 90. Any other value opens the last 7 days.
 
 ### People from a funnel
 
-1. Go to **Workbench › Funnels**.
+1. Go to **Analyse › Funnels**.
 
 2. Click **View them in People**, under the answer or in **Who left here**.
 
@@ -146,7 +152,7 @@ The page has two tabs:
 
 If none of them has an event on the funnel's dates, the page says "None of them were seen in the funnel's window." and "The funnel's people may have been removed since it ran." If Sequential cannot read the list, the page says why, with Try again.
 
-How long the list stays: the list stays only in the browser tab that opened it. In that tab, Back from a person's page shows the list again. This works for one hour after you click View them in People. A tab keeps at most 5 such lists. A reload, another tab, another project or a sign-out shows no list. A sign-out removes every such list from the tab, also a list that you did not open yet. This also happens when an open tab finds that your sign-in has ended, or that the tab is now in use by another member. The page then says "This list is no longer here." and "A list from a funnel stays only in the tab that opened it, until a reload and for one hour at most. Open it again from Funnels." Open Funnels opens Workbench › Funnels.
+How long the list stays: the list stays only in the browser tab that opened it. In that tab, Back from a person's page shows the list again. This works for one hour after you click View them in People. A tab keeps at most 5 such lists. A reload, another tab, another project or a sign-out shows no list. A sign-out removes every such list from the tab, also a list that you did not open yet. This also happens when an open tab finds that your sign-in has ended, or that the tab is now in use by another member. The page then says "This list is no longer here." and "A list from a funnel stays only in the tab that opened it, until a reload and for one hour at most. Open it again from Funnels." Open Funnels opens Analyse › Funnels.
 
 The address of the page holds only a random key, never the ids of the people. The ids go into the session storage of the tab. When the page opens, it removes them from the storage and keeps them in its memory.
 
@@ -156,11 +162,11 @@ The title shows the person in the same way as the lists. From 8 November 2026, a
 
 | Part, from the top | What it shows | Dates |
 |---|---|---|
-| The top | How often they came, the cases they ran into, the facts about them and their visits per day. Then the buttons Watch their latest visit, All events of this person and All sessions in the finder. | All the data that Sequential keeps. The cases: the last 7 days. The visits per day: the last 30 days |
+| The top | How often they came, the cases they ran into, the facts about them and their visits per day. Then the buttons Watch their latest visit, All events of this person and All sessions in the finder. | All the data that Sequential keeps. The cases: the last 7 days. The visits per day: the last 30 days that Sequential keeps |
 | Cases they ran into | At most 20 cases that the person's own events hit, the most recently seen first. | The last 7 days |
-| Visits, last 30 days | The person's sessions by day, the most recent first. It first shows at most 5 sessions of the newest day. | The last 30 days |
+| Visits | The person's sessions by day, the most recent first. It first shows at most 5 sessions of the newest day. | The last 30 days that Sequential keeps |
 | What your app sent about them | The person's account and their user properties, at most 50, by name. | All the data that Sequential keeps |
-| Backend activity, last 30 days | The events that your server sent for this person, by event name, at most 20 kinds. Only on the full page, and only with a server event. | The last 30 days |
+| Backend activity | The events that your server sent for this person, by event name, at most 20 kinds. Only on the full page, and only with a server event. | The last 30 days that Sequential keeps |
 
 ### How a person's page works in detail
 
@@ -170,7 +176,7 @@ From 8 November 2026, the top of the page has a headline, some rows and a scope 
 - The pill next to the name: when the person ran into a case that is not fixed and not dismissed, it says, for example, "Ran into 1 open case". Else it says what the visits recorded, for example "2 visits with an error", "1 visit with a failed request" or "Errors and failed requests". When no visit recorded an error or a failed request, it says "No error or failed request". A person with no visit has no pill.
 - Ran into: the cases that the person ran into and that are not dismissed. Each case is a link, with its stage, for example Fixed. After 3 cases, a link such as "2 more" opens Cases they ran into.
 - The facts: when the person was last seen, the browser and operating system, the flag of each country of their visits, the time in recorded sessions, added up, with "in all", and the account.
-- Visits per day, on the full page: a bar for each of the last 30 days, as UTC days, when the person has 2 visits or more in them. A line under the bars says, for example, "3 visits on 3 days of the last 30." While more visits can be read, the line starts with "At least". The oldest day that is read is then a partial count. The days before it show no data. From 8 November 2026, point to a bar, tap it, or move along the bars with the arrow keys: the line under the bars then names that day and its visits, for example "30 Oct 2026 (UTC): 1 visit" or "10 Oct 2026 (UTC): no visit counted (a partial count)". Move away, or tap outside the bars, to see the sentence again.
+- Visits per day, on the full page: a bar for each of the last 30 days that Sequential keeps, as UTC days, when the person has 2 visits or more in them. A line under the bars says, for example, "3 visits on 3 days of the last 30." When Sequential keeps less, it says, for example, "3 visits on 3 days since 3 Dec (as far back as Sequential keeps data)." While more visits can be read, the line starts with "At least". The oldest day that is read is then a partial count. The days before it show no data. From 8 November 2026, point to a bar, tap it, or move along the bars with the arrow keys: the line under the bars then names that day and its visits, for example "30 Oct 2026 (UTC): 1 visit" or "10 Oct 2026 (UTC): no visit counted (a partial count)". Move away, or tap outside the bars, to see the sentence again.
 - The scope line says "Counts from the recorded events" and "Cases: last 7 days". If Sequential cannot read the cases, it says "Cases could not be read right now".
 - A person without a name has a dashed circle in place of the initials.
 
@@ -178,25 +184,25 @@ From 8 November 2026, the top of the page has a headline, some rows and a scope 
 
 - Who and how often, for example "Amara Mensah from Mensah Events, on the Pro plan, has been here 9 times since 3 Sept." A person with no name and no email is "An identified person" when your app identified them, else "An anonymous visitor", with their country when Sequential knows it. The count is the person's sessions in all the data that Sequential keeps.
 - What went wrong: how many of those sessions had a JavaScript error, and how many had a failed request. A request that the page stopped itself does not count. The next sentence names the cases that the person ran into and that are not dismissed, for example "They ran into 2 cases:" and the two titles. With more than 3, it says, for example, "They ran into 7 cases."
-- When and where: when the person was last seen, and on which browser and operating system. Then the time in recorded sessions, added up, with the words "in the product in all." From 2 November 2026, when the visits in the list came from 2 countries or more, it adds, for example, "Visits from Czechia, Germany and France." The country with the most visits is first. After 3 countries, it says, for example, "and 2 other countries". On the full page, when your server sent events for the person in the last 30 days, it adds, for example, "Backend activity: 312 events in the last 30 days, the last 2 hours ago."
+- When and where: when the person was last seen, and on which browser and operating system. Then the time in recorded sessions, added up, with the words "in the product in all." From 2 November 2026, when the visits in the list came from 2 countries or more, it adds, for example, "Visits from Czechia, Germany and France." The country with the most visits is first. After 3 countries, it says, for example, "and 2 other countries". On the full page, when your server sent events for the person in the last 30 days that Sequential keeps, it adds, for example, "Backend activity: 312 events in the last 30 days, the last 2 hours ago." When Sequential keeps less than 30 days, it says, for example, "Backend activity: 312 events since 3 Dec (as far back as Sequential keeps data), the last 2 hours ago."
 
 Under it are the buttons:
 
 - Watch their latest visit opens the newest visit in the peek. If the newest visit has no recording to play, the button reads Watch their latest recorded visit. It opens the newest visit that has one.
-- All events of this person opens Workbench › Events with the person's events since they were first seen.
-- All sessions in the finder opens Workbench › Sessions with the person's sessions since they were first seen.
+- All events of this person opens Analyse › Events with the person's events since they were first seen.
+- All sessions in the finder opens Analyse › Sessions with the person's sessions since they were first seen.
 
 Cases they ran into is under the top of the page, before the visits. It lists up to 20 cases that the person's own events hit in the last 7 days, the most recently seen first. The dismissed cases come last. From 2 November 2026, each case is a card with its title and, for example, "3 of their visits". From 8 November 2026, the stage of the case follows, for example "3 of their visits · Fixed". For a case that none of their visits had, such as an error from your server outside a visit, it shows how many times it happened, for example "2 times · New". A dismissed case says "Dismissed". Point to a card to see the case's number, its kind and page, and when it was last seen.
 
-Visits, last 30 days lists the person's sessions of the last 30 days, by day, the most recent first. From 2 November 2026, each visit has a line that shows how long ago it started, its length, the flag and the name of its country, an icon for the device (phone, tablet or desktop) and the browser on the operating system. When your server sent events in the visit, it also says, for example, "3 server events". Sequential leaves out a part that it does not know. Under the line is the verdict of background judging in one sentence. On the right are Events and a play button. The label of the play button names the moment worth seeing and its time in the recording: "Play from", the moment, "at" and the time. Without a moment, it says "Play the visit". In place of the play button, it can show "No recording", or "Ready by" and a time while Sequential prepares the recording. It can also say why the recording cannot play. If the state of the recording did not come with the list, a visit can show "Recording state not known" until the page gets the state a moment later. Click the verdict or the play button to watch the visit in the peek. Events opens the events of the visit in Workbench › Events.
+Visits lists the person's sessions of the last 30 days that Sequential keeps, by day, the most recent first. Its title says "Visits, last 30 days" when Sequential keeps all 30 days, and otherwise, for example, "Visits, since 3 Dec" ([When a range is longer than the data Sequential keeps](/docs/retention-and-deletion#when-a-range-is-longer-than-the-data-sequential-keeps)). From 2 November 2026, each visit has a line that shows how long ago it started, its length, the flag and the name of its country, an icon for the device (phone, tablet or desktop) and the browser on the operating system. When your server sent events in the visit, it also says, for example, "3 server events". Sequential leaves out a part that it does not know. Under the line is the verdict of background judging in one sentence. On the right are Events and a play button. The label of the play button names the moment worth seeing and its time in the recording: "Play from", the moment, "at" and the time. Without a moment, it says "Play the visit". In place of the play button, it can show "No recording", or "Ready by" and a time while Sequential prepares the recording. It can also say why the recording cannot play. If the state of the recording did not come with the list, a visit can show "Recording state not known" until the page gets the state a moment later. Click the verdict or the play button to watch the visit in the peek. Events opens the events of the visit in Analyse › Events.
 
 From 2 November 2026, the list first shows up to 5 visits of the newest day. Show 2 more visits from 2 Nov shows the rest of that day, and All 14 visits shows all of them. When all are shown, Load more visits reads the next 50, and a line counts the visits shown. If they do not load, the button reads Try again.
 
 What your app sent about them comes after the visits. It shows the person's account and their user properties. It shows the newest value of each property that is not blank, up to 50, by name. Raw values shows the same traits as JSON, with Copy JSON. The last line gives the user id, then "· Identified" or "· Anonymous".
 
-Backend activity, last 30 days is at the bottom of the full page. From 2 November 2026, it groups the events that your server sent for this person with the [backend SDK](/docs/backend-sdk) by event name, at most 20 kinds. Each row shows the count, a bar for each day, how long ago the latest one happened, and up to 2 text properties of the latest one, with secrets shown as `[token]`. Latest › shows the latest event as JSON, with Copy JSON. All N events opens them in Workbench › Events. See [On the person's page](/docs/backend-sdk#on-the-person-s-page). If the last 30 days have no server event, the section does not show.
+Backend activity is at the bottom of the full page. Its title follows the same rule as Visits. From 2 November 2026, it groups the events that your server sent for this person with the [backend SDK](/docs/backend-sdk) by event name, at most 20 kinds. Each row shows the count, a bar for each day, how long ago the latest one happened, and up to 2 text properties of the latest one, with secrets shown as `[token]`. A property whose key starts with `$` does not show: Sequential adds those properties itself. Latest › shows the latest event as JSON, with Copy JSON. All N events opens them in Analyse › Events. See [On the person's page](/docs/backend-sdk#on-the-person-s-page). If the last 30 days that Sequential keeps have no server event, the section does not show.
 
-Which dates the page uses: a person's page has no date bar. Visits and Backend activity cover the last 30 days, as UTC days, today included. The headline, the sentences behind How counted ▾ and What your app sent about them use all the data that Sequential keeps. Visits per day covers the last 30 days. Cases they ran into and Ran into cover the last 7 days. The page opens in the same way from every link.
+Which dates the page uses: a person's page has no date bar. Visits and Backend activity cover the last 30 days that Sequential keeps, as UTC days, today included. The headline, the sentences behind How counted ▾ and What your app sent about them use all the data that Sequential keeps. Visits per day covers the last 30 days that Sequential keeps. Cases they ran into and Ran into cover the last 7 days. The page opens in the same way from every link.
 
 If Sequential cannot read the person, the page says why, with Try again.
 
@@ -204,7 +210,7 @@ If Sequential cannot read the person, the page says why, with Try again.
 
 | Message | Where | What it means | What to do |
 |---|---|---|---|
-| "No visit in the last 30 days." | Visits, last 30 days | The person has no visit in the last 30 days. | — |
+| "No visit since 3 Dec (as far back as Sequential keeps data)." | Visits | The person has no visit as far back as Sequential keeps data. The day is where the data starts. If Sequential cannot tell where it starts, the line says "No visit in the last 30 days (as far back as Sequential keeps data)."; when it keeps all of the last 30 days, "No visit in the last 30 days." | — |
 | "Could not read more visits." | Visits, last 30 days | More visits did not load. The button reads Try again. | — |
 | "No case in the last 7 days." | Cases they ran into | The person ran into no case in the last 7 days. | — |
 | "Cases could not be read right now." | Cases they ran into | Sequential cannot read the cases. | — |
@@ -221,8 +227,8 @@ On the person's page:
 | Choose | Result |
 |---|---|
 | A session | The replay of that session, in the peek. |
-| All sessions in the finder | Workbench › Sessions, filtered to that person. |
-| All events of this person | Workbench › Events for that person. |
+| All sessions in the finder | Analyse › Sessions, filtered to that person. |
+| All events of this person | Analyse › Events for that person. |
 
 On a session's page, click All about and the person's name to open the person's page.
 
@@ -245,11 +251,11 @@ Without identify, every row is an anonymous id. Until your app identifies the pe
 
 Other SDKs have their own anonymous ids. Sequential does not store an id as anonymous. The lists decide it when they show the id: a user id with an identify event, or with a linked anonymous id, is identified.
 
-The lists show a person by their name, or else by their email. Without either, they show the last 6 characters of an id that is longer than 14 characters. For an anonymous person, "Visitor" comes first, such as "Visitor 5b2f8a". For an identified person, "…" comes first, such as "…9c41e7". A list that does not know if the person is identified also shows "…". They show a shorter id as it is. A person without a name has a dashed avatar.
+The lists show a person by their name, or else by their email. Without either, they show the last 6 characters of an id that is longer than 14 characters. For an anonymous person, "Visitor" comes first, such as "Visitor 5b2f8a". For an identified person, "…" comes first, such as "…9c41e7". A list that does not know if the person is identified also shows "…". They show a shorter id as it is. From 8 December 2026, they also show an id that has the form of an email address as it is, such as "ana@example.com". A person without a name has a dashed avatar.
 
 Sequential stores the value that your app passes to identify exactly as it is. If your app identifies one person with two values, Sequential sees two people.
 
-With the Sequential SDK, PostHog or Mixpanel, a visitor who identifies counts as one person. This applies on People, on each person's page and on Evidence. A Person id condition with the identified value, or with a linked anonymous id, finds all of that person's events. See [User ids and identity](/docs/users-and-identity).
+With the Sequential SDK, PostHog or Mixpanel, a visitor who identifies counts as one person. This applies on People, on each person's page and in Problems › Judged sessions. A Person id condition with the identified value, or with a linked anonymous id, finds all of that person's events. See [User ids and identity](/docs/users-and-identity).
 
 Amplitude, Pendo or Smartlook: identify does not join the ids. Only the Sequential SDK, PostHog or Mixpanel sends the link. With Amplitude, Pendo or Smartlook, the anonymous id and the identified id stay two people on every page. A person's page, All sessions in the finder, All events of this person and a Person id filter find only the events stored under that id.
 
@@ -259,11 +265,11 @@ An event without a user id is not a person. People does not list it or count it.
 
 An event without a session id is not a session. The Visits column does not count it.
 
-Identified uses all the data. Under the name, a row of People shows the email when the name is not the email. Otherwise it shows "Identified" for an identified person and "Anonymous" for any other. This rule uses all the data that Sequential keeps, not only the days that the list shows. A person's page uses the same rule. The Identified chip lists the people of the list's days who are identified by this rule. The "identified" count in the sentence behind "How counted ▾" on "People" uses the same rule. A row's name and email also come from all the data that Sequential keeps. The hidden one-page visitors use the rule too: a person who is identified is never one of them.
+Identified uses all the data. Under the name, a row of People shows the email when the name is not the email. Otherwise it shows "Identified" for an identified person and "Anonymous" for any other. This rule uses all the data that Sequential keeps, not only the days that the list shows. A person's page uses the same rule. The Identified segment lists the people of the list's days who are identified by this rule. The "identified" count in the sentence behind "How counted ▾" on "People" uses the same rule. A row's name and email also come from all the data that Sequential keeps. The hidden one-page visitors use the rule too: a person who is identified is never one of them.
 
 ## The Accounts list
 
-1. Open **Workbench**.
+1. Open **Analyse**.
 
 2. Click **Accounts**.
 
@@ -271,7 +277,7 @@ Result: The list shows every account of the project, at most 10,000, the ones wi
 
 Pendo fills accounts from the `account.id` you pass to `pendo.initialize`. The Sequential SDK fills them from `sequential.account(id, traits)`. Group calls from PostHog (`posthog.group`), Mixpanel (`set_group`) and Amplitude (`setGroup`) are not used for accounts yet.
 
-Sessions without an account are counted on one line, never as a row. Accounts and an account's page show the last 7 days, 30 days or 90 days. Accounts calls this window the range. The list opens on 7 days: today and the 6 days before it, as UTC days. Click a health chip over the list to show only those accounts.
+Sessions without an account are counted on one line, never as a row. Accounts and an account's page show the last 7 days, 30 days or 90 days. Accounts calls this window the range. The list opens on 7 days: today and the 6 days before it, as UTC days. Choose a health in Health over the list to show only those accounts.
 
 | Column | What it shows |
 |---|---|
@@ -279,14 +285,14 @@ Sessions without an account are counted on one line, never as a row. Accounts an
 | People active | The people active in the range, "of" all the people of the account, for example "9 of 14". When Sequential cannot count them, it reads "Unavailable". |
 | Sessions | The sessions in the range that carry the account. |
 | Health | "3 sessions with a problem", "No problems" or "Quiet for 4 days". |
-| Last 30 days | The sessions of each day in the last 30 days, ending today, as a small chart. This column does not change with your range. |
+| Last 30 days, or for example Since 3 Dec | The sessions of each day in the last 30 days that Sequential keeps, ending today, as a small chart. This column does not change with your range. |
 | Last active | When the account was last active, at any time. |
 
 ### All options on the Accounts list
 
-From 8 November 2026, a headline over the list says, for example, "14 of 143 accounts hit a problem.", "No account hit a problem." or "No account to count." A scope line under it names the range, for example "Last 30 days". It starts with "With this filter" when a plan or a search narrows the list, and it ends with "Only the 10,000 most recently active accounts are counted" when that applies. The sentence that the page showed before is under How counted ▾.
+From 8 November 2026, a headline over the list says, for example, "14 of 143 accounts hit a problem.", "No account hit a problem." or "No account to count." A scope line under it names the range, for example "Last 30 days", or "Since 3 Dec" when Sequential keeps less ([When a range is longer than the data Sequential keeps](/docs/retention-and-deletion#when-a-range-is-longer-than-the-data-sequential-keeps)). It starts with "With this filter" when a plan or a search narrows the list, and it ends with "Only the 10,000 most recently active accounts are counted" when that applies. The sentence that the page showed before is under How counted ▾.
 
-Above the list are the filters: the range (7 days, 30 days or 90 days), the plan list and a box. The plan list reads "Every plan". The box reads "Find an account by name or exact id". The plan list shows only when an account has a plan. A change applies a short time after you make it. If Sequential refuses the search or the plan, a message beside the box says why. To filter by health, use the health chips. Over the list, a chip for each health shows how many accounts have it, with your range, plan and name filters. All shows how many there are in all. Click a chip to show only those accounts. Click All to show all of them again. A line then says what the list shows, for example "Showing the 3 accounts with a problem." The page keeps the range and the filters in its address, so you can share a link to them.
+Above the list are the filters: the range (7 days, 30 days or 90 days), the plan list and a box. The plan list reads "Every plan". The box reads "Find an account by name or exact id". The plan list shows only when an account has a plan. A change applies a short time after you make it. If Sequential refuses the search or the plan, a message beside the box says why. To filter by health, use Health over the list. Each health shows how many accounts have it, with your range, plan and name filters. All shows how many there are in all. Choose a health to show only those accounts, or All to show all of them again. A line then says what the list shows, for example "Showing the 3 accounts with a problem." The page keeps the range and the filters in its address, so you can share a link to them.
 
 The list shows 50 accounts at a time. Show 50 more shows the next 50. If they do not load, the list says why, with Try again. Above the rows, a line counts the sessions in the range that have no account, for example "11 sessions in the last 7 days carried no account id, so they are in no account here."
 
@@ -296,13 +302,13 @@ The account id: send it with Pendo or with the Sequential SDK's `sequential.acco
 
 ### Accounts that did something
 
-1. Open **Workbench › Accounts**.
+1. Open **People › Accounts**.
 
 2. In the **Accounts that did something** card, build a filter under **What they did**.
 
-Result: The list shows the accounts with an event that matches the filter in the range.
+Result: The list shows the accounts that match the filter in the range.
 
-Its columns are People, Sessions, Events, Latest event and Last did it. The plan, the health and the search do not apply then. Click Show every account to remove the filter. A row counts all of the account's events: see [How does a filter pick rows?](#how-a-filter-picks-rows) in the FAQ.
+Its columns are People, Sessions, Events, Latest event and Last active. Last active is the time of the account's last event in the range, also when that event does not match the filter. Before 24 December 2026, the column was called Last did it. While this filter is on, the plan, the health and the search do not apply. Click Show every account to remove the filter. A row counts all of the account's events: see [How does a filter pick rows?](#how-a-filter-picks-rows) in the FAQ.
 
 ### Health
 
@@ -345,7 +351,7 @@ The range alone never empties the list: an account without sessions in the range
 
 ## Read an account's page
 
-1. Open **Workbench › Accounts**.
+1. Open **People › Accounts**.
 
 2. Click an account.
 
@@ -356,19 +362,19 @@ A session belongs to the account when one of its events carries the account id.
 | Part, from the top | What it shows | Dates |
 |---|---|---|
 | Title | The account's name, else its id, and a sentence that counts its sessions and people. | The range |
-| Range chips | 7 days, 30 days and 90 days. A link from Accounts keeps the range of the list. | — |
+| Range | 7 days, 30 days and 90 days. A link from Accounts keeps the range of the list. | — |
 | Facts | Account id, Plan, People, First seen and Last active. | All the data that Sequential keeps |
 | Activity | The account's sessions per day. | The range |
-| This range and the one before | Sessions, People active, Sessions with a problem and People who hit a problem, for both. | The range and the same number of days before |
+| This range and the one before | Sessions, People active, Sessions with a problem and People who hit a problem, for both. | The range and the same number of days before, when Sequential keeps them; otherwise the range only (the heading says This range) |
 | People in this account | At most 6 people, the most sessions with a problem first. | All the data that Sequential keeps; the order follows the range |
 | Cases its people ran into | The cases that the account's people hit, the most people first. | The last 7 days |
 | What your site sent about it | At most 50 account properties, by name. | All the data that Sequential keeps |
 
 ### How an account's page works in detail
 
-The title is the account's name, else its id. From 8 November 2026, a headline under it says, for example, "3 of 7 sessions hit a problem, for 2 people.", "None of the 5 sessions hit a problem.", "No session in this range." or "The counts could not be read right now." A scope line names the range and the active people, for example "Last 30 days · 2 people active". The sentence that compares the sessions with the same number of days before is under How counted ▾. All accounts, or the key `u`, goes back to the list with the same range.
+The title is the account's name, else its id. From 8 November 2026, a headline under it says, for example, "3 of 7 sessions hit a problem, for 2 people.", "None of the 5 sessions hit a problem.", "No session in this range." or "The counts could not be read right now." A scope line names the range and the active people, for example "Last 30 days · 2 people active". When Sequential keeps less, the range reads, for example, "Since 3 Dec". The sentence that compares the sessions with the same number of days before is under How counted ▾, when Sequential keeps all of those days. All accounts, or the key `u`, goes back to the list with the same range.
 
-Under the title are the range chips: 7 days, 30 days and 90 days. A link from Accounts keeps the range of the list. A range is today and the days before it, as UTC days.
+Under the title is Range: 7 days, 30 days and 90 days. A link from Accounts keeps the range of the list. A range is today and the days before it, as UTC days.
 
 A line of facts shows:
 
@@ -383,7 +389,7 @@ When the account has no name and no plan, a note says that your site sends none.
 The cards under the facts:
 
 - Activity: the account's sessions per day in the range. A sentence over the chart gives the total and the busiest day.
-- This range and the one before: a table that compares the range with the same number of days before it. Its columns are, for example, Last 7 days and 7 days before. Its rows are Sessions, People active, Sessions with a problem and People who hit a problem. Under it, a line gives the share, for example "3 of 41 sessions (7.3%) had a JavaScript error or a failed request." See the 41 sessions, or the key `s`, opens Workbench › Sessions with the account's sessions in the range. The 3 with a problem opens only the sessions with a problem.
+- This range and the one before: a table that compares the range with the same number of days before it. Its columns are, for example, Last 7 days and 7 days before. Its rows are Sessions, People active, Sessions with a problem and People who hit a problem. Under it, a line gives the share, for example "3 of 41 sessions (7.3%) had a JavaScript error or a failed request." See the 41 sessions, or the key `s`, opens Analyse › Sessions with the account's sessions in the range. The 3 with a problem opens only the sessions with a problem. When Sequential does not keep all of the days before, the heading says This range and the table has only the range.
 - People in this account: up to 6 people, from all the data that Sequential keeps. The card lists the same people that the People fact counts. The people with the most sessions with a problem in the range come first, then the most recently seen. A line over the list counts them and the people not seen in the last 7 days, for example "Showing 6 of 14 people, problems first; 3 not seen in the last 7 days." Each row shows the person, their sessions with a problem in the range, and when they were last seen. Click a person to see them in the peek. With no one, it says "No person carries this account yet. People join it when their own events carry its id."
 - Cases its people ran into: the cases that the account's people hit in the last 7 days, the most people first. Each row shows the case's number, its title, its kind and page, and how many of the account's people it hit. It also shows "from your server" for a case from your server, when the case was last seen, and "dismissed" for a dismissed case. With none, it says "No case in the last 7 days."
 - What your site sent about it: the newest value of each account property that is not blank, and when it was set. It shows up to 50 properties, by name. A value shows up to 200 characters. With 50, a line says "The first 50 traits, by name." If your app sends none, it says "No account traits. Your site sends them with the account (for example name, company_name and plan)."
@@ -407,7 +413,7 @@ To see the account's people on People, click Open in People, after People in thi
 
 ### What questions do People and Accounts answer?
 
-Use People and Workbench › Accounts to answer questions like:
+Use People and People › Accounts to answer questions like:
 
 - "A customer says checkout failed yesterday. What did they do?"
 - "Who was active this week, on which browser, from which country?"
@@ -429,9 +435,9 @@ URL-encode the id first. For example, write a `/` in the id as `%2F`. An older `
 You can also open a person from other pages:
 
 - On a session's page, click All about and the person's name. In a session in the peek, click the person's name.
-- In Workbench › Funnels, under Who left here, click a person under The people.
+- In Analyse › Funnels, under Who left here, click a person under The people.
 - On the page that View them in People opens, click a row.
-- In Workbench › Events, click Person on a matching event.
+- In Analyse › Events, click Person on a matching event.
 - On an account's page, click a person under People in this account.
 - In [Search or jump to](/docs/search-or-jump-to), type a name, an email or an account name.
 
@@ -462,7 +468,7 @@ A button also does not show when that person has no earlier or later recording. 
 A filter picks whole rows. Under Accounts that did something, each row counts all of the account's events in the range, not only the matching events. On People, each row counts all of the person's visits in the window, not only the visits with a matching event. For example, with the filter Event is `checkout`, an account with a page view, a checkout and a sign-up shows 3 events.
 
 - With All of, each condition is checked on its own. An account is listed when it has an event that matches each condition. On People, a person is listed in the same way, with events in the window.
-- The line about sessions without an account counts only the sessions that did what the filter says.
+- The line about sessions without an account counts only the sessions that did what the filter says. From 24 December 2026, it shows only when one event alone decides the filter.
 - An agent's `list_users` and `list_entities` with a filter count in the same way: all of each row's events.
 
 ### Where do I see user and account properties?
@@ -500,16 +506,16 @@ Whether you have properties depends on the source.
 
 ### How the People and Accounts limits work in detail
 
-- Pages of 50. The People list shows 50 people at a time. Show 50 more lists the next 50. The person seen most recently comes first, unless you choose another Order.
-- The counts cover the window. The sentence behind How counted ▾ on People counts every person of the window, not only the rows that are loaded. It also counts the hidden one-page visitors. From 8 November 2026, the headline and the chips count the people that the list shows, so they leave out the hidden one-page visitors. When Sequential cannot count the people in 2 seconds, the headline reads "Who used the product in the last 7 days." When it cannot count the segments in 2 seconds, the headline gives only the people, for example "120 people visited.", and the chips show no number.
+- Pages of 50. The People list shows 50 people at a time. Show 50 more lists the next 50. From 9 December 2026, the line under the list says how many it shows, for example "Showing 50 of 1,140 people". It is not there while you search. When a segment, a filter or the search leaves no one, Clear the filters sets them back to everyone. The person seen most recently comes first, unless you choose another Order.
+- The counts cover the window. The sentence behind How counted ▾ on People counts every person of the window, not only the rows that are loaded. It also counts the hidden one-page visitors. From 8 November 2026, the headline and the counts above the list count the people that the list shows, so they leave out the hidden one-page visitors. When Sequential cannot count the people in 2 seconds, the headline reads "Who used the product in the last 7 days." When it cannot count the segments in 2 seconds, the headline gives only the people, for example "120 people visited.", and the segments show no number.
 - The People page shows only a name and an email. The People list does not show user properties. Like the other lists, it shows only a name and an email from an identify call. A person's page shows user properties under What your app sent about them.
 - Some sources give no user properties. The Sequential SDK and PostHog give none. Mixpanel's browser SDK gives no user properties. See [What each SDK supports](/docs/support-matrix).
 - A recording without a user id has no Earlier or Later. On a site with only Smartlook, a session page shows no Earlier or Later button. See [Why does a recording have no user id?](#why-a-recording-has-no-user-id) in the FAQ.
 - Search finds a name set earlier. The box on People and [Search or jump to](/docs/search-or-jump-to) also find a person by a name or an email set more than 7 days ago. The person must be seen in the last 7 days.
 - Search results count whole weeks. The box on People always searches the last 7 days. Window, Order and the filter do not change it. In its results, the column reads "Visits since" and a Monday, for example "Visits since 19 Oct". It counts the sessions from that Monday (UTC) up to now. The Monday starts the week of the day 7 days ago.
-- People's window ends now. The People list covers the last 7 days, or the 14, 30 or 90 days that you choose in Window. It counts them to the hour, up to now. Workbench › Accounts counts whole UTC days, today included.
-- A filter on People: 5 conditions. Sequential checks at most 5 conditions on what people did together. An All of or Any of group counts as one. The items of a None of or Not all of group count one by one. Over 5, the bar says, for example, "Sequential checks at most 5 conditions on what people did together (this filter has 6)." The page says "The list waits until the filter fits." The list stays as it is until the filter has 5 conditions or fewer.
-- Accounts keeps its view in the address. The range, the plan, the health, the search and What they did are in its link. An account's page keeps its range in its link. People keeps only a `?days=` window, and the `?account_id=` that it opens with. Its filter, its order and its chips are not in its link.
+- People's window ends now. The People list covers the last 7 days, or the 14, 30 or 90 days that you choose in Window, as far back as Sequential keeps data. It counts them to the hour, up to now. People › Accounts counts whole UTC days, today included.
+- A filter on People: 5 conditions. Sequential checks at most 5 conditions on what people did together. An All of or Any of group counts as one. For the other groups, see [Limits](/docs/filters-and-saved-views#limits). Over 5, the bar says, for example, "Sequential checks at most 5 conditions on what people did together (this filter has 6)." The page says "The list waits until the filter fits." The list stays as it is until the filter has 5 conditions or fewer.
+- Accounts keeps its view in the address. The range, the plan, the health, the search and What they did are in its link. An account's page keeps its range in its link. People keeps only a `?days=` window, and the `?account_id=` that it opens with. Its filter, its order and its segment are not in its link.
 - Accounts: 50 at a time, up to 10,000. A project with more accounts shows its 10,000 most recently active accounts, and the scope line says "Only the 10,000 most recently active accounts are counted".
 
 ## Next steps

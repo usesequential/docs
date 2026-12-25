@@ -1,6 +1,6 @@
-# Workbench › Events: count what happened
+# Analyse › Events: count what happened
 
-> Workbench › Events counts the events your project receives, or the people who sent them, over time.
+> Analyse › Events counts the events your project receives, or the people who sent them, over time.
 
 > **At a glance**
 >
@@ -14,9 +14,9 @@
 
 ## Count people who used a feature
 
-1. In the rail, go to **Workbench › Events**.
+1. In the rail, go to **Analyse › Events**.
 
-2. In **Window**, choose a period, or **Pick days…** for exact days: for last week, First day is last Monday and Last day is last Sunday.
+2. In the first list of the controls, such as **Last 7 days**, choose a period, or **Pick days…** for exact days: for last week, First day is last Monday and Last day is last Sunday.
 
 3. Click **Add a filter**.
 
@@ -30,11 +30,11 @@
 
    Result: The page counts again. The field menu opens for a next condition. Press Esc to close it.
 
-7. Under **Count**, click **People**.
+7. Next to **Count**, click **People**.
 
 Result: The headline at the top gives the number of people.
 
-With Count set to Events, the headline gives the events. The scope line under it gives the people who sent them. Every sets the interval: Hour, Day or Week.
+With Count set to Events, the headline gives the events. The scope line under it gives the people who sent them. Hour, Day and Week set the interval. Screen readers call them Every, as this page does.
 
 To count a page instead, choose Page and type its route, such as `/invoices/:id`.
 
@@ -52,7 +52,7 @@ A window of days runs from 00:00 UTC of the first day to the end of the last day
 - Days, weeks and hours are in UTC.
 - Hour works only for a window of 14 days or less. For a longer window, Hour is not available. A link that asks for hours on a longer window counts days and says "Hours work for 14 days or less, so this counts days."
 - A week starts on Monday at 00:00 UTC. The chart names it "Week of" and its first day.
-- If your computer clock is not in UTC, a note under the chart says that each day or week is in UTC. The events in the list show your own time. So an event near midnight can be on the day before or after.
+- If your computer clock is not in UTC, a UTC button shows at the left end of the dates under the chart. Click it to read that each day or week is in UTC. The events in the list show your own time. So an event near midnight can be on the day before or after. How counted says it too.
 
 ### Build a filter
 
@@ -69,7 +69,7 @@ When you type, the menu also shows the property names that your project sends.
 
 Each condition has a field, an operator and a value. For a property, it also has a name and a type: Text, Number, True or false or Date.
 
-- For a field, the operators are is, is not, is one of, is none of, contains, does not contain, starts with, ends with, matches pattern, is set and is not set. On Person id, they read "is set (anonymous too)" and "is not set": an anonymous visitor has an id too. On Session id, they read "is set (in a session)" and "is not set (not in a session)". The filter on Workbench › Sessions has no is set or is not set for Session id. If a link brings such a condition to Sessions, its chip shows the operator as text, with the reason "This page's menu does not offer this operator. Remove the condition to change it." The condition still applies.
+- For a field, the operators are is, is not, is one of, is none of, contains, does not contain, starts with, ends with, matches pattern, is set and is not set. On Person id, they read "is set (anonymous too)" and "is not set": an anonymous visitor has an id too. On Session id, they read "is set (in a session)" and "is not set (not in a session)". The filter in Analyse › Sessions has no is set or is not set for Session id. If a link brings such a condition to Sessions, its chip shows the operator as text, with the reason "This page's menu does not offer this operator. Remove the condition to change it." The condition still applies.
 - Platform takes is, is not, is one of and is none of, with `web`, `ios`, `android` or `other`.
 - A Text property also takes matches regex. A Number property takes is more than, is at least, is less than, is at most and is between. A True or false property takes is true and is false. A Date property takes is in the last, is after, is on or after, is before, is on or before and is between.
 
@@ -77,7 +77,7 @@ With two or more conditions or groups, a button at the start says All of or Any 
 
 After the first condition, All of group, Any of group and None of group show under the bar. Each adds a group. A group can also be Not all of. See [Groups](/docs/filters-and-saved-views#groups).
 
-Past filters lists up to 10 of your own filters on this page, newest first. Click one to use it again. Only you see the list. See [Past filters](/docs/filters-and-saved-views#past-filters).
+Past filters lists up to 10 of your own filters on this page, newest first. Click one to use it again. Nobody else in the project sees the list. See [Past filters](/docs/filters-and-saved-views#past-filters).
 
 Under the bar, the filter shows as a sentence, such as "Events from Germany where event is signup_viewed." An unfinished condition is not used. The sentence says which conditions it leaves out.
 
@@ -106,15 +106,15 @@ The JavaScript errors in a replay are not events, so they do not show here. See 
 
    Result: The table shows each page with its errors and its Share of all the errors. In the table, the row with the most errors comes first.
 
-5. To keep only one page, click **Only this** in its row.
+5. To keep only one page, point at its row and click **Only this**.
 
    Result: The page goes into the filter, and the breakdown goes back to **Nothing**. Matching events shows each error with its message.
 
 6. To see if most errors come from one browser, set **Break down by** to **Browser** now.
 
-7. To watch the sessions with such an error, click **Sessions** in a row instead.
+7. To watch the sessions with such an error, point at a row and click **Sessions** instead.
 
-   Result: Workbench › Sessions opens with the same days.
+   Result: Analyse › Sessions opens with the same days.
 
 ## Break down a count
 
@@ -126,9 +126,9 @@ The JavaScript errors in a replay are not events, so they do not show here. See 
 
    Result: In the table, each value of the first level opens to its values of the second field.
 
-3. To watch the sessions of a value, click **Sessions** in its row.
+3. To watch the sessions of a value, point at its row and click **Sessions**.
 
-4. To keep only one value, click **Only this** in its row.
+4. To keep only one value, point at its row and click **Only this**.
 
    Result: The value goes into the filter. Then by becomes Break down by. Without Then by, Break down by goes back to **Nothing**.
 
@@ -168,7 +168,7 @@ The breakdown table. The heading names the field, such as By country. With Then 
 - Share: a bar and the percent of all the events (or people) in the window;
 - People (or Events);
 - with Compare, the count in the period before and Change, such as "+12.5%", "−5%", "same" or "new";
-- Sessions and Only this.
+- Sessions and Only this. They show when you point at the row or when the row has the focus. On a touch screen, they always show.
 
 A first-touch table shows People (or Accounts) and a Share bar only. Its rows have no Sessions and no Only this.
 
@@ -214,34 +214,35 @@ If no event in the window has a value for the field, the page says so instead of
 
 ## Compare with the period before
 
-1. Under **Compare**, click **With the 7 days before**, or press c. The words follow the window, such as "the 24 hours before" or "the day before".
+1. Click **With the 7 days before**, or press c. The words follow the window, such as "the 24 hours before" or "the day before".
 
    Result: The headline adds the change, such as "up 12%", "the same as before" or "up from none". The scope line adds, for example, "Compared with the 7 days before".
 
 - The period before has the same length and ends just before the window starts.
+- Compare shows a change only when Sequential keeps all of the period before. Otherwise the headline, the lead and the scope line leave the change out, the table has no before columns, and the chart draws the period before only for the days that Sequential keeps.
 - Without a breakdown, the chart shows the period before as a second line. With a breakdown, the table shows it in two more columns.
 
 ## Read the result
 
-From 8 November 2026, a headline gives the answer first. A scope line is under it. Under them are the chart, the breakdown table and the newest matching events.
+From 8 November 2026, a headline gives the answer first. A scope line is under it. With Count set to Events, Busiest day and Average per day are at the right of the headline (under it on a narrow screen). Under them are the chart, the breakdown table and the newest matching events.
 
 ### Parts of the page
 
 | Part | What it shows |
 |---|---|
-| Title | Events, with Copy link at the right |
-| Filter bar | Add a filter, the conditions and Past filters. Under them, the groups and the filter as a sentence |
-| Controls | Window, Every (Hour, Day, Week), Count (Events, People), Break down by, Then by (after Break down by), Compare and Your team |
-| The answer | A headline with the number and, with a filter, the share of all events. Under it, a scope line with the window and How counted ▾, and a link to the sessions |
-| Chart | The events or people per interval, with four totals above it. Show as a table shows the same numbers as a table |
-| The comparison | Under the chart, after you click a day or an hour: that point against its usual value. See [Compare a point with the usual day](#compare-a-point-with-the-usual-day) |
+| Title | Events. While Sequential counts, a status shows beside the title. Copy link is at the right. Once there is an answer, Ask your agent is beside it |
+| Filter bar | Add a filter, the conditions and Past filters. Under them, the groups and, when the filter has a condition, the filter as a sentence |
+| Controls | The window, Hour, Day or Week, Count (Events, People), Break down by, Then by (after Break down by), the Compare switch (such as With the 7 days before) and, at the end, Leave out your team. On a narrow screen they take more than one line |
+| The answer | A headline with the number and, with a filter, the share of all events. Under it, a scope line with the window, a link to the sessions and How counted ▾. With Count set to Events, Busiest day and Average per day are at the right of the headline (under it on a narrow screen) |
+| Chart | The events or people per interval. Show as a table shows the same numbers as a table |
+| The comparison | Under the chart, after you click a day or an hour, or click Busiest day: that point against its usual value. See [Compare a point with the usual day](#compare-a-point-with-the-usual-day) |
 | By … | Only with Break down by: a ranked table, such as By country |
 | Matching events | The 50 newest matching events. Each one opens its session. Details in a row shows the event details |
 | Saved filters | The saved filters of the project. See [Save and share a view](#save-and-share-a-view) |
 
 If no events match, the page says "Nothing to count here" and "Widen the window, or take a condition out of the filter."
 
-While Sequential counts, the last answer stays on the page, dimmed, with "Counting again…". After 4 seconds, the text changes to "Still counting. A long window over many events takes a while."
+While Sequential counts, the last answer stays on the page, dimmed, and the status beside the title says "Counting again…". After 4 seconds, the status changes to "Still counting. A long window over many events takes a while." Before the first answer, it says "Counting events in the last 7 days…", for example.
 
 From 8 November 2026, the headline gives the number first. For example:
 
@@ -257,51 +258,59 @@ The scope line under the headline has these parts, with "·" between them:
 - The window, such as "Last 24 hours, rolling" or "7 calendar days to today". A window of days has whole UTC days, today included.
 - With Count set to Events, the people who sent the events, such as "312 people".
 - With Compare, the period before, such as "Compared with the 7 days before".
+- When Leave out your team leaves out events, how many, such as "Your team’s 120 events left out". If your team is larger than Sequential checks at once, it adds "maybe not all", such as "Your team’s 120 events left out, maybe not all".
+- With Count set to People, the events that have no person id, such as "84 events with no person id". No person is counted for them.
 
-At the end of the scope line, "How counted ▾" shows the sentence that the page showed before, word for word. For example:
+After these parts, with no "·", come a link to the sessions, "All sessions in this window" or "Sessions with these events" with a filter, and then "How counted ▾". It shows the sentence that the page showed before, word for word. For example:
 
 - Without a filter: "1,204 events happened in the last 7 days, by 312 people."
 - With a filter: "Events where event is signup_viewed: 1,204 of 18,330 events (6.6%) in the last 7 days, by 312 people."
 - With Compare, the sentence adds the change, such as "up 12.5% on the 7 days before (1,075)".
 
-When the count is more than 0, "How counted ▾" also says how People here is different from the People page.
+When the count is more than 0, "How counted ▾" also says how People here is different from the People page. It also says what Leave out your team did, for every count, 0 included. If the chart shows days or weeks and your computer clock is not in UTC, it also says that the chart’s days are UTC days.
 
-With Break down by, a second sentence names the largest value, such as "Chrome leads with 640 of 1,204 events (53.2%)." A first touch has no such sentence.
+With Break down by, a sentence under the By … heading, above the table, names the largest value, such as "Chrome leads with 640 of 1,204 events (53.2%)." A first touch has no such sentence.
 
 Numbers and percents follow the number format of your browser. A percent has at most one decimal.
 
-If the period before, or the count of all events, fails, the main numbers still show. The headline then does not show that part. A line says "Part of the count is missing:" and names the part.
+If the period before, or the count of all events, fails, the main numbers still show. The headline then does not show that part. A line directly under the answer says "Part of the count is missing:" and names the part.
+
+Busiest day and Average per day:
+
+- With Count set to Events, the two facts are at the right of the headline. With Every set to Hour or Week, they say hour or week, such as Busiest hour. Under Busiest day is its day, such as "9 Dec". Under Average per day is what it uses, such as "Over 6 complete days".
+- They count events. With Count set to People, they do not show.
+- Average per day uses only the complete days from the first day with events. A day that is still running is not in it. If the busiest day is still running, its day ends with "so far", such as "11 Dec, so far".
+- When the chart can compare, click **Busiest day** to compare that day with its usual value.
 
 Events without a person id:
 
-- When Count is People and some events have no person id, a line says how many, such as "84 of these events carry no person id, so no person is counted for them."
+- When Count is People and some events have no person id, the scope line says how many, such as "84 events with no person id". "How counted ▾" also says "84 of these events carry no person id, so no person is counted for them."
 
 The chart:
 
-- The chart has one point for each interval of the window. An interval without events shows 0. The chart draws nothing after now.
+- The chart has one point for each interval of the window. An interval without events shows 0. An interval before the data that Sequential keeps shows no data ([When a range is longer than the data Sequential keeps](/docs/retention-and-deletion#when-a-range-is-longer-than-the-data-sequential-keeps)). The chart draws nothing after now.
 - With Count set to People, each point counts the people active in that interval. One person can be in several points.
 - With Compare, a second line shows the period before, interval by interval.
 - With Break down by and Count set to Events, the chart draws one line for each of the 4 largest values. A line named Everything else counts the events of all the other values. It shows only when they have events.
 - With Break down by and Count set to People, the chart counts all the people. The table splits them by the value.
 - With Break down by and Compare, the period before is in the table, not on the chart.
 - With a first touch in Break down by, the chart has one line for all the events (or people). A note says "The chart counts all events; the table credits each person who did them to one value."
-- The lines have different patterns, not different colours. The legend above the chart names them and gives each total.
+- The lines have different patterns, not different colours. With two or more lines, a legend above the chart names them. The period before also shows its total. With Break down by, the legend shows only the names, and the table gives the numbers.
 - With two or more lines, each name in the legend is a button. Click it to hide or show that line. The scale follows the lines that show. When you point at an interval, its values leave out the hidden lines. If you hide every line, the chart says "Every line is hidden. Turn one on above to draw it."
-- Above the legend are four totals: Events, Busiest day, Average per day and People. With Every set to Hour or Week, they say hour or week, such as Busiest hour. Under each total, a line says what it counts, such as "All matching events in the last 7 days".
-- Busiest day and Average per day count events, also when Count is People. People counts the people with events in the window.
-- Average per day uses only the complete days from the first day with events. A day that is still running is not in it. If the busiest day is still running, its line ends with "so far".
-- Move the pointer over the chart to read the values of one interval. Or move to the chart with Tab and use the left and right arrow keys. Home and End go to the first and last interval. Page Up and Page Down move 7 intervals.
-- When you point at an interval, a link Sessions, and the interval shows above the chart. It opens the sessions of that interval.
-- Show as a table shows a row for each interval, a column for each line, and a Sessions link in each row. When the chart can compare, each row also has Compare this day or Compare this hour. When the chart has marks of changes, the table also has a Changes column. Show the chart goes back.
+- Move the pointer over the chart to read the values of one interval above it, such as "9 Dec · 683 events". An interval that is still running says "so far", and so does its label under the chart, such as "11 Dec, so far" or "15:00, so far". With two or more lines, only the label under the chart says it. Or move to the chart with Tab and use the left and right arrow keys. Home and End go to the first and last interval. Page Up and Page Down move 7 intervals.
+- At rest, the line above the chart says "Choose a day to compare it with its usual value.", or "Choose an hour …" with Every on Hour. On a chart that cannot compare, it says why. There, click a day to choose it: a grey ring marks it, and a link Sessions and the day shows under the chart, such as Sessions, 9 Dec. Escape clears it. On a chart that can compare, the link shows at the top of the comparison.
+- Show as a table shows a row for each interval, a column for each line, and a Sessions link in each row. When the chart can compare, each row also has Compare this day or Compare this hour. When the chart has marks of changes, the table also has a Changes column. When the days are in UTC, the first column says Day (UTC) or Week (UTC). Show the chart goes back.
 
 The list of matching events:
 
-- The list holds the 50 newest matching events. Above it, a line says "The 50 newest of 1,204 matching events." When all of them fit, it says "All 12 matching events, newest first."
+- The list holds the 50 newest matching events. Next to the heading, a line says "The 50 newest of 1,204 matching events." When all of them fit, it says "All 12 matching events, newest first."
+- The rows are in groups by day, such as "Fri 11 Dec". Days and times are in your local time. When the chart counts days or weeks and your computer clock is not in UTC, "Local time" shows next to the heading.
 - Each row shows the time, the event as a short line, the path of its URL, and the country, browser and operating system.
 - The short line says what happened, for example "Opened /invoices", "Sent a form", "Identified as" and the user id, or "Error:" with the message. A custom event shows its name.
 - From 8 November 2026, each short line uses the words of its own event. An event from PostHog's iOS, Android, React Native or Flutter SDK says "Tapped …" for a tap, and "Unnamed screen" for a screen with no name. Every other event keeps the page words, also an event from a web page inside an app. See [Screens are pages](/docs/mobile#screens-are-pages).
 - A row without a session id cannot open. Its Details button works.
 - Details shows the details of the event. See [The event details](#the-event-details).
+- Person and Details show when you point at a row or when the row has the focus. They also show on the row that you select with j or k. On a touch screen, they always show.
 - With the keyboard, press j or k to move through the rows. Press Enter or o to open the session, p to open the person and d to see the event details. Press Esc to clear the selection. When Person or Details has the focus, Enter clicks that button.
 
 ## Compare a point with the usual day
@@ -314,7 +323,7 @@ Compare one day or one hour of the chart with its usual value. This works when C
 
    **If you use the keyboard or the table**
 
-   Move to the chart with Tab, go to a day with the arrow keys and press Enter. Or, after Show as a table, click **Compare this day** or **Compare this hour** in a row. If you hide the main line in the legend, a click on the chart does not choose a point. Compare this day in the table still works.
+   Move to the chart with Tab, go to a day with the arrow keys and press Enter. Or, after Show as a table, click **Compare this day** or **Compare this hour** in a row. If you hide the main line in the legend, a click on the chart does not choose a point. Compare this day in the table still works. When the chart can compare, you can also click **Busiest day**, beside the headline or under it on a narrow screen.
 
 2. Wait for the usual value.
 
@@ -370,7 +379,7 @@ Sequential makes each sentence from the counts, with fixed words. No AI writes t
 
 Watch the sessions of a point:
 
-- Watch 312 sessions on /invoices opens Workbench › Sessions on the day of the point. It keeps the filter of the chart, with its groups, and adds Page is that page.
+- Watch 312 sessions on /invoices opens Analyse › Sessions on the day of the point. It keeps the filter of the chart, with its groups, and adds Page is that page.
 - The link uses the page with the largest change that has a URL. The number counts the sessions of the point with events on that page.
 - For an hour, the link says, for example, "Watch sessions on /invoices, all of Tue 14 Oct". The finder counts whole days, so it shows the whole UTC day.
 - There is no link when the filter is Any of with two or more conditions or groups. There is also no link when that page has no session in the point.
@@ -386,21 +395,21 @@ The point in the address:
 
 ## Changes on the chart
 
-Under the chart, a lane of marks shows the changes that started in the window of the chart. These are the confirmed changes on the Changes timeline and the releases of the project. Each interval with changes gets one mark. A line under the chart says "Marks under the chart are recorded changes and releases. Nearness is not cause."
+Under the chart, a lane of marks shows the changes that started in the window of the chart. These are the confirmed changes on the Changes timeline and the releases of the project. Each interval with changes gets one mark. Above the chart, the word Changes names the lane. Click it to read "Marks under the chart are recorded changes and releases. Nearness is not cause." When the day or hour that you choose has a mark, the comparison shows the same sentence under its links. With Show as a table, this sentence does not show.
 
 ### Record a change for an interval
 
 Owners, admins and members can record a change from the chart:
 
-1. Point at an interval of the chart, or choose a day or an hour to compare.
+1. Choose a day or an hour on the chart.
 
-2. Above the chart, click **Record a change** and the interval, such as Record a change, 14 Oct.
+2. At the top of the comparison, click **Record a change** and the interval, such as Record a change, 14 Oct. On a chart that cannot compare, the link shows under the chart.
 
    Result: The form to record a change opens. Its **When** starts at the start of the interval and ends at its end.
 
 3. Fill in the rest of the form, as in [Record a change in the app](/docs/changes#record-a-change-in-the-app).
 
-The link uses the chosen point when there is one. Else it uses the interval that you pointed at last. It does not show when Sequential cannot read the changes.
+The link uses the day or hour that you chose. It does not show when Sequential cannot read the changes.
 
 ## Open the session of an event
 
@@ -410,7 +419,7 @@ Matching events lists the 50 newest matching events. There is no paging.
 
    Result: The session opens in the peek beside the page. The recording starts at that event.
 
-2. To see the person, click **Person** in the row.
+2. To see the person, point at the row and click **Person**.
 
    Result: The person opens in the peek.
 
@@ -420,7 +429,7 @@ Matching events lists the 50 newest matching events. There is no paging.
 >
 > Raw event data, at the bottom, shows the whole event as JSON, as the server sent it. The JSON also holds fields that the details do not list, such as the project id (`tenant_id`) and the IP address of the visitor as Sequential stored it (`user_ip`). Every role that can open Events sees it, viewers included. See [What Sequential collects](/docs/privacy-overview#what-sequential-collects).
 
-1. Under **Matching events**, click **Details** in a row.
+1. Under **Matching events**, point at a row and click **Details**.
 
    Result: The event details open at the side of the page.
 
@@ -475,11 +484,11 @@ Filter and copy:
 
 ## Leave out your team
 
-Under Your team, the Leave out your team box leaves out the events of the people that your project marks as its team. By default, the box is ticked only for a first touch. When you change Break down by to or from a first touch, the box goes back to its default.
+At the end of the controls, the box Leave out your team leaves out the events of the people that your project marks as its team. By default, the box is ticked only for a first touch. When you change Break down by to or from a first touch, the box goes back to its default.
 
-If nobody is marked, you cannot tick the box. Mark your team in Settings opens Your team in Settings › Recording & data, where an owner or admin marks your team.
+If nobody is marked, the words Leave out your team are dimmed and you cannot tick the box. Mark your team, beside the box, opens Your team in Settings › Recording & data, where an owner or admin marks your team.
 
-The line under the box says what the counts left out or included. For its messages, see [When it does not work](#when-it-does-not-work).
+When the count leaves out events of your team, the scope line says how many. "How counted ▾" says what the count left out or included. For its messages, see [When it does not work](#when-it-does-not-work).
 
 ## Save and share a view
 
@@ -493,7 +502,7 @@ The line under the box says what the counts left out or included. For its messag
 
 ## How it works
 
-Events in the Workbench counts the events from any SDK, or the people who sent them. Filter them, break them down by a field and compare them with the period before.
+Events in Analyse counts the events from any SDK, or the people who sent them. Filter them, break them down by a field and compare them with the period before.
 
 The address keeps the whole view. The filter changes when you choose a value, press Enter or leave the field. It does not change while you type.
 
@@ -517,19 +526,19 @@ Find the message or the symptom that you see.
 
 | Message | Where | What it means | What to do |
 |---|---|---|---|
-| "Leaves out 12 events by 2 people marked as your team." | The line under the box | What the counts left out. | — |
-| "Includes 12 events by 2 people marked as your team." | The line under the box | What the counts included. | — |
-| "Nobody is marked as your team, so everyone is counted." | The line under the box | Nobody is marked. You cannot tick the box. | See [Leave out your team](#leave-out-your-team). |
+| "Leaves out 12 events by 2 people marked as your team." | How counted ▾ | What the counts left out. | — |
+| "Includes 12 events by 2 people marked as your team." | How counted ▾ | What the counts included. | — |
+| "Nobody is marked as your team, so everyone is counted." | How counted ▾ | Nobody is marked. You cannot tick the box. | See [Leave out your team](#leave-out-your-team). |
 | "Sequential could not read who is marked as your team right now. Try again shortly, or include your team." | Under a ticked box | Sequential cannot read who is on your team. | Untick the box, or try again shortly. |
-| "Sequential could not read who is marked as your team right now, so its events are counted." | The line, with the box not ticked | Sequential cannot read who is on your team. | — |
+| "Sequential could not read who is marked as your team right now, so its events are counted." | Under the box, with the box not ticked | Sequential cannot read who is on your team. | — |
 
-If your team is larger than Sequential checks at once, the line under the box says so. The Sessions links keep the choice of the box.
+If your team is larger than Sequential checks at once, "How counted ▾" says so. When the scope line shows how many of your team’s events were left out, it adds "maybe not all", such as "Your team’s 120 events left out, maybe not all". The Sessions links keep the choice of the box.
 
 ### When the comparison does not work
 
 Leave out your team must not be ticked, unless nobody is marked as your team. A usual value needs 2 or more earlier days that Sequential holds in full.
 
-Under a chart that can compare, a line says "Click a day to compare it with its usual value, or focus the chart, move with the arrow keys and press Enter." Under a chart that cannot compare, a line says why:
+Above a chart that can compare, a line says "Choose a day to compare it with its usual value." Above a chart that cannot compare, the same line says why:
 
 | The chart | The line says |
 |---|---|
@@ -588,10 +597,10 @@ People here counts the people who sent the counted events in this window, also f
 
 The Sessions finder looks at whole sessions, not at single events. Hover a link to read how its sessions can differ.
 
-These links open Workbench › Sessions with the same days:
+These links open Analyse › Sessions with the same days:
 
-- Sessions with these events under the scope line, or All sessions in this window without a filter;
-- Sessions, and the interval, under the chart;
+- Sessions with these events on the scope line, before How counted ▾, or All sessions in this window without a filter;
+- Sessions, and the interval, at the top of the comparison, or under the chart when the chart cannot compare;
 - Sessions in a row of the chart table or the breakdown table;
 - Watch and a number of sessions on a page, in the reasons of a compared point. See [What the comparison shows](#what-the-comparison-shows).
 
@@ -613,11 +622,11 @@ A saved filter keeps the filter and Break down by. It does not keep Then by, the
 
 Saved filters:
 
-- Workbench › Sessions lists the same saved filters.
+- Analyse › Sessions lists the same saved filters.
 - A saved filter needs at least one condition: "Add a filter first: a saved filter keeps at least one condition."
 - To open a saved filter, click its name. If the view has no group-by, the page keeps its own. If the page cannot group by the field of the view, the filter opens without a group-by, and the card says so.
 - Viewers can open saved filters but not save, rename or delete them.
-- You cannot save an Events view on the Board. Copy its link instead.
+- You cannot save an Events view in Analyse › Saved. Copy its link instead.
 - See [Save and open views](/docs/filters-and-saved-views#save-and-open-views).
 
 Links:
@@ -647,8 +656,8 @@ Hold the pointer on a mark to read what it holds. When the chart can compare, a 
 - A mark with more changes opens the earliest of them.
 - A change that is recorded as one that did not happen gets no mark.
 - In Show as a table, the Changes column shows the words of each mark. Click them to open the change.
-- The lane reads at most 100 changes for the window. With more, a line says "Only the newest 100 changes in this window are marked."
-- If Sequential cannot read the releases, a line says "Releases could not be read just now, so they are not marked."
+- The lane reads at most 100 changes for the window. With more, the word above the chart says "Changes · newest 100". Click it to read "Only the newest 100 changes in this window are marked."
+- If Sequential cannot read the releases, the word says "Changes · releases not read", also when the chart has no marks. Click it to read "Releases could not be read just now, so they are not marked." When there are also more than 100 changes, this word shows in place of "Changes · newest 100", and a click shows both sentences.
 - If Sequential cannot read the changes, the chart has no marks.
 
 See [Compare a point with the usual day](#compare-a-point-with-the-usual-day).

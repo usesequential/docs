@@ -36,7 +36,7 @@ Variants (tabs on the page; each is written out below): Emailed code · Password
 
 1. Enter your **Work email** on Sign in or on Create an account.
 
-2. Click **Email me a code**.
+2. On Create an account, click **Continue**. On Sign in, click **Email me a code**.
 
 3. Type the code from the email "Your Sequential code".
 
@@ -54,7 +54,7 @@ Code rules and limits: [Sign in or sign up with an emailed code](#sign-in-or-sig
 
 1. On **Create an account**, enter your **Work email**.
 
-2. Click **Use a password instead**.
+2. Click **Other ways to sign up**, then **Use a password**. If the page shows a Password field already, skip this step.
 
 3. Enter a **Password** of at least 10 characters.
 
@@ -70,14 +70,14 @@ Result: You set up your organisation. If you came from an invitation, you go bac
 
 You cannot sign in with your password until you verify your address. If you cannot find the verify email, click Forgot your password? on the Sign in page and reset your password.
 
-Under Create account and under Email me a code, the page says: "By creating an account, you confirm that you act for a business or organisation and accept the Terms. See the Privacy Policy." The [Terms of Service](/terms) and the [Privacy Policy](/privacy) are linked there.
+On Create an account, the page says: "By creating an account, you confirm that you act for a business or organisation and accept the Terms. See the Privacy Policy." The [Terms of Service](/terms) and the [Privacy Policy](/privacy) are linked there.
 
 ### How email verification works in detail
 
 - Verification, waitlist approval and invitations arrive by email, each tied to the exact address that you sign up or are invited with. Access does not depend on how you instrument your product.
 - When Sequential sends no sign-in codes, the Password field shows at once.
-- If you try to sign in with your password before you verify your address, Sequential opens the Verify your email page. It says that the address has an account that is not verified yet. It has Send the link again and Sign in instead. Without your address in its link, it asks for The address you signed up with, with Send the link.
-- After a password sign-up, the page says "We sent a link to {your address}. Open it on this device to finish; it works for 24 hours." It has Send the link again and Sign in instead. It also has Wrong address? Start again and a link to reset your password. The link signs you in only in the browser where you open it.
+- If you try to sign in with your password before you verify your address, Sequential opens the Verify your email page. It says that the address is not verified yet. It has Send the link again and a link to sign in. Without your address in its link, it asks for The address you signed up with, with Send the link.
+- After a password sign-up, the page says "We sent a link to {your address}. Open it on this device to finish; it works for 24 hours." It has Send the link again and a link to sign in. It also has Wrong address? Start again and a link to reset your password. The link signs you in only in the browser where you open it.
 - After each send, wait 30 seconds before you send the link again.
 - If the link expired, or you copied only part of it, the page has the title This link did not work and explains what went wrong. It lets you send a new link.
 - After you verify your address, the link does not sign you in again. Sign in with your password. If you open the link again, the page has the title Sign in to carry on and says "If you just opened the link in the mail, {your address} is verified. Sign in with it." It has Sign in.
@@ -104,7 +104,7 @@ From 20 October 2026, you can sign in with a 6-digit code that Sequential sends 
 - You do not need a password.
 - Create an account does not ask for your name. If you use Create an account with an address that already has an account, the code signs you in.
 - If the address has no account yet, the first code creates it, with your address already verified. Sequential sends no verify email and no second code.
-- The code step of the Sign in page says: "If this email has no account yet, Continue creates one: you confirm that you act for a business or organisation and accept the Terms. See the Privacy Policy." It says this for every address. The code step of Create an account has no such line, because the line is under Email me a code.
+- The code step of the Sign in page says: "If this email has no account yet, Continue creates one: you confirm that you act for a business or organisation and accept the Terms. See the Privacy Policy." It says this for every address. The code step of Create an account has no such line, because the line is on the step before.
 - There is no checkbox for the Terms line.
 - A new account has no name yet. Sequential asks for your name once, later: on the first step of onboarding, or on the invitation page before you join. You can also add it on Settings › Your profile. Until you add it, other members see your email address in place of a name.
 - On the code step, Send a new code sends another code, and Use another address takes you back.
@@ -121,9 +121,9 @@ From 20 October 2026, you can sign in with a 6-digit code that Sequential sends 
 
 ### What our own pages record
 
-Sequential records its own app, `app.usesequential.com`, and its website, `www.usesequential.com`, with its own SDK, into Sequential's own project. It records page views, clicks with the text of the element, form submits and session replays. A replay masks every input. Page text is not masked, so the replay shows the text that you saw, except what you type: the text in a search, filter or email field, and every place that shows those words again, such as search results or a line that repeats your search, are not recorded. When you are signed in to the app, the SDK knows you by your Sequential user id, with your email and name. Nobody signs in on the website, so there the SDK does not know who you are.
+Sequential records its own app, `app.usesequential.com`, and its website, `www.usesequential.com`, with its own SDK, into Sequential's own project. It records page views, clicks with the text of the element, form submits and session replays. A replay masks every input. Apart from secrets such as keys and backup codes, page text is not masked, so the replay holds the text of the page, also text that is not visible on your screen, except what you type: the text in a search, filter or email field, and every place that shows those words again, such as search results or a line that repeats your search, are not recorded. When you are signed in to the app, the SDK knows you by your Sequential user id, with your email and name. Nobody signs in on the website, so there the SDK does not know who you are.
 
-The sign-up, sign-in, waitlist and invitation pages, the two-factor setup and **Send feedback** also send Sequential's own product events:
+The sign-up, sign-in, waitlist and invitation pages, the two-factor setup, **Send feedback** and, from 16 December 2026, the comparisons in Analyse also send Sequential's own product events:
 
 - `signup_viewed`: where you came from, the sign-up mode, and whether the page showed the form, the waitlist, or that it could not check whether sign-up is open
 - `signup_field_started`: the name of a field, `email` or `password`, once per field. Never what you type
@@ -136,8 +136,9 @@ The sign-up, sign-in, waitlist and invitation pages, the two-factor setup and **
 - `two_factor_enabled`: that your first two-factor code was confirmed
 - `invite_accepted`: the role of an accepted invitation only. Never the organisation, the person who invited you, or your email
 - `feedback_sent`: the number of a feedback item after Sequential accepted it. Never its text. See [Send feedback to the Sequential team](/docs/send-feedback)
+- `analyse_compared`: from 16 December 2026, that a comparison was turned on in Analyse › Events or Funnels: which one (the period before, a point against its usual value, or before and after a change), whether you turned it on or opening the page did, and how many things it compares. Its own properties never hold the filter, the change, the day or an id. Like every event, it also carries the address of the page, which can hold the filter and a point's day, the session, and your Sequential user id and organisation id
 
-These events hold no name, no email and no typed text. An event with any other value is not sent. Sequential records nothing on a claim link, a reset link, an OAuth page or a staff page, or on a page on the way to one of them. It records nothing in a page opened with an email's proof link (`#m=`). Nothing is recorded in the demo, or while Sequential staff view the app as a customer. An email verification, a password reset and, when Google, GitHub or Microsoft sign-in is available, a Google, GitHub or Microsoft sign-in send no event from these pages. Sequential's own backend sends them: see **What our own backend records**.
+Their own properties hold no name, no email and no typed text. An event with any other value is not sent. Sequential records nothing on a claim link, a reset link, an OAuth page or a staff page, or on a page on the way to one of them. It records nothing in a page opened with an email's proof link (`#m=`). Nothing is recorded in the demo, or while Sequential staff view the app as a customer. An email verification, a password reset and, when Google, GitHub or Microsoft sign-in is available, a Google, GitHub or Microsoft sign-in send no event from these pages. Sequential's own backend sends them: see **What our own backend records**.
 
 ### What our own backend records
 
@@ -158,15 +159,15 @@ An event that your own request in the app caused can carry the session of that b
 
 ## Sign in with Google
 
-When Google sign-in is available, click **More sign-in options** on the Sign in page, then **Continue with Google**. Your first Google sign-in creates your account, so the sign-up mode applies.
+When Google sign-in is available, click **Other ways to sign in** on the Sign in page, then **Continue with Google**. Your first Google sign-in creates your account, so the sign-up mode applies.
 
 If two-factor authentication is on, a Google sign-in asks for a two-factor code, the same as a password sign-in. Continue with Google does not sign you in to an account that has two-factor authentication on if you have not used Google with that account before.
 
 ### How Google sign-in works in detail
 
-- When Google sign-in is available, More sign-in options sits next to Email me a code. Click it to show Continue with Google below them.
-- Create an account shows the same action and button. There, the line under the form covers it.
-- On the Sign in page, under the buttons that More sign-in options shows, the page says "By creating an account, you confirm that you act for a business or organisation and accept the Terms. See the Privacy Policy." A new account then goes to onboarding, or to the page of the link that you came from. An existing account goes to that page, or to the Brief.
+- When Google sign-in is available, the Sign in page has Other ways to sign in. Click it to show Continue with Google.
+- On Create an account, Continue with Google is under Other ways to sign up. The line about the Terms on that page covers it.
+- On the Sign in page, under the buttons that Other ways to sign in shows, the page says "By creating an account, you confirm that you act for a business or organisation and accept the Terms. See the Privacy Policy." A new account then goes to onboarding, or to the page of the link that you came from. An existing account goes to that page, or to the Brief.
 - When Google sign-in is available and you have turned on two-factor authentication, a Google sign-in asks for your code on the same page as a password sign-in. A trusted device skips it.
 - An account created with Google has no password. It can set up two-factor authentication without one, and it can add a password with Set password on Settings › Security. See [Two-factor authentication without a password](/docs/two-factor-and-security#two-factor-authentication-without-a-password).
 - If Sequential refuses a Google sign-in, you return to the Sign in page, which says why. The page keeps the link that you came from, such as an invitation. So after a second try, you still land on that page.
@@ -182,7 +183,7 @@ If two-factor authentication is on, a Google sign-in asks for a two-factor code,
 
 ## Sign in with GitHub
 
-When GitHub sign-in is available, click **More sign-in options** on the Sign in page, then **Continue with GitHub**. On the Create an account page, Continue with GitHub is also under More sign-in options. Sequential asks GitHub only to read your profile and your email addresses (the scopes read:user and user:email). GitHub must have verified your email address. If it has not, the Sign in page says: "The provider has not verified this email address. Verify it there, or use an emailed code."
+When GitHub sign-in is available, click **Other ways to sign in** on the Sign in page, then **Continue with GitHub**. On the Create an account page, Continue with GitHub is under Other ways to sign up. Sequential asks GitHub only to read your profile and your email addresses (the scopes read:user and user:email). GitHub must have verified your email address. If it has not, the Sign in page says: "The provider has not verified this email address. Verify it there, or use an emailed code."
 
 GitHub sign-in works in the same way as [Google sign-in](#sign-in-with-google). Your first GitHub sign-in creates your account, so the sign-up mode applies. If two-factor authentication is on, it asks for your code. An account created with GitHub has no password. The limits are the same.
 
@@ -190,7 +191,7 @@ GitHub does not sign you in to an account that you created in another way. To us
 
 ## Sign in with Microsoft
 
-When Microsoft sign-in is available, click **More sign-in options** on the Sign in page, then **Continue with Microsoft**. It is for a Microsoft work or school account. A personal Microsoft account, such as an outlook.com or hotmail.com address, cannot sign in. Microsoft then says: "You can't sign in here with a personal account. Use your work or school account instead."
+When Microsoft sign-in is available, click **Other ways to sign in** on the Sign in page, then **Continue with Microsoft**. It is for a Microsoft work or school account. A personal Microsoft account, such as an outlook.com or hotmail.com address, cannot sign in. Microsoft then says: "You can't sign in here with a personal account. Use your work or school account instead."
 
 Microsoft sign-in works in the same way as [Google sign-in](#sign-in-with-google). Your first Microsoft sign-in creates your account, so the sign-up mode applies. If two-factor authentication is on, it asks for your code. An account created with Microsoft has no password. The messages are the same, and so are the limits.
 
@@ -401,12 +402,12 @@ On Create an account, a person sees:
 
 | Mode | What a person sees on Create an account |
 |---|---|
-| Open | The sign-up form, with "You will set up your organisation next." |
+| Open | The sign-up form |
 | Waitlist | The title Join the waitlist, with "Sequential is in preview. We're letting teams in a few at a time." Then Work email, Name and a Join the waitlist button. The account form is under Already let in? Create your account |
 | Invite | The title Sign-up is by invitation, with "Accounts here are made from an invitation. Ask a teammate to invite you, then open the link in the mail." There is no form. A link from an invitation shows the form. |
 
 - In waitlist mode, a link with your address opens the account form at once: the approval email's link and an invitation link.
-- In waitlist mode, the link at the bottom of the Sign in page reads Join the waitlist, not Create an account. It opens the same page. After a failed sign-in, the page also shows "No account yet? Join the waitlist".
+- In waitlist mode, the link at the top of the Sign in page reads Join the waitlist, not Create an account. It opens the same page. After a failed sign-in, the page also shows "No account yet? Join the waitlist".
 - In waitlist mode, if you create an account with a password and an address that the Sequential team has not approved, Sequential puts you on the waitlist instead, with your address. It never keeps the password. The page says "You have not been let in yet, so we added you to the waitlist. We will mail {your address} when you are in."
 - If Sequential cannot add you, the page says "You have not been let in yet, and the waitlist could not take you just now." and the reason, with a Join the waitlist link. After too many tries from one network, the reason is "Too many tries from here. Wait a few minutes, then try again."
 - In invite mode, the waitlist page has the title Sign-up is by invitation and no form.

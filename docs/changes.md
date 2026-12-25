@@ -16,13 +16,13 @@
 
 A change is one thing that your company changed, or one thing that changed around it: a release, a price, a campaign, an incident, a holiday.
 
-1. Open **Changes** in the left rail, after People, for every role. Or press G, then H, or use the search palette.
+1. Open **Changes** in the left rail, after Analyse, for every role. Or press G, then H, or use the search palette.
 
 2. Click **Record a change**, or press N.
 
    **If you start from the Events chart**
 
-   You can also start from the chart on Workbench › Events. There, the label is "Record a change" and an interval, for example "Record a change, 14 Oct". It opens this form. "When" then starts at the start of that interval and ends at its end (At a known time). See [Changes on the chart](/docs/events-explorer#changes-on-the-chart).
+   You can also start from the chart in Analyse › Events. There, the label is "Record a change" and an interval, for example "Record a change, 14 Oct". It opens this form. "When" then starts at the start of that interval and ends at its end (At a known time). See [Changes on the chart](/docs/events-explorer#changes-on-the-chart).
 
 3. Choose a **Kind**. See [Kinds](#kinds).
 
@@ -82,8 +82,8 @@ From 1 November 2026, a release row on the Changes page says what shipped, in wo
 | Part | What it shows |
 |---|---|
 | The title | It is the title of the release. Without one, it comes from the changes of the release: the title of the one change, "2 changes:" with both titles, or for 3 or more, the first two titles and how many more, for example "5 changes: A, B and 3 more". Without changes, it is "New version of" and the app that the version names, for example `backend` from `backend@a02a2a41bd43`, or "New version" |
-| The line under it | The environment, the version and who recorded the release. Click the version to copy it. From 9 November 2026, it says who recorded the release, for example "Recorded by your release pipeline (token “Release bot”).", "Recorded by an agent (Claude) for Ana Novak." or "Recorded by Ana Novak." From 10 November 2026, a release from an access token marked for an agent reads like an agent's, for example "Recorded by an agent (Release bot) for Ana Novak.", with the person who made the token. A token that was deleted reads "Recorded by a removed connection." A person who left the organisation reads "a former member". When the releases of one row were recorded by different writers, the line shows each of them once |
-| The cases | "Claims to fix" and the cases that the release names, each with a link to its case. Sequential shows what the release says. It does not say that the release holds a fix |
+| The line under it | The environment, the version and who recorded the release. Click the version to copy it. From 9 November 2026, it says who recorded the release, for example "Recorded by your release pipeline (token “Release bot”).", "Recorded by an agent (Claude) for Ana Novak." or "Recorded by Ana Novak." From 10 November 2026, a release from an access token marked for an agent reads like an agent's, for example "Recorded by an agent (Release bot) for Ana Novak.", with the person who made the token. A token that was deleted reads "Recorded by a removed connection." A person who left the organisation reads "a former member". From 12 December 2026, a member or a viewer sees an agent as "Connection 1", "Connection 2" and so on, for example "Recorded by an agent (Connection 1) for Ana Novak." An agent connection of another project of your organisation shows as "An agent". Owners and admins see its name. When the releases of one row were recorded by different writers, the line shows each of them once |
+| The cases | "Claims to fix" and the cases that the release names, each with a link to its case. From 16 December 2026, a case first seen after the release went live says, for example, "This release went live before F-12 was first seen, so it cannot hold its fix. Sequential does not measure F-12 against it." From 16 December 2026, on a release of another environment, a case says, for example, "This release is in staging. Sequential measures fixes only in production, so it does not measure F-12 against this release." Sequential shows what the release says. It does not say that the release holds a fix |
 | What changed | It opens the list of changes, with their links and numbers, and the notes as plain text. The label shows how many changes there are, for example "What changed (2)" |
 | Add a description | It shows on a release that has only its version, if you can record changes. It opens a new change of the kind Release, with the same environment, version and time. When that change is confirmed, it shows in place of the release, with its own title. It keeps the cases, the changes and the notes of the release |
 | One row for one release | Releases next to each other with the same environment, the same commit and the same day show as one row, for example the website and the app. The row shows each version |
@@ -98,7 +98,7 @@ From 10 November 2026, an owner or an admin can retract a release, or correct it
 - A retracted release is left out of every list of releases, and nothing is measured against it. Its page says "Release 2.4.0 is retracted." and when a person retracted it.
 - An access token or an agent connection cannot record a retracted version again, from an agent or from your CI. Sequential refuses with "A person retracted this release."
 - Record it again, on the page of a retracted release, records it again at the time that you give. It then names no case: name it in this release from each case's page. From 13 November 2026, Record it again keeps the release's title, notes and change list also after you open the page again: Sequential reads them from the retracted release, and the form waits until it has them. If it cannot read them, the release is recorded again without them, and the page says so.
-- Correct the time: "Record this release again with the right time and commit. Its words and the cases it names stay." From 11 November 2026, when the time moves by 1 second or more, Sequential measures the cases that the release names again from the new time: the before window, the after window and the result, also a result that was final. After your correction, Sequential starts to measure them at once. A change of the commit alone measures nothing again. You cannot move the time to before an open case that the release names opened. Sequential says, for example: "This release came before F-12 opened, so it cannot hold the fix." When an agent's post replaced an earlier time, the form shows the time and commit from before it, after "Before the agent’s post:".
+- Correct the time: "Record this release again with the right time and commit. Its words and the cases it names stay." From 11 November 2026, when the time moves by 1 second or more, Sequential measures the cases that the release names again from the new time: the before window, the after window and the result, also a result that was final. After your correction, Sequential usually starts to measure them at once. In a project with a lot of traffic, it measures them in an hourly check, so it can take an hour or more. A change of the commit alone measures nothing again. You cannot move the time to before an open case that the release names opened. Sequential says, for example: "This release came before F-12 opened, so it cannot hold the fix." When an agent's post replaced an earlier time, the form shows the time and commit from before it, after "Before the agent’s post:".
 
 ## Confirm proposals
 
@@ -109,13 +109,13 @@ Before you start:
 - Members, admins and owners confirm or reject proposals. An admins-only proposal needs an owner or admin.
 - To confirm several proposals at once, or a proposal that only owners and admins see, you need two-factor authentication and a code from the last 15 minutes. Without two-factor authentication, confirm one proposal at a time.
 
-1. Open **Changes**, or the link that `propose_changes` returns.
+1. Open **Brief**, or the link that `propose_changes` returns.
 
-   Result: Proposals wait under Proposed, at the top of the Changes page. The link opens the Changes page with those proposals first, marked "From your link". A batch of proposals can also show as a decision on the Brief.
+   Result: Proposals wait in Brief › Needs you. A batch is one card, with one row for each proposal. The link opens the Brief with that batch first, and puts the focus on its first proposal. The Changes page says how many changes wait in Brief › Needs you.
 
 2. On a proposal, click **Confirm** or **Reject**. Or select it, then press E to confirm or X to reject.
 
-3. For a batch of more than one, click **Confirm all** or **Reject all**.
+3. For a batch of more than one, click **Confirm all** or **Reject** on the batch.
 
    **If Confirm all leaves proposals open**
 
@@ -127,7 +127,7 @@ Before you start:
    - with evidence if it was late
    - from 30 October 2026, with a title that the check did not flag (see [Why does a proposal say "Check this title"?](#why-does-a-proposal-say-check-this-title))
 
-   **Confirm all** leaves the other proposals open, and each one then says "not confirmed: it needs a closer look. Confirm it on its own", with its reasons.
+   **Confirm all** leaves the other proposals open, and the message says how many need a closer look, for example "2 of 3 changes added to the timeline. 1 needs a closer look: confirm it on its own row." Each of these proposals shows its reasons under its title.
 
 An owner or admin can also click "Confirm for the whole company". The change then applies to every project of the organisation. A release cannot be confirmed for the whole company.
 
@@ -143,23 +143,23 @@ Linking is optional. Cases and Changes work the same without it.
 
 ### On the case page
 
-1. On the page of the case, go to the **Changes** card under Fix.
+1. On the page of the case, click **More ▾** in the decision box.
 
 2. Click **Link a change**.
 
-   Result: A list opens with the confirmed changes of this project and of the whole organisation from the last 90 days. You can link more than one change at a time.
+   Result: From 23 November 2026, the list opens in the decision box. It has the confirmed changes of this project and of the whole organisation from the last 90 days. You can link more than one change at a time.
 
-Result: Under each linked change, the card shows one fact. The facts are in [What the card says](#what-the-card-says).
+Result: Each linked change is an entry of the Fix timeline in the Case file, with one fact. The facts are in [What the case says about a change](#what-the-case-says-about-a-change).
 
-To unlink a change, click Unlink next to it.
+To unlink a change, open the Fix timeline in the Case file and click Unlink on its entry. From 23 November 2026, Sequential asks "Unlink this change?" Click Unlink, or Keep it. Before, Unlink acted at once.
 
-The card says: "Seen or not seen is a fact about this case, not proof that a change worked." Sequential does not say that a change fixed or caused something.
+Under the oldest change, the timeline says: "Seen or not seen is a fact about this case, not proof that a change worked." Sequential does not say that a change fixed or caused something.
 
-### What the card says
+### What the case says about a change
 
-When no change is linked, the card says: "Fixed it with a flag, a copy change or a price? Link that change here."
+When no change is linked, the list of Link a change says: "Fixed it with a flag, a copy change or a price? Link that change here."
 
-Under each linked change, the card shows one of these facts:
+Each linked change shows one of these facts:
 
 - "Not seen since this change. Last seen <time>, before it."
 - "Last seen <time>, around the time of this change."
@@ -167,7 +167,7 @@ Under each linked change, the card shows one of these facts:
 - "This change starts later. Nothing to compare yet."
 - "Planned. Nothing to compare yet."
 
-Every role can see the Changes card when a change is linked. You see only the changes that you can see on the Changes page. A change marked admins-only shows only to owners and admins, with the label "Admins only".
+Every role can see the linked changes in the Fix timeline. You see only the changes that you can see on the Changes page. A change marked admins-only shows only to owners and admins, with the label "Admins only".
 
 Above the limits in [Limits](#limits), Sequential refuses the link: "A finding can have at most 10 linked changes." or "A change can address at most 50 findings."
 
@@ -212,7 +212,7 @@ Releases count too, on the UTC day of the release. The releases of one deploy co
 
 If Sequential cannot read the releases, or the project has more than 10,000 releases in the 60 days that the tile reads, the page shows no tile. You count only the changes that you can see, so a member and an admin can see different numbers.
 
-Under the number, a line shows the changes of each day. Put the pointer on a day, or select the line and use the left and right arrow keys, to read the day, for example "2 Nov: 1 change". The tile compares the 30 days with the 30 days before, for example "+25% vs the 30 days before". When the 30 days before have no changes, it says "no 30 days to compare".
+Under the number, a line shows the changes of each day. Put the pointer on a day, or select the line and use the left and right arrow keys, to read the day, for example "2 Nov: 1 change". The tile compares the 30 days with the 30 days before, for example "+25% vs the 30 days before". When the 30 days before have no changes, it says "none in the 30 days before".
 
 ## Find changes beside your data
 
@@ -280,7 +280,7 @@ The smallest call is `record_change` with a kind and a title. Sequential sets th
 | `link_change_to_finding` | `changes:write` and `findings:read` | Links a change to a case. With `unlink: true`, it removes the link |
 
 - `changes:write` is for project access tokens only. `changes:propose` is for agent connections only.
-- A connection made with the default access choice gets `changes:read`. A connection made before Changes must reconnect to see changes.
+- A connection made on the consent page gets `changes:read` at every level. A connection made before Changes must reconnect to see changes.
 - A token can make a change admins-only. It can make a change visible to everyone only where that is the default for its kind and subkind.
 - An agent sees only the linked changes that its token can see. Without `changes:read_sensitive`, admins-only linked changes are left out.
 - An agent sees admins-only changes only with the scope `changes:read_sensitive`. Only owners and admins can give it. Creating a token with it needs a code from your second factor when your two-factor authentication is on. Without two-factor authentication, it needs a sign-in in the last hour.
@@ -288,7 +288,7 @@ The smallest call is `record_change` with a kind and a title. Sequential sets th
 - Only an owner or admin can create or adopt a token with `changes:read_sensitive`, or a token that can write organisation-wide changes. With two-factor authentication on, Sequential asks for a code. From 23 October 2026, a person without two-factor authentication can also create or adopt such a token, after a sign-in in the last hour.
 - A token records changes only in its own project, unless an owner or admin allowed organisation-wide changes when they created the token. That setting cannot be changed later. The organisation-wide setting needs `changes:write`.
 
-Agents get releases by default: send `include_releases: false` to leave them out. From 30 October 2026, a release in the answer of `list_changes` has `marker: true`, `id` null and `version` 0, and the same keys as a change, plus `environment`. From 1 November 2026, it also has `release`: the commit, the title of the release as text that your team typed, `has_notes`, `changes_total`, the cases that it names (`finding_ids`) and `group_key`. The notes and the list of changes are not in the answer. When a person confirmed a release row with the same environment and version, that row takes the place of the release, and from 1 November 2026 its `release` has the same fields. The title and the summary of the row stay the person's.
+Agents get releases by default: send `include_releases: false` to leave them out. From 30 October 2026, a release in the answer of `list_changes` has `marker: true`, `id` null and `version` 0, and the same keys as a change, plus `environment`. From 9 November 2026, it also has `recorded_by`. A release's `written_by` is `null`. `recorded_by` says who recorded the release: `release_pipeline`, `person`, `this_connection`, `another_connection`, or `null` when Sequential does not know. From 1 November 2026, it also has `release`: the commit, the title of the release as text that your team typed, `has_notes`, `changes_total`, the cases that it names (`finding_ids`) and `group_key`. The notes and the list of changes are not in the answer. When a person confirmed a release row with the same environment and version, that row takes the place of the release, and from 1 November 2026 its `release` has the same fields. The title and the summary of the row stay the person's.
 
 - In `get_overview`, a connection without `changes:read` gets `{"withheld": "needs changes:read"}` in place of the changes, when the project has a confirmed change that the connection can see (organisation-wide changes included), or when Sequential cannot check. Otherwise the briefing has no changes section. With `changes:read`, the section is `{"withheld": "not available"}` when Sequential cannot read the changes.
 - When `get_overview` shows no change and no release for its period, it says: "No changes are recorded for this period. That says nothing about whether anything changed." When the project has no confirmed change that the connection can see (organisation-wide changes included), it adds: "No changes you can see are recorded in this project."
@@ -312,7 +312,7 @@ Agents get releases by default: send `include_releases: false` to leave them out
 
 From 30 October 2026, a proposal whose title the check flagged shows "Check this title" beside its title. Under it, the line says "Its title reads like an instruction to an AI, not a record of what changed." Read the title, then click Confirm on that proposal, or Reject. When you confirm it, Sequential removes the flag. A release never has this flag.
 
-On the Brief, a batch with such a title starts with "One title reads like an instruction to an AI: check it before you confirm.", or "2 titles read like instructions to an AI: check them before you confirm."
+On the Brief, each proposal with such a title shows "Check this title", in its own row of the batch.
 
 ### What happens to a proposal that nobody confirms?
 
@@ -352,7 +352,7 @@ A change that a sync leaves unchanged does not count. From 29 October 2026, only
 ## Next steps
 
 - [Changes on the chart](/docs/events-explorer#changes-on-the-chart): record a change for an interval of the Events chart.
-- [Cases and fixes](/docs/findings): the Changes card under Fix on a case.
+- [Cases and fixes](/docs/findings): the Fix timeline on a case.
 - [Sessions and replay](/docs/sessions-and-replay): That day on the page of a session.
 - [Roles and permissions](/docs/roles-and-permissions): what each role can do.
 - [Connect claude.ai](/docs/connect-claude-ai): connect a chat agent.

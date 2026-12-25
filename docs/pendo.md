@@ -75,7 +75,7 @@ What it records and masks is set per project in Sequential (Settings › Recordi
 
 3. Look for requests to the API URL (`dataHost`) that answer 2xx.
 
-Done when: In Sequential, step 3 of the project setup says "It works" when the first event arrives. Then Pendo's line under Sources on Settings › Setup says "receiving". The first event can take up to about a minute to appear.
+Done when: In Sequential, step 3 of the project setup says "It works" once what your source sent shows in Sequential. Then Pendo's line under Sources on Settings › Setup says "receiving". The first event can take up to about a minute to appear.
 
 ### If it does not work
 

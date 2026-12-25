@@ -1,21 +1,21 @@
 # Find and replay sessions
 
-> Evidence and Workbench › Sessions list sessions and show which had problems. Open a session to watch its recording, its events and its errors.
+> Problems › Judged sessions and Analyse › Sessions list sessions and show which had problems. Open a session to watch its recording, its events and its errors.
 
 > **At a glance**
 >
 > - **Who can:** Every role can find and play sessions, viewers included.
-> - **Before you start:** Analytics events with a session id, and a recording under the same id. Evidence needs background judging on (the default).
+> - **Before you start:** Analytics events with a session id, and a recording under the same id. Problems › Judged sessions needs background judging on (the default).
 > - **Default:** Recordings stop playing after the organisation's replay period. The default is 30 days. On the web, masking is Strict.
 > - **Takes effect:** A new recording is ready at most about 6.5 minutes after its last upload. The player shows the ready-by time.
 > - **Know this:** The recorder masks content on the person's device. A replay cannot show masked content ([What you will not see](#what-you-will-not-see)).
-> - **Know this:** The address of a session page does not name the project. Add `?project=` and your project id to share it.
+> - **Know this:** The address of a session page does not name the project. From 7 December 2026, Share, or the key c, copies a link that does.
 
 ## Find a session
 
-[Evidence](/docs/watch) lists the sessions of the last 7 days that the judge picked for you. To find sessions yourself, use Workbench › Sessions:
+[Problems › Judged sessions](/docs/watch) lists the sessions of the last 7 days that the judge picked for you. To find sessions yourself, use Analyse › Sessions:
 
-1. In the rail, click **Workbench › Sessions**.
+1. In the rail, click **Analyse › Sessions**.
 
 2. Set the **Window**: the last 7, 14, 30 or 90 days, or **Custom** days.
 
@@ -77,7 +77,7 @@ The page says: "A session matches when it has such an event. A top-level “Is n
 - Events that arrived without a session id are not a session. The list never shows them. See [Sessions](/docs/sessions).
 - Has a recording narrows only the rows loaded so far: "Sequential cannot search by a recording yet, so this narrows only the rows loaded so far." It keeps the rows whose recording is ready or still being put together. It also keeps a row without its state when Sequential has an index of its recording, unless the session is older than the replay period.
 - To change the dates, see [Filters, date ranges and saved views](/docs/filters-and-saved-views).
-- Saved filters, at the bottom of the page, keeps What happened in the session for the project. Workbench › Events lists the same saved filters. When you open one, the other filters are cleared. The window, the order and Hide our team stay. See [Save and open views](/docs/filters-and-saved-views#save-and-open-views).
+- Saved filters, at the bottom of the page, keeps What happened in the session for the project. Analyse › Events lists the same saved filters. When you open one, the other filters are cleared. The window, the order and Hide our team stay. See [Save and open views](/docs/filters-and-saved-views#save-and-open-views).
 
 The columns:
 
@@ -90,7 +90,7 @@ The columns:
 | Device | Desktop, Mobile or Tablet, from the operating system that the session reported |
 | Entry page | The route of the first page that the session viewed, for example `/orders/:id`. If the session has none, the path of its latest page |
 | The judge’s reading | The verdict of background judging, or why there is none. A judged row also has two small buttons, Right and Wrong, on Came to, else on Outcome. They show on the row under the pointer, on the selected row, when they have the focus, and after you answer one. A touch screen always shows them |
-| Severity | The lane of the session, as in Evidence |
+| Severity | The lane of the session, as in Problems › Judged sessions |
 | Problems | Failed requests and errors, such as "2 requests failed". They count the whole session in your window, whatever your filters |
 | Recording | "Ready" with a play mark, or why you cannot play the session now: "Processing", "Expired", "Unplayable", "None" or "Not known". Hold the pointer on it to see why |
 
@@ -102,8 +102,8 @@ The columns:
 - When the list has no session, the headline says "No session in this window.". When all the sessions are your team's, it says "No session besides your team’s.". With a filter, it says, for example, "None of the 1,203 sessions matches."
 - The scope line has these parts: "With this filter" when a filter narrows the list, the window, for example "7 calendar days to today", the sessions of your team that the list leaves out, for example "Your team’s 12 left out", and "More than Sequential could count in time" when the count did not finish.
 - At the end of the scope line, "How counted ▾" shows the sentence that the page showed before, word for word, for example "41 of 1,203 (3.4 %) sessions in the last 7 days where …".
-- Workbench › Sessions loads 50 sessions at a time. Click Show 50 more for the next 50. Evidence also loads 50 at a time, with Show more. If a page cannot load, the reason shows with Try again.
-- Sequential stores a recording under the same session id as the events. The session page lists the session's events in What they did, under the recording.
+- Analyse › Sessions loads 50 sessions at a time. Click Show 50 more for the next 50. Problems › Judged sessions also loads 50 at a time, with Show more. If a page cannot load, the reason shows with Try again.
+- Sequential stores a recording under the same session id as the events. The session page lists the session's events in Steps, under the recording.
 - A recording without events can happen on a page that has the recorder but no analytics SDK.
 
 ### Find sessions with problems
@@ -122,8 +122,8 @@ The session page shows a session's recording, its events and errors, and the jud
 
 - The player opens paused. Skip inactivity is on by default. Click the recording to play or pause.
 - Marks on the timeline show the judge's moments, errors and failed requests.
-- Under the player, a panel has these tabs: What they did, Console, Network, Errors and Performance. On the session page, the last tab is Info ([What they did and Info](#what-they-did-and-info)).
-- Beside the player are two tabs: The judge's reading, and Around this session.
+- Under the player, a panel has these tabs: Steps, Console, Network, Errors and Performance. On the session page, the last tab is Info ([Steps and Info](#what-they-did-and-info)).
+- Beside the player are two tabs: AI reading, and Around this session.
 - Press ? for the keyboard shortcuts of the page.
 
 To share a session:
@@ -145,7 +145,7 @@ The session page shows the recording, the judge's marks on its timeline, and und
 - The player starts at the beginning, or at the moment that a link points to.
 - Skip inactivity is on by default. It fast-forwards through gaps without activity.
 - The speed buttons play at 1×, 2× or 4×. The keys 1 to 7 also set 0.5×, 1.5×, 3× or 8×. A button then shows that speed.
-- The panel under the player opens on Errors when the session had errors, on Network when requests failed, and else on What they did.
+- The panel under the player opens on Errors when the session had errors, on Network when requests failed, and else on Steps.
 - A line under the controls shows the event at the current time.
 - Beside the clock, the page menu shows the page on the screen. Use it to go to another page of the session. It shows the number of the page, such as "2/5", and its path. Click it to see every page of the session in order, with when it opened and how long it stayed open. The page on the screen has a tick. Click a page to go to where it opened.
 - The page menu counts only the page views that the recording reaches. A page that the person left within 250 ms, such as a redirect, joins the next page.
@@ -155,16 +155,19 @@ The session page shows the recording, the judge's marks on its timeline, and und
 
 Timeline marks:
 
-The marks show the judge's moments, the error events your analytics SDKs sent, and the JavaScript errors and failed requests that the recording measured. Hold the pointer on a mark to read it. Click it to jump to it.
+The marks show the judge's moments, the error events your analytics SDKs sent, the JavaScript errors and failed requests that the recording measured and, from 22 November 2026, your own tracked events. Hold the pointer on a mark to read it. Click it to jump to it.
 
 | Mark | What happened |
 |---|---|
 | A moment of the judge, such as "Struggled" or "Gave up" | The judge marked this moment of the session |
 | Error: and the message | A JavaScript error |
 | Failed request: and the method, the path and the status | A request that failed. Its mark is outlined |
+| Event: and the name, for example "Event: checkout_started at 1:24" | From 22 November 2026: one of your own tracked events, the events that the event list files as Custom |
+| Event: and the name, then the count, for example "Event: checkout_started, 3 times at 1:24" | From 22 November 2026: the same event again within 2 seconds of the one before, as one mark |
 
+- The mark of one of your events is blue. It gives way to an error or a failed request 1.5 seconds or less from it. A session shows at most 40 of these marks: each name first, then the others spread over the recording. The event list under the player always lists them all.
 - When Sequential knows where the recording ends, the timeline shows no mark after that end.
-- The judge's moments also show as buttons under The judge's moments. Click one to jump to it. A moment after the end of the recording says "after the recording ended".
+- The judge's moments also show as buttons under Moments from the AI reading. Click one to jump to it. A moment after the end of the recording says "after the recording ended".
 
 Sharing a session:
 
@@ -186,22 +189,23 @@ The keys of the player on the session page:
 | 1 to 7 | Play at 0.5×, 1×, 1.5×, 2×, 3×, 4× or 8× |
 | Option+← and Option+→ (on a Mac) | Pause the recording and step 1 second. On Windows and Linux, Alt+← and Alt+→ stay the browser's Back and Forward |
 | [ and ] | Open the previous or next session of this person |
-| , (comma) and . (period) | Open the previous or next session of your watch list, after Watch these on Workbench › Sessions |
+| , (comma) and . (period) | Open the previous or next session of your watch list, after Watch these in Analyse › Sessions |
 | F | Turn full screen on or off. Esc also leaves full screen |
 | ? | Show every keyboard shortcut |
 
 - In full screen, ? and the keys C (copy a link), E (events) and D (DevTools) leave full screen first, then do their work.
 - When a tab row, a menu or a list has the focus, Home and End move in it. Beside a list, the player has one key: Space.
-- When the tab The judge's reading or Around this session has the focus, press ← or → to open the other tab. Press Home or End to open the first or the last tab.
+- From 9 December 2026, when the speed buttons have the focus, ←, →, Home and End change the speed. They do not move in the recording.
+- When the tab AI reading or Around this session has the focus, press ← or → to open the other tab. Press Home or End to open the first or the last tab.
 - The ? list leaves out a key that you cannot use now, such as a key of a hidden part of the page.
 
-### What they did and Info
+### Steps and Info
 
-What they did lists the events of the session in time order. Click a row to move the player to it.
+Before 3 December 2026, the Steps tab was called What they did. Steps lists the events of the session in time order. Click a row to move the player to it.
 
 - Filter it with the chips (Pages, Clicks, Gestures, Forms, Custom, Identify, Frustration) or with search. Gestures shows only in a session with a mobile gesture. Each chip shows how many events it holds.
 - Frustration holds rage clicks, dead clicks and errors.
-- Each row has New funnel from this event. Hold the pointer on the row, or move to it with the keyboard, and click the funnel icon. Workbench › Funnels opens with the event as step 1: its name, or its type when it has no name. The dates are the UTC day of the event, with the day before and the day after, and end today at the latest. Then pick step 2.
+- Each row has New funnel from this event. Hold the pointer on the row, or move to it with the keyboard, and click the funnel icon. Analyse › Funnels opens with the event as step 1: its name, or its type when it has no name. The dates are the UTC day of the event, with the day before and the day after, and end today at the latest. Then pick step 2.
 - The list opens with every chip on except Identify.
 - The search box, "Search events", keeps the rows with every word that you type, in their line, page or event name.
 - All and a number, such as "All +12", also shows the low-signal events. Hold the pointer on it to read "Also the low-signal events (scroll, hover, focus and the like)". These are the events of the System class ([Events](/docs/events)).
@@ -213,19 +217,19 @@ Info, on the session page, lists the facts of the session: Person (the user id, 
 
 Under Their properties, Info shows the user properties "As the project sent them about this person." They come from the latest event of the session, so some can be missing. A person's page shows all of them. See [Users and accounts](/docs/users-and-accounts).
 
-### The judge's reading, Around this session and the header
+### AI reading, Around this session and the header
 
-The judge's reading shows the lane of the session, the verdict in one sentence, and each reading of the judge with how sure it is.
+AI reading shows the lane of the session, the verdict in one sentence, and each reading of the judge with how sure it is.
 
 - Click Right or Wrong on a reading. This tells everyone how far the judge can be trusted. It does not judge the session again.
 - The session in the peek has Right and Wrong only on Came to and Outcome.
 - In the queue of Check 5 sessions, Call it first can hide the reading until you answer one question. See [Call it first](/docs/feedback-and-calibration#call-it-first).
 - With a playable recording, Judge this recording now asks the judge to read the session now. When a reading shows, the button says Judge again. Owners, admins and members can use it. From 11 November 2026, a viewer gets Show a judgement already made: a judgement that the judge already made, no new one. It uses the project's daily allowance for judging on demand. The new reading shows on this page only. See [Reading verdicts](/docs/reading-verdicts).
 - A line says when the judge read the session and from how many events, for example "Read 2 h ago from all 42 events."
-- The judge's moments and What went wrong follow, with the link All events of this session.
+- Moments from the AI reading and What went wrong follow, with the link All events of this session.
 - See [Reading verdicts](/docs/reading-verdicts).
 
-Around this session shows the person's visits before and after this one, in time order, with the gaps between them. Click a visit to open it. The links All events of this session and All events of this person open Workbench › Events.
+Around this session shows the person's visits before and after this one, in time order, with the gaps between them. Click a visit to open it. The links All events of this session and All events of this person open Analyse › Events.
 
 Under the visits, a block with a heading such as That day, 24 Oct lists the changes of the day that the session started. That is the day in your own time zone. A day of another year also shows its year. The block lists the confirmed changes and the releases. It also shows for an anonymous visitor. See [Changes](/docs/changes).
 
@@ -238,7 +242,9 @@ Under the visits, a block with a heading such as That day, 24 Oct lists the chan
 - You see only the changes that you can see on the Changes page. On a day with no change, or while Changes is off, the block does not show.
 - If Sequential cannot read the changes, the tab says "That day's changes could not be read just now."
 
-The header shows the person, the start time, the length, the pages, the events, the country, the browser and the operating system. For a recording from a mobile app, the header and the peek start with the platform, such as iOS, Android, React Native or Flutter. Its title is "Recorded by the mobile SDK". A web recording has no such word. The person shows as a name or email when Sequential knows one, as on the lists. Else it shows the last 6 characters of a user id that is longer than 14 characters: "Visitor 5b2f8a" for an anonymous person, and "…9c41e7" for an identified person or when Sequential does not know. It shows a shorter user id as it is. All about and the person's name opens the person in People. Ask your agent, after Later, opens the menu of [Ask your agent](#ask-your-agent). The browser tab's title shows the same person, for example "Ana's session · Evidence · Sequential".
+The header shows the person, the start time, the length, the pages, the events, the country, the browser and the operating system. For a recording from a mobile app, the header and the peek start with the platform, such as iOS, Android, React Native or Flutter. Its title is "Recorded by the mobile SDK". A web recording has no such word. The person shows as a name or email when Sequential knows one, as on the lists. Else it shows the last 6 characters of a user id that is longer than 14 characters: "Visitor 5b2f8a" for an anonymous person, and "…9c41e7" for an identified person or when Sequential does not know. It shows a shorter user id as it is. From 8 December 2026, it also shows a user id that has the form of an email address as it is. All about and the person's name opens the person in People. Ask your agent, after Later, opens the menu of [Ask your agent](#ask-your-agent). The browser tab's title shows the same person, for example "Ana's session · Sequential".
+
+From 23 November 2026, on a phone the header is one row: Back, the person's name, Ask your agent and ⋯ (More for this session). This is a screen 700 px wide or narrower, or one 500 px high or lower and 1100 px wide or narrower. ⋯ opens a menu with the buttons that have no room in the row: Share, Events, DevTools, Earlier, All about the person and Later. Each item has the words, the count and the key of its button. On a phone, the line under the name (the start time, the length, the pages and the country) does not show.
 
 ### Check the judge's readings
 
@@ -273,21 +279,23 @@ Result: The bar says how often the judge was right on the readings that you chec
 | "Checking the judge" | The bar over the session page | You are in the queue of Check 5 sessions. | — |
 | "2 of 5" | The bar over the session page | Where you are in the queue. | — |
 | "The judge was right on 12 of 14 readings you checked." | The bar, at the end of the queue | An example. How often the judge was right on the readings that you checked. | — |
-| "No session to check this week: you have checked every one the judge read." | Check 5 sessions | No session is left to check this week. | — |
-| "Was the judge right?" | The player, when a replay ends | The player asks about one reading that you have not checked. Click Right, Wrong or Not now. | — |
+| "No session to check this week: you have checked every one the AI read." | Check 5 sessions | No session is left to check this week. | — |
+| "Was the AI reading right?" | The player, when a replay ends | The player asks about one reading that you have not checked. Click Right, Wrong or Not now. | — |
 
 ## Links that open a project
 
-A link can name its project with `project=` in its address. This works on every signed-in page that has the rail. Sequential selects the project before the page loads, as if you selected it yourself. Then it removes `project=` from the address. The project stays selected after that.
+A link can name its project with `project=` in its address. This works on every signed-in page that has the rail. Sequential selects the project before the page loads, as if you selected it yourself. Then it removes `project=` from the address, except on a case page, where it stays. The project stays selected after that.
 
 - The address of a session page does not have `project=`. Add it yourself.
+- The address of a case page names its project with `project=`. Copy it from the address bar, and the link opens the same case for a teammate who can open the project.
+- An older case link without `project=` opens in the project that you have open. When you have more than one project, the case page then says so and offers the same case number in up to 5 of your other projects.
 - A link that you share opens the same project for your teammate. They must be a member of its organisation, and the project must not be archived.
 - If you cannot open the project, the page shows "This link is for a project you can't open" and "It may belong to another account or organisation." with the link "Go to your sessions". Sequential never shows another project in its place, and your selected project does not change.
 - An old `/replay` link opens the session page. It can name its project, for example `/replay?session_id=…&project=…`.
 
 ## Ask your agent
 
-Ask your agent gives your own coding agent a prompt about a session, an error, a day or an hour of the Events chart, or what a page of Workbench or People shows. The agent then reads the data with the Sequential tools. Every role has it.
+Ask your agent gives your own coding agent a prompt about a session, an error, a day or an hour of the Events chart, or what a page of Analyse or People shows. The agent then reads the data with the Sequential tools. Every role has it.
 
 1. On the session page, click **Ask your agent**.
 
@@ -310,9 +318,9 @@ Ask your agent is in these places:
 - On the session page, after Earlier, All about and Later.
 - On a session in the peek, after the name of the person.
 - Under the player, in Errors, below each error. In Console, in an error row after you click it. See [DevTools in replays](/docs/devtools).
-- In Workbench › Events, when you compare a day or an hour, as Ask your agent about this day or Ask your agent about this hour. See [Compare a point with the usual day](/docs/events-explorer#compare-a-point-with-the-usual-day).
-- At the top of Workbench › Events, Sessions, Funnels and Flows, and of People, when the page shows its answer: Ask your agent about this view, Ask your agent about these sessions, Ask your agent about this funnel, Ask your agent about these paths and Ask your agent about these people. Funnels does not show it while you compare before and after a change.
-- On an empty Cases list, as Ask your agent to look for problems. See [Cases and fixes](/docs/findings#when-the-cases-page-is-empty).
+- In Analyse › Events, when you compare a day or an hour, as Ask your agent about this day or Ask your agent about this hour. See [Compare a point with the usual day](/docs/events-explorer#compare-a-point-with-the-usual-day).
+- At the top of Analyse › Events, Sessions, Funnels and Flows, and of People, when the page shows its answer: Ask your agent about this view, Ask your agent about these sessions, Ask your agent about this funnel, Ask your agent about these paths and Ask your agent about these people. Funnels does not show it while you compare before and after a change.
+- On an empty list in Problems › Cases, as Ask your agent to look for problems. See [Cases and fixes](/docs/findings#when-the-cases-page-is-empty).
 
 Click Ask your agent to open its menu:
 
@@ -323,20 +331,20 @@ Click Ask your agent to open its menu:
 | VS Code (Claude Code) | Opens Claude Code in VS Code with the prompt. |
 | ChatGPT, with the note "web chat; it cannot edit your app" | Opens ChatGPT in a new browser tab with the prompt. |
 | Cursor | Opens Cursor with the prompt. The item is not there when the prompt has a word that Cursor refuses, such as "token", "password", "secret", "credential" or `.env`. |
-| Set up Sequential in Cursor | Opens the Cursor dialog that adds the MCP server of Sequential: the address of your Sequential API, followed by `/mcp`. The link holds no token. You confirm it in Cursor. The item says that Cursor then needs a token: "needs a token, from Agents" for an owner or admin, "needs a token from an owner or admin" for other roles. Cursor connects once a token is in its settings. The Cursor tab on Agents gives the settings with one. |
+| Set up Sequential in Cursor | Opens the Cursor dialog that adds the MCP server of Sequential: the address of your Sequential API, followed by `/mcp`. The link holds no token. You confirm it in Cursor. The item says that Cursor then needs a token: "needs a token, from Settings › Connected agents" for an owner or admin, "needs a token from an owner or admin" for other roles. Cursor connects once a token is in its settings. The Cursor tab in Settings › Connected agents gives the settings with one. |
 
 - On a phone or a tablet, the menu has only Copy prompt and ChatGPT. It does not show the apps for a computer or Set up Sequential in Cursor.
 - The item that you used last is first in the menu the next time, in the same browser.
 - Press Esc, or click outside the menu, to close it.
 
-The last line of the menu says: "These open your app with the prompt filled in; you review it and send it. Your agent needs Sequential connected first:". The line ends with a link to Agents, in words for your role:
+The last line of the menu says: "These open your app with the prompt filled in; you review it and send it. Your agent needs Sequential connected first:". The line ends with a link to Settings › Connected agents, in words for your role:
 
 | Your role | The end of the line |
 |---|---|
-| Owner or admin | "set it up in Agents." |
-| Member or viewer | "connect claude.ai or ChatGPT yourself in Agents. The other agents there use a token, which only an owner or admin makes." |
+| Owner or admin | "set it up in Settings › Connected agents." |
+| Member or viewer | "connect claude.ai or ChatGPT yourself in Settings › Connected agents. The other agents there use a token, which only an owner or admin makes." |
 
-When Sequential cannot read your role, the line ends with "see how in Agents." See [Connect claude.ai to Sequential](/docs/connect-claude-ai) and [Connect Claude Code](/docs/connect-claude-code).
+When Sequential cannot read your role, the line ends with "see how in Settings › Connected agents." See [Connect claude.ai to Sequential](/docs/connect-claude-ai) and [Connect Claude Code](/docs/connect-claude-code).
 
 ### What the prompt holds
 
@@ -359,7 +367,7 @@ The prompt about a day or an hour of the Events chart has these lines:
 
 The event type is in the prompt only when the filter has one Event type is condition, with a type that Sequential knows, such as `pageview`. With two or more conditions, the filter must be All of. In all other cases, the prompt says "all events". The prompt about a point holds no id of a person, a session or an account.
 
-The prompt about a page of Workbench or about People says what the page shows, in fixed English:
+The prompt about a page of Analyse or about People says what the page shows, in fixed English:
 
 - The window, such as "the last 30 days", "the last 7 calendar days (UTC, today included)" or "2026-10-01 to 2026-10-20 (UTC)".
 - The numbers that the page shows: the total, the number of groups of a breakdown, the people at each step of a funnel or a flow, and the 3 paths of Flows that most people took, as step numbers.
@@ -457,25 +465,25 @@ See [Recording settings](/docs/recording-settings) and [Masking and redaction](/
 ### When the list or player is missing data
 
 - Recordings without events are not in the list. Their session page still plays them.
-- While background judging is off, Settings › Recording & data says why, under Background judging. See [Evidence: the sessions worth a look](/docs/watch).
+- While background judging is off, Settings › Recording & data says why, under Background judging. See [Problems › Judged sessions: the sessions worth a look](/docs/watch).
 - For why a session has no recording, see [Masking, limits and missing recordings](#masking-limits-and-missing-recordings).
 
 #### Messages in the list and the player
 
 | Message | Where | What it means | What to do |
 |---|---|---|---|
-| "The recording is still being put together. It should be ready by 14:05." | The player | Not all uploads of the recording are ready yet. The message gives the time when it is ready. | To check again, click Check again in the player. |
-| "Ready by 14:05" | An Evidence card, in place of the moment | The recording is not ready yet. | — |
-| "Processing" | The Recording column of Workbench › Sessions | The recording is not ready yet. The row changes when the recording is ready, with no reload. | — |
+| "The recording is still being put together. It should be ready by 14:05." | The player | Not all uploads of the recording are ready yet. The message gives the time when it is ready. | From 22 November 2026, the player asks again by itself 5 seconds after that time, and plays the recording when it is ready. It asks up to 10 times. To check sooner, or after the last ask, click Check again in the player. |
+| "Ready by 14:05" | A session card in Problems › Judged sessions, in place of the moment | The recording is not ready yet. | — |
+| "Processing" | The Recording column of Analyse › Sessions | The recording is not ready yet. The row changes when the recording is ready, with no reload. | — |
 | "This recording has expired." | The player | The recording is past the replay period. The player also shows how long the project keeps recordings. | — |
-| "Recording expired" | An Evidence card | After the replay period. | — |
+| "Recording expired" | A session card in Problems › Judged sessions | After the replay period. | — |
 | "Expired" | The Recording column | After the replay period. | — |
-| "No recording" | An Evidence card | Some sessions have no recording. The label also reads this after Sequential removes its index of the recording ([Masking, limits and missing recordings](#masking-limits-and-missing-recordings)). | — |
+| "No recording" | A session card in Problems › Judged sessions | Some sessions have no recording. The label also reads this after Sequential removes its index of the recording ([Masking, limits and missing recordings](#masking-limits-and-missing-recordings)). | — |
 | "None" | The Recording column | Some sessions have no recording. The label also reads this after Sequential removes its index of the recording ([Masking, limits and missing recordings](#masking-limits-and-missing-recordings)). | — |
 | "This session was not recorded." | The player | A session with no recording. When the project records fewer than all sessions, the message adds the rate, for example "This project records about 10% of its sessions." That is the project's rate, not the cause for this session. | See [Recording settings](/docs/recording-settings). |
 | "This session is not here." | The session page | Sequential has no events and no recording for the id. The page says it only then. | If a teammate sees it on a link that you sent, tell them to select your project. Or add `&project=` and your project id to the link, or `?project=` if the link has no `?`. |
-| "No page view, click or custom event was recorded in this session." | What they did | The session ids of the events and the recording usually do not match. | — |
-| "No screen view, tap or custom event was recorded in this session." | What they did | From 8 November 2026, the same message for a session from a mobile app. The session page of an app session says screen and tap in place of page and click. | — |
+| "No page view, click or custom event was recorded in this session." | Steps | The session ids of the events and the recording usually do not match. | — |
+| "No screen view, tap or custom event was recorded in this session." | Steps | From 8 November 2026, the same message for a session from a mobile app. The session page of an app session says screen and tap in place of page and click. | — |
 | "Sequential has the recording of this session, but no event of the site or app carries its id." | The session page | The events of the session carry another session id, or none. The page plays the recording, but it has no session details and no reading of the judge. Earlier and Later still show when the same person has recordings before or after it. | — |
 | "No event of the site or app carries this session id." | A session in the peek | Beside a list, such a session says this. Its events carry another session id, or none. | — |
 
@@ -483,7 +491,7 @@ See [Recording settings](/docs/recording-settings) and [Masking and redaction](/
 
 Heatmaps shows where visitors click and how far they scroll on each page of your website, from a sample of recorded sessions. All four roles (owner, admin, member, viewer) can open Heatmaps and see the page picture.
 
-1. In the left rail, go to **Workbench › Heatmaps**.
+1. In the left rail, go to **Analyse › Heatmaps**.
 
    Result: A list shows the pages with heat, most viewed first.
 
@@ -501,36 +509,38 @@ Scroll depth shows how far visitors scroll ([The scroll map](#the-scroll-map)). 
 
 The page list and the controls:
 
-- Each row of the page list shows the page's path and host, its sampled views and its clicks. It also shows the views on each device and the last day with heat. To pick another page, click All pages.
-- Each device button shows the number of sampled page views for that device on this page. The device with the most views opens first. A device with no sampled views on this page shows "none". If you pick it, the page says "No heat measured" and the device, such as "No heat measured on tablet".
+- Each row of the page list shows the page's path and host, its views and its clicks. It also shows the views on each device and the last day with heat. To pick another page, click All pages.
+- Each device button shows the number of page views for that device on this page. The device with the most views opens first. A device with no sampled views on this page shows "none". If you pick it, the page says "No heat measured" and the device, such as "No heat measured on tablet".
+- The device comes from the width of the page in the browser: Mobile is under 768 px, Tablet is 768 to 1,023 px, and Desktop is 1,024 px or more. From 24 December 2026, something on the page that is wider than a phone's screen no longer changes this. Before, some browsers then gave a larger width, and the view could count as Tablet or Desktop. So the numbers per device can change from that day. Older numbers stay as they are.
 - 7 days, 14 days and 30 days are the last 7, 14 or 30 UTC days, today included. 7 days is the default.
 
 Elements by clicks ranks the elements beside the picture, or under it when there is little room. It lists the clicked elements on the page, most clicked first. When the page has more clicked elements than the list shows, the line under the picture says so, such as "… more clicks are on elements past the … listed."
 
-- Each row names the element by its kind and its place on the page, such as "Link in the footer", "Button in section 2" or "Link in list item 3". The place is the nearest header, navigation, footer, sidebar, form, main area, dialog, table, section, article or list item. With none of these, the row says "on the page", such as "Button on the page". Two rows never have the same name. When elements share a name, each row adds the element's position among its siblings, such as "Link 2 in the navigation". If two rows still have the same name, the next one adds a number, such as "Link 2 in the navigation (2)". The panel of an element shows its whole path. Sequential never shows the element's text.
+- Each row names the element by the text that the page picture shows on it, its kind and its place, such as "“Apply code” button in a form" or "“Pricing” link in the navigation". When the picture shows no text on it, the text is masked, or it is longer than 40 characters, the row names the kind and the place only, such as "Link in the footer", "Button in section 2" or "Link in list item 3". The place is the nearest header, navigation, footer, sidebar, form, main area, dialog, table, section, article or list item. With none of these, a row without text says "on the page", such as "Button on the page", and a row with text names no place, such as "“Apply code” button". Two rows never have the same name. When elements share a name without text, each row adds the element's position among its siblings, such as "Link 2 in the navigation". If two rows still have the same name, the next one adds a number, such as "Link 2 in the navigation (2)" or "“Add” button (2)". The panel of an element shows its whole path. The text comes from the page picture on your screen: Sequential does not store it or send it anywhere.
 - The first number counts pointer clicks on the element. This includes clicks on parts of it that are not clickable.
 - The share is the element's part of all pointer clicks on the page.
 - Clicks on something that is not clickable show as "… not clickable".
 - Rage clicks are counted apart. Sequential never adds them to the clicks. The list shows them as "… rage".
 - A sentence above the picture gives the totals, such as "… clicks in … sampled views of /pricing on desktop over the last 7 days". It also names the most clicked element and its share. A second sentence gives the clicks on something not clickable, the rage clicks and the keyboard presses, when there are some.
-- The line under the picture says how Sequential samples sessions, such as "Heat is sampled: about … sessions a day; at most … page views a day are counted."
+- From 11 December 2026, when a project's heat is sampled, the views, clicks, scroll and frustration counts are estimates of all its traffic, for every day shown, days before 11 December 2026 included: each sampled view counts as 1 divided by the sampling rate. The sentences then say "estimated from sampled sessions", such as "… clicks in … views of /pricing on desktop over the last 7 days, estimated from sampled sessions". At a sampling rate of 100 %, every count is exact.
+- The line under the picture says how Sequential samples sessions, such as "Heat is sampled: about … sessions a day; at most … page views a day are counted." When the counts are estimates, it adds "Views, clicks and scrolls are estimated from sampled sessions."
 - Little data. When the page has too few sampled views, a note under the first sentence says "Only … sampled views so far: below … the pattern is not reliable yet." Read such a page with care, or choose more days.
 
-Look at one element. Click an element's name in "Elements by clicks", or click the element on the picture. A panel opens above the list, with the element's name and kind. It also shows the element's anchor path: its place in the page (tags and positions). Sequential has no element text and no CSS selector to show. A sentence gives the element's clicks over the dates, its clicks on a part that is not clickable, and its rage clicks. The panel also shows a chart of clicks per day: one bar for each day with clicks, and a mark on a day with rage clicks. The part of a bar on something not clickable is hollow. The chart labels the first and last day and the highest count. To see the days as a table, click Show each day. The table has the columns Day, Clicks, Not clickable and Rage bursts.
+Look at one element. Click an element's name in "Elements by clicks", or click the element on the picture. A panel opens above the list, with the element's name and kind. It also shows the element's anchor path: its place in the page (tags and positions). Sequential stores no element text and no CSS selector for a heatmap. The name can use the short text that the page picture shows. A sentence gives the element's clicks over the dates, its clicks on a part that is not clickable, and its rage clicks. The panel also shows a chart of clicks per day: one bar for each day with clicks, and a mark on a day with rage clicks. The part of a bar on something not clickable is hollow. The chart labels the first and last day and the highest count. To see the days as a table, click Show each day. The table has the columns Day, Clicks, Not clickable and Rage bursts.
 
-When the element has rage clicks, the panel says how many, and in how many sessions, such as "… rage bursts came from … sessions, the first on …". The numbers come from the sampled sessions, as every heatmap number. Sessions that raged here opens Workbench › Sessions with only those sessions. They have a rage click on this element, on this page, on this device, in the heatmap's dates. The Raged at an element field names the element, the page and the device. Take it out removes the condition. Open the heatmap goes back to the element on its heatmap.
+When the element has rage clicks, the panel says how many, and in how many sessions, such as "… rage bursts came from … sessions, the first on …". These numbers count the sampled sessions themselves. They are not estimates of all traffic, and neither is the little-data note. Sessions that raged here opens Analyse › Sessions with only those sessions. They have a rage click on this element, on this page, on this device, in the heatmap's dates. The Raged at an element field names the element, the page and the device. Take it out removes the condition. Open the heatmap goes back to the element on its heatmap.
 
-Above the picture, Sessions that saw this page opens Workbench › Sessions with the sessions that saw this page in the same days. When the page has rage clicks, Sessions with a rage click also shows. It opens the sessions that saw this page and have a `rage_click` event, in the same days. This finds the sessions of the page on every device, not of one element. The `rage_click` event comes from your site, not from the recording, so the two counts can differ. It can also be on another page of the same visit. Click the close button, or the name again, to close the panel. Esc also closes it. On the picture, a click chooses the smallest clicked element under the pointer. With a keyboard or a screen reader, use the names in the list.
+Above the picture, Sessions that saw this page opens Analyse › Sessions with the sessions that saw this page in the same days. When the page has rage clicks, Sessions with a rage click also shows. It opens the sessions that saw this page and have a `rage_click` event, in the same days. This finds the sessions of the page on every device, not of one element. The `rage_click` event comes from your site, not from the recording, so the two counts can differ. It can also be on another page of the same visit. Click the close button, or the name again, to close the panel. Esc also closes it. On the picture, a click chooses the smallest clicked element under the pointer. With a keyboard or a screen reader, use the names in the list.
 
-From 15 October 2026, an agent with the `sessions:explore` scope can read heatmap counts with `list_heatmap_pages` and `get_heatmap`. Heatmaps count a sample of the recorded sessions. From 2 November 2026, `list_frustration` gives an agent the rage clicks, dead clicks and U-turns of every session, by page. The counts include your team. See [Limits](/docs/limits#programmatic-access).
+From 15 October 2026, an agent with the `sessions:explore` scope can read heatmap counts with `list_heatmap_pages` and `get_heatmap`. Heatmaps count a sample of the recorded sessions. From 2 November 2026, `list_frustration` gives an agent the rage clicks and dead clicks of every session, by page. From 16 December 2026, it gives U-turns only when `kind` is `u_turn`. It lists only the rage clicks and dead clicks that Sequential's findings count, so it counts different clicks than heatmaps do. A heatmap rage burst is 3 or more clicks within 30 px and 1 second, on any element. So a heatmap can show rage bursts on a page where `list_frustration` has no rage click group. The counts include your team. See [Limits](/docs/limits#programmatic-access).
 
 ### The page picture
 
 The picture is one visitor's recording of the page: a recent masked recording for that page and device. It takes no dates. Only the heat on it comes from the dates you set. The recording is masked as the project's Privacy and masking settings say, in Settings › Recording & data. So the picture shows what a replay of that session shows. See [The page picture](/docs/privacy-overview#the-page-picture).
 
 - Layers. Clicks, Not clickable and Rage are all on when the page opens. Each button shows its total on the page, such as "Rage 164". Click a button to turn its layer off or on. A button shows only when the page has clicks of that kind. A layer change does not load the data again.
-- Dim page. This button is on by default. It lays a plain veil over the recorded page, so the page fades behind the heat. Click it to see the page at full strength.
-- Colour and size. Clicks are solid spots in the text colour. Clicks on something not clickable are dashed rings. Rage clicks are red spots. A spot with more clicks is a stronger shade and a larger blob. The colours follow the app's theme.
+- Dim page. This button is on by default. It turns the recorded page grey and lays a plain veil over it, so the page fades behind the heat. Click it to see the page in its own colours, at full strength. A veil then lies only under the spots of clicks.
+- Colour and size. Clicks are orange dots with a soft glow. Clicks on something not clickable are dashed rings in the text colour. Rage clicks are red spots with a solid ring. Where a spot has rage clicks too, the orange dot does not show while the layer Rage is on. More clicks give a larger orange dot, and a stronger glow, ring or red, in the five steps of the legend. The size of a glow, a ring or a red spot also depends on the size of the element. The colours follow the app's theme.
 - Legend. Each layer that is on has a legend. The legend starts with its unit, such as "Clicks per spot". Five steps then go from fewer to more. Each step names a number of clicks per spot, such as `1–3`. The last step ends in `+`. A step that no whole number falls in shows "–".
 - Not placed. A line under the picture says "… clicks are on elements this picture does not show; the list has them." These clicks are on elements that the picture does not show. When every click is placed, the line says "Every click is on the picture."
 - Nearby match. The same line can add "… were placed by the end of their path, not the whole of it." For these clicks, the end of the element's path matched exactly one element in the picture, but the whole path did not.
@@ -573,7 +583,7 @@ Scroll depth, beside the picture, shows how far visitors scroll down the page. T
 - Bands. A band's shade is the share of the views that scrolled which reached the band. A stronger shade means a larger share. A band that no view reached is almost blank.
 - Marks. Marks on the bar show 25, 50, 75 and 100 % of the page. Each has a label with the share that got that far, such as "64%". A mark with the same share as the mark above it has no label. Hold the pointer on a mark to read it in full, such as "50% down the page: reached by … of … scrolled views (64%)". A dashed line marks the end of the first screen. It shows only when the picture shows, Sequential knows the height of the recorded screen, and the page is taller than it.
 - Legend. A line under the bar says "% of scrolled views that got this far". With the dashed line, it adds "the dashed line is the end of the first screen".
-- No depth data. When no sampled view of the page scrolled, the column says "None of the … sampled views of /pricing on desktop scrolled the page, so there is no depth to show: it fits the screen, or it scrolls inside a box." It shows no bar. When nothing was measured on the device, it says "No scrolling was measured on desktop."
+- No depth data. When no sampled view of the page scrolled, the column says "None of the … sampled views of /pricing on desktop scrolled the page, so there is no depth to show: it fits the screen, or it scrolls inside a box." When the counts are estimates, the sentence leaves the number out: "None of the views of /pricing on desktop scrolled the page, …". It shows no bar. When nothing was measured on the device, it says "No scrolling was measured on desktop."
 - Loading and errors. While the data loads, the column shows a placeholder. If it fails, the column says why. Click Try again.
 
 ### When Heatmaps shows no clicks
@@ -602,9 +612,9 @@ An agent that you connect can open one paused moment of a recording in a browser
 
    Result: It is off by default. It shows only on a project that has the preview. From 8 November 2026, the setting shows a table, "What reaches the agent’s browser", for your masking settings. The full text is under **Read the full text**.
 
-2. When you connect the agent, select the box **Let this agent open recordings of this project in a browser it controls.** on the consent page.
+2. When you connect the agent, select the box **Open recordings** on the consent page.
 
-   Result: On a connection to all the projects of an organisation, the box reads "Let this agent open recordings in a browser it controls, on projects where Sequential has turned it on and an owner or admin allows it."
+   Result: The box has the line "Opens a paused moment of a recording in a browser it controls, on projects where Sequential has turned it on and an owner or admin allows it. Sequential’s name removal does not apply to what it sees." It is the same for one project and for all the projects of an organisation.
 
 3. The agent calls `open_replay`.
 
@@ -613,14 +623,14 @@ An agent that you connect can open one paused moment of a recording in a browser
 ### What an agent link shows and when it stops
 
 - One connection can get 20 links in 10 minutes. After that, `open_replay` answers `rate_limited` until the 10 minutes end.
-- It shows web recordings, and mobile app recordings in wireframe mode. It does not show recordings in screenshot mode (Flutter, Jetpack Compose, SwiftUI). For `open_replay`, a recording is ready about 7 minutes after the last activity of the visitor.
+- It shows web recordings, and mobile app recordings in wireframe mode. It does not show recordings in screenshot mode (Flutter, Jetpack Compose, React Native, SwiftUI). For `open_replay`, a recording is ready about 7 minutes after the last activity of the visitor.
 - When you turn Let agents open recordings off, every open link stops at once. A link also stops when someone saves the settings of the project.
 
 ### What reaches the agent's browser
 
 - The whole stored recording of the moments that it opens, as your masking settings stored it. This includes the DevTools data that the recording stored: errors, console entries and network requests. Sequential's name removal and text screening do not apply to it. The browser can run on the servers of your agent provider.
 - With **Balanced** masking, page text and attributes such as link addresses are stored in clear. Names and other text of the recorded page reach the browser, also text that is not on the screen. With **Strict** masking, page text shows as █ and images are not recorded. Custom masking can keep page text, typed values and attributes in clear.
-- Mobile app recordings are masked on the phone by the PostHog SDK settings of your app. Sequential's masking settings do not apply to them. With the defaults of the iOS and Android SDKs, text shows as * and images are not recorded, but on Android an image that is the background of a view is recorded. Android apps also record Logcat lines as console entries by default.
+- Mobile app recordings are masked on the phone by the PostHog SDK settings of your app. Sequential's masking settings do not apply to them. With the defaults of the iOS and Android SDKs, text shows as * and images are not recorded, but on Android an image that is the background of a view is recorded. A React Native app on Android records pictures of the screen: names and other text in them can be readable, also with the defaults. See [React Native](/docs/mobile#react-native). Android apps also record Logcat lines as console entries by default.
 - Sequential does not show a recording in screenshot mode, but its stored images can reach the browser before the page refuses them.
 - From 5 November 2026, in a web recording, the agent's browser loads images only from the https addresses in your project's **Allowed origins**, on a public name. Other images show as grey or empty boxes. With no address in **Allowed origins**, it loads no images.
 - The servers at those addresses see the requests from the agent's browser, as they see the requests from a visitor's browser.
@@ -638,7 +648,7 @@ Sequential builds the session lists from your analytics events. It groups them b
 - Analytics events with a session id. See [Install Sequential](/docs/install).
 - A recording under the same session id. See [Session replay (web)](/docs/session-replay).
 - A user id on the events of the session, from PostHog, Amplitude, Mixpanel, Pendo or the Sequential SDK on the page. Without one, Around this session says "An anonymous visitor: this session's events carry no id that links their visits, so there is no person to follow." See [Identify your users](/docs/identify-users).
-- Background judging on for your project, for Evidence. It is on by default. Owners and admins change it under Settings › Recording & data › Judging. Your Sequential server must also allow it.
+- Background judging on for your project, for Problems › Judged sessions. It is on by default. Owners and admins change it under Settings › Recording & data › Judging. Your Sequential server must also allow it.
 
 ### What can I use a replay for?
 
@@ -651,23 +661,24 @@ A chart shows that something changed. A replay shows what the person saw. Use it
 
 ### Where do sessions show?
 
-Sessions show in three places: Evidence, Workbench › Sessions and Ask.
+Sessions show in three places: Problems › Judged sessions, Analyse › Sessions and Ask.
 
 | Place | What it shows |
 |---|---|
-| Evidence | The sessions of the last 7 days that the judge read, in lanes, the worst first. See [Evidence: the sessions worth a look](/docs/watch) |
-| Workbench › Sessions | The sessions in your window that match your search, in the order that you choose. The default order is Latest activity first |
+| Problems › Judged sessions | The sessions of the last 7 days that the judge read, in lanes, the worst first. See [Problems › Judged sessions: the sessions worth a look](/docs/watch) |
+| Analyse › Sessions | The sessions in your window that match your search, in the order that you choose. The default order is Latest activity first |
 | Ask | Sessions that match a description you type, such as "tried to change their billing address and gave up". See [Ask: one line about sessions, funnels, retention or people](/docs/ask) |
 
-Old links. A link to `/sessions` opens Evidence. An older link with `mode=latest`, or one that narrows the list (a person, a heatmap's rage clicks or a row of a Dashboard tile), opens Workbench › Sessions. A link with `mode=watch` opens Workbench › Sessions with judged sessions only, most worth a look first. A link with `mode=ask` opens Ask.
+Old links. A link to `/sessions` opens Problems › Judged sessions. An older link with `mode=latest`, or one that narrows the list (a person, a heatmap's rage clicks or a row of a Dashboard tile), opens Analyse › Sessions. A link with `mode=watch` opens Analyse › Sessions with judged sessions only, most worth a look first. A link with `mode=ask` opens Problems › Judged sessions in its Ask mode.
 
 ### How else can I open a replay?
 
-- Evidence: click a card, or press Enter on it, to watch it in the peek at its moment. Click Open full, or press O, to open the session page at that moment.
+- Problems › Judged sessions: click a card, or press Enter on it, to watch it in the peek at its moment. Click Open full, or press O, to open the session page at that moment.
 - Ask: click a session card. See [Ask: one line about sessions, funnels, retention or people](/docs/ask).
+- A case page: from 23 November 2026, at New and when a fix did not hold, NOW shows a still of one sample session at the moment of the case. Click Replay at and a time to play the whole recording in the peek. The still draws no frame, object, video or audio of the recorded page. Their boxes keep their place, empty.
 - People: open a person, then click Watch their latest visit, or click one of their visits.
-- Workbench › Events: click a matching event to watch its session in the peek.
-- Workbench › Sessions: click Watch these to play the sessions of the list one after another.
+- Analyse › Events: click a matching event to watch its session in the peek.
+- Analyse › Sessions: click Watch these to play the sessions of the list one after another.
 - On the session page: Earlier and Later step to the same person's previous or next session. Press [ or ]. With only the Sequential SDK, the Earlier and Later buttons that step between a person's sessions are not available, even after `identify`.
 
 ### How do mobile replays differ?
@@ -682,16 +693,16 @@ See [Mobile apps (iOS, Android, React Native)](/docs/mobile).
 
 ### Which project does a link in an agent's answer open?
 
-Agent answers include links that open a project. In an agent's answer, the `replay_url` of a session, the `url` of a moment and the `app_url` of a session list all name the project that the agent reads. The link opens the correct project for you. You do not select it first. The `app_url` of `list_sessions` (`mode=latest`) opens Workbench › Sessions.
+Agent answers include links that open a project. In an agent's answer, the `replay_url` of a session, the `url` of a moment and the `app_url` of a session list all name the project that the agent reads. The link opens the correct project for you. You do not select it first. The `app_url` of `list_sessions` (`mode=latest`) opens Analyse › Sessions.
 
 ## Limits
 
-- 50 sessions a page: Workbench › Sessions and Evidence load 50 sessions at a time.
-- 2,000 events per replay: What they did lists the first 2,000 events of a session ([What they did and Info](#what-they-did-and-info)).
+- 50 sessions a page: Analyse › Sessions and Problems › Judged sessions load 50 sessions at a time.
+- 2,000 events per replay: Steps lists the first 2,000 events of a session ([Steps and Info](#what-they-did-and-info)).
 
 ## Next steps
 
-- [Evidence: the sessions worth a look](/docs/watch): the sessions that the judge picked for you.
+- [Problems › Judged sessions: the sessions worth a look](/docs/watch): the sessions that the judge picked for you.
 - [DevTools in replays](/docs/devtools): the console, network, errors and performance behind a replay.
 - [Recording settings](/docs/recording-settings): what Sequential records, masks and keeps.
 - [Reading verdicts](/docs/reading-verdicts): what the judge's reading says.

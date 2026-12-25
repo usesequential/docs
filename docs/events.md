@@ -6,8 +6,8 @@
 >
 > - Sequential never rewrites the event name that your SDK sent.
 > - Sequential gives each event one of ten classes when it arrives. There is nothing to set up.
-> - Filters, judgments and the session page's What they did list use the class.
-> - The What they did list hides System events until you turn on the All chip. Workbench › Events shows them.
+> - Filters, judgments and the session page's Steps tab use the class.
+> - The Steps tab hides System events until you turn on the All chip. Analyse › Events shows them.
 > - Rage clicks, dead clicks and errors depend on the SDK that sends them.
 
 ## What an event is
@@ -22,7 +22,7 @@ An event in a [session](/docs/sessions) can be a page view, a click or `checkout
 - The source: the SDK that sent the event.
 - The time.
 - The page URL and the referrer.
-- The operating system, browser, country and IP address.
+- The operating system, browser, country and IP address. From 7 January 2027, also the browser's user agent, the form factor, whether the page opened inside a social app, the width of the browser window as a range, and the main language of the page and of the browser.
 - The user and the session that the event belongs to.
 - The event properties.
 
@@ -42,7 +42,7 @@ Sequential gives every event exactly one class.
 | `custom` | The event name | Any name not recognised as one of the above. Usually these are your own events |
 | `system` | The event name | SDK housekeeping and telemetry, not something the user did |
 
-These lines show in the session page's What they did list and in Matching events rows on Workbench › Events, such as "Opened /pricing" or "Clicked “Start trial”".
+These lines show in the session page's Steps tab and in Matching events rows in Analyse › Events, such as "Opened /pricing" or "Clicked “Start trial”".
 
 - Sequential does not drop an event because of its name.
 - The set of classes is fixed. You cannot add, rename or remap classes.
@@ -87,19 +87,19 @@ Each SDK names the same action differently. The class gives these events one nam
 | Feature | How it uses the class |
 |---|---|
 | Event type filter | Filter with a class name, such as `rage_click`. See [Filters, date ranges and saved views](/docs/filters-and-saved-views). |
-| The session page | The What they did list shows the events of some classes, and each class has its own words. Its chips show or hide each kind of event. Each Error event is a red mark on the replay's timeline. See [Find and replay sessions](/docs/sessions-and-replay). |
+| The session page | The Steps tab shows the events of some classes, and each class has its own words. Its chips show or hide each kind of event. Each Error event is a red mark on the replay's timeline. See [Find and replay sessions](/docs/sessions-and-replay). |
 | Judgments | Sequential writes each line of the judge's session digest from the event's class. See [Judgments](/docs/judgments). |
 
 - For example, a page view is `$pageview` in PostHog, `[Amplitude] Page Viewed` in Amplitude and `load` in Pendo.
 - A filter on Event type with the value `rage_click` means the same thing for every SDK.
-- Workbench › Events, Sessions, Funnels, Flows, Retention and Accounts share these filter fields. On Workbench › Events and on the other Workbench views, the list of filter fields also has Event.
-- The What they did list on the session page opens with page views, clicks, mobile gestures, rage clicks, dead clicks, form submits, errors and custom events. The Identify chip adds Identify events. The All chip adds System events.
-- The What they did list groups events with the chips Pages, Clicks, Gestures, Forms, Custom, Identify and Frustration. Frustration holds rage clicks, dead clicks and errors.
+- Analyse › Events, Sessions, Funnels, Flows and Retention, and People › Accounts, share these filter fields. In Analyse › Events and on the other Analyse views, the list of filter fields also has Event.
+- The Steps tab on the session page opens with page views, clicks, mobile gestures, rage clicks, dead clicks, form submits, errors and custom events. The Identify chip adds Identify events. The All chip adds System events.
+- The Steps tab groups events with the chips Pages, Clicks, Gestures, Forms, Custom, Identify and Frustration. Frustration holds rage clicks, dead clicks and errors.
 - From 6 November 2026, Gestures shows only in a session with a mobile gesture. Each gesture reads as Swipe, Pan, Scroll, Pinch, Rotate or Long press, else Gesture. In the Event type menu of a filter, `gesture` reads "Swipe, pan, scroll … (mobile)".
 - On a Matching events row, a custom event or a System event shows its event name as your SDK sent it. Rows of the other classes show a short line, such as "Opened /pricing" or "Clicked “Start trial”".
 - In a Matching events row, Details shows the fields, the properties and the raw data of the event.
 
-See [Workbench › Events](/docs/events-explorer).
+See [Analyse › Events](/docs/events-explorer).
 
 ### How the judge reads events
 
@@ -107,7 +107,7 @@ See [Workbench › Events](/docs/events-explorer).
 - In the judge's digest, the line for a page view is the path. For a click, it is the element text. For an error, it is the message. For a custom event, it is the name and a few properties.
 - The judge answers the default Intent and Outcome questions from the session's events. A custom event gives the judge a named milestone. Without one, the judge has mostly page paths and click text.
 - The judge reads at most 255 events per session. When a session has more than 255 events, the judge leaves out mobile gestures first, then plain clicks, then custom events. It keeps errors, rage clicks and dead clicks longest.
-- From 14 October 2026, a page that the visitor reached with their own Back button or swipe reads "went back (u-turn)" with the page. From 3 November 2026, with the Sequential SDK, this is also so when the router of the page answers the Back. This needs a Sequential SDK that sends how the page was reached. It changes only the judgments made after that date.
+- From 14 October 2026, a page that the visitor reached with their own Back or Forward (a button or a swipe) reads "went back (u-turn)" with the page. From 3 November 2026, with the Sequential SDK, this is also so when the router of the page answers the Back. This needs a Sequential SDK that sends how the page was reached. It changes only the judgments made after that date.
 - From 17 October 2026, a Back that comes at most 300 ms after a click shows as a plain page. Sequential takes it as a Back button on your page, not the visitor's own Back.
 - From 18 October 2026, the first page of a session never reads "went back (u-turn)". A Back to that page came from outside the session: from another site, or from your site before the session started. A later Back in the same session still reads "went back (u-turn)". Older judgments do not change.
 
@@ -122,10 +122,10 @@ SDKs send many housekeeping events. Sequential gives SDK housekeeping events the
 
 ### Where System events show
 
-- In the What they did list, the All chip shows them. It carries a number, such as "All +12".
-- Workbench › Events includes System events: in the count, the chart, the breakdown and Matching events.
+- In the Steps tab, the All chip shows them. It carries a number, such as "All +12".
+- Analyse › Events includes System events: in the count, the chart, the breakdown and Matching events.
 - Examples of System events: page-leave and web-vitals events, feature-flag calls, profile updates such as `$set`, app backgrounding, and session start and end.
-- To list only System events, open Workbench › Events. Filter on Event type, with the operator "is" and the value `system`.
+- To list only System events, open Analyse › Events. Filter on Event type, with the operator "is" and the value `system`.
 
 ## Event, super and user properties
 
@@ -133,7 +133,7 @@ Events carry three kinds of properties: event properties, such as `plan` on `che
 
 | Kind | Describes | Comes from | Where you see it |
 |---|---|---|---|
-| Event properties | One event | The properties on a capture or track call, such as `plan` on `checkout_started` | The Event property filter, and Event property… in Break down by on Workbench › Events |
+| Event properties | One event | The properties on a capture or track call, such as `plan` on `checkout_started` | The Event property filter, and Event property… in Break down by, in Analyse › Events |
 | Super properties | Every later event from the page | `sequential.register()`. They arrive as event properties on each event | As event properties |
 | User properties | The user | Profile calls: Pendo visitor metadata, Amplitude `Identify` with `set`/`setOnce`, Smartlook `identify` properties and `smartlook('properties', …)` | What your app sent about them on a person's page, Their properties in the Info tab of a session page, and the Visitor property filter |
 
@@ -161,11 +161,11 @@ Sequential stores `pendo.track` properties as user properties, not event propert
 
 ## When an event does not show
 
-- System events: Sequential stores them, but the What they did list hides them. See [Hidden System events](#hidden-system-events).
+- System events: Sequential stores them, but the Steps tab hides them. See [Hidden System events](#hidden-system-events).
 - Errors from the Sequential SDK: it stores an Error event only for errors that you pass to `captureException`. Uncaught errors do not become events. If replay is on, the recording's [DevTools](/docs/devtools) still captures them. The setting Settings › Recording & data › What a recording carries › JavaScript errors is on by default.
 - Errors from other SDKs: Sequential turns off PostHog's exception autocapture. So by default, only errors that you send with `posthog.captureException` arrive. Mixpanel, Amplitude and Pendo send no error events.
 - Rage and dead clicks: Sequential stores them only if the sending SDK detects them. PostHog's dead-click detection is off with Sequential, unless your `posthog.init` sets `capture_dead_clicks`. See [What each SDK supports](/docs/support-matrix).
-- Reserved names: if your custom event uses a name that the sending SDK keeps for itself, the event gets the class of that name. For example, through Amplitude, `session_start` is System, so the What they did list hides it.
+- Reserved names: if your custom event uses a name that the sending SDK keeps for itself, the event gets the class of that name. For example, through Amplitude, `session_start` is System, so the Steps tab hides it.
 - Names that start with `$`: with the Sequential SDK, `capture()` throws on any event name that starts with `$`.
 
 ### Rage clicks, dead clicks and name collisions per SDK
@@ -191,6 +191,6 @@ See [Send custom events](/docs/custom-events).
 
 - [How Sequential works](/docs/how-it-works): from event to judgment.
 - [User ids and identity](/docs/users-and-identity): who an event belongs to.
-- [Workbench › Events](/docs/events-explorer): count your events.
+- [Analyse › Events](/docs/events-explorer): count your events.
 - [DevTools in replays](/docs/devtools): uncaught errors in a recording.
 - [Glossary](/docs/glossary): the terms in these docs.

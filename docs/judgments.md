@@ -4,8 +4,8 @@
 
 > **Key facts**
 >
-> - The judge answers your project's questions about each session. [Evidence](/docs/watch) uses the answers to put the sessions that need a look first.
-> - The judge reads a text digest, never the recording or user id ([What the judge reads](#what-the-judge-reads)).
+> - The judge answers your project's questions about each session. [Problems › Judged sessions](/docs/watch) uses the answers to put the sessions that need a look first.
+> - The judge reads a text digest, never the recording or the user id field ([What the judge reads](#what-the-judge-reads)).
 > - Background judging is on by default for each project. Owners and admins turn it off or on under Settings › Recording & data › Judging.
 > - It judges an eligible session once, after 30 minutes with no new event. That judgment never changes.
 > - Unclear is an answer, not a "no". A missing signal does not prove that something did not happen.
@@ -60,11 +60,11 @@ The table shows what Sequential stores for each kind of question.
 | Signal | Hit an error | The probability of yes. A signal is a yes-or-no question. |
 | Moment | Where they struggled | The probability that it happened, and the event where it most likely happened. There is no moment if the judge rates it unlikely (under 40 %), or if no event gets at least 25 %. |
 
-The judge writes no prose. Sequential builds the sentences on Evidence and on the session page from these numbers and from the wording of your questions. For example: "Came to use a feature and moved through 6 pages. 2 requests failed, went in circles." See [Reading an AI verdict](/docs/reading-verdicts).
+The judge writes no prose. Sequential builds the sentences in Problems › Judged sessions and on the session page from these numbers and from the wording of your questions. For example: "Came to use a feature and moved through 6 pages. 2 requests failed, went in circles." See [Reading an AI verdict](/docs/reading-verdicts).
 
 ## What the judge reads
 
-The judge reads the digest, never the recording. Sequential never sends the user id to the judge. The judge reads only whether the person was identified or anonymous.
+The judge reads the digest, never the recording. Sequential never sends the user id field to the judge. In its place, the judge reads only whether the person was identified or anonymous. An id can still be in a digest when it is part of a page path, the text of an element, an error message or an event property.
 
 For each event, the judge reads:
 
@@ -80,7 +80,7 @@ Sequential reduces every web address in the digest to its path: it removes the h
 
 > **The property filter reads names, not values**
 >
-> If a property has an ordinary name, Sequential sends its value. Before it sends a value, Sequential scans it and replaces emails, card numbers, credentials, tokens and phone numbers in international format. The scan finds only these kinds. It does not find a name, a postal address or a phone number in national format. In full: [AI and third parties](/docs/ai-and-third-parties).
+> If a property has an ordinary name, Sequential sends its value. Before it sends a value, Sequential scans it and replaces emails in their usual form, card numbers, credentials, tokens and phone numbers in international format. The scan finds only these kinds. It does not find a name, a postal address or a phone number in national format. In full: [AI and third parties](/docs/ai-and-third-parties).
 
 ### Digest lines and session facts
 
@@ -91,7 +91,7 @@ Each line has the time of the event. For anything but a page, it also has the pa
 | Event | What the judge reads |
 |---|---|
 | Page view | The path, such as `/settings/billing`, or a mobile screen name. A screen with neither reads as "(unnamed screen)". |
-| Page that the person reached with their own Back | "went back (u-turn)" and the page. A Back right after a click is the page's own Back button, so it reads as a plain page. The first page of a session is never a u-turn. |
+| Page that the person reached with their own Back or Forward | "went back (u-turn)" and the page. A Back right after a click is the page's own Back button, so it reads as a plain page. The first page of a session is never a u-turn. |
 | Click, rage click, dead click | The text of the element, else its label, else its id, such as "Add card". Else "element". |
 | Form submit | The name of the form |
 | Error | The error message and type |
@@ -99,7 +99,7 @@ Each line has the time of the event. For anything but a page, it also has the pa
 | Identify | Only that the person was identified |
 | An event from your server ([Backend SDK](/docs/backend-sdk)) | Its name only. An error from your server reads as an error. |
 
-Sequential cuts each name, path, element text or error message to 60 characters.
+Sequential cuts the text of a clicked element to 128 characters, and each name, path or error message to 60 characters.
 
 Sequential reduces every web address in the digest to its path. It removes the host, the query string and the fragment. Sequential also scans every text for emails, credentials, card numbers, tokens and phone numbers in international format.
 
@@ -155,7 +155,7 @@ Sequential judges each session once in the background. So each answer stays tied
 |---|---|
 | Reword, add, remove or turn off a question | Only to sessions judged afterwards. On the session page, an earlier judgment says "The questions changed since; this reading is from the earlier version." |
 | Sequential moves to a newer version of the judge | Only to sessions judged afterwards. Earlier judgments keep their answers. From 9 November 2026, their session page shows no line about it. |
-| Change a weight | At once. The sessions in each lane of Evidence re-order. |
+| Change a weight | At once. The sessions in each lane of Problems › Judged sessions re-order. |
 | New events arrive after judging | Never. The judgment does not include them. |
 
 Nothing in the app changes a stored judgment. Some renames apply at once, because the judge does not read those names.
@@ -172,18 +172,18 @@ The judge does not read weights, question names, or the name of an answer that h
 
 ### The attention score
 
-Evidence puts judged sessions into lanes. In each lane, the session with the highest attention score comes first. [Evidence](/docs/watch) tells what each lane holds.
+Problems › Judged sessions puts the sessions that the judge read into lanes. In each lane, the session with the highest attention score comes first. [Problems › Judged sessions](/docs/watch) tells what each lane holds.
 
 To calculate the attention score:
 
 - Each weighted signal adds its weight times the probability of yes.
 - Each weighted scale adds its weight times the position of the session on the scale.
 
-The default questions weight Worth watching 0.45, Friction 0.25, Hit an error 0.15 and Product bug 0.15. Your weights are in the "Attention weight" field of each signal and scale, on the Questions page. Owners and admins change them.
+The default questions weight Worth watching 0.45, Friction 0.25, Hit an error 0.15 and Product bug 0.15. Your weights are in the "Attention weight" field of each signal and scale, in Settings › Judge › Questions. Owners and admins change them.
 
-Sequential calculates the score from the stored answers ("What Sequential stores") and your current questions each time Evidence loads. So a weight change never needs a new judgment.
+Sequential calculates the score from the stored answers ("What Sequential stores") and your current questions each time Problems › Judged sessions loads. So a weight change never needs a new judgment.
 
-The order follows your current questions at once. A removed or turned-off question stops counting for every session. An older judgment scores nothing on a question added after it, so it can come lower in its lane on Evidence.
+The order follows your current questions at once. A removed or turned-off question stops counting for every session. An older judgment scores nothing on a question added after it, so it can come lower in its lane in Problems › Judged sessions.
 
 ## When the judge cannot tell
 
@@ -197,7 +197,7 @@ Sequential gives each signal one of three states:
 | 40 % to 70 % | Unclear | From 9 November 2026, a reading on the session page, with Right and Wrong. From 60 %, also a "Maybe:" pill on the card. |
 | Under 40 % | Off | Nothing. |
 
-If the judge cannot tell what the person came to do, or how the session ended, Evidence puts the session in the lane "The judge was unsure". A session with a signal that is on never goes in that lane.
+If the judge cannot tell what the person came to do, or how the session ended, Problems › Judged sessions puts the session in the lane "The AI reading is unsure". A session with a signal that is on never goes in that lane.
 
 ## Get better judgments
 
@@ -211,7 +211,7 @@ The judge knows only what your events tell it.
 
 ## Check the judge
 
-1. Open a session from [Evidence](/docs/watch).
+1. Open a session from [Problems › Judged sessions](/docs/watch).
 
 2. Open its full page.
 
@@ -219,13 +219,13 @@ The judge knows only what your events tell it.
 
 Result: The line under the readings says, for example, "Saved: “Abandoned” was right." From 6 November 2026, it then says how often people agree with the judge on that question.
 
-From 6 November 2026, the readings have the heading "Was the judge right?", and the page says "Your answer measures the judge. It never changes this reading." A check does not judge the session again.
+From 6 November 2026, the readings have the heading "Was the AI reading right?", and the page says "Your answer measures the judge. It never changes this reading." A check does not judge the session again.
 
 Where else you can check a reading, the keys and each message: [Check the judge on a session](/docs/feedback-and-calibration#check-the-judge-on-a-session).
 
 ### What the session page shows
 
-The session page shows each reading of the judge under "The judge's reading":
+The session page shows each reading of the judge under "AI reading":
 
 | Reading | What it says |
 |---|---|
@@ -248,7 +248,7 @@ Next to each reading is a word for how sure the judge was. Hover over it to see 
 
 ## Limits
 
-- Background judging runs only if your Sequential server allows it. The server can keep it off for every project. Ask and Try on a session (on the Questions page) do not need the judging switch.
+- Background judging runs only if your Sequential server allows it. The server can keep it off for every project. Ask and Try on a session (in Settings › Judge › Questions) do not need the judging switch.
 - Background judging picks up only sessions whose last event is within the past 7 days. Turning it on does not judge older history.
 - Background judging has its own daily allowance per project. Ask and Try on a session each have their own allowance.
 - The judge reads at most 255 events ([How long sessions are trimmed](#how-long-sessions-are-trimmed)).
@@ -261,7 +261,7 @@ Next to each reading is a word for how sure the judge was. Hover over it to see 
 
 Sequential never judges a session with fewer than 3 events. System events do not count.
 
-Sequential tries again later when the judge cannot answer: a rate limit, a server error, a network error, or a problem with the account of the AI provider. From 18 November 2026, Sequential then waits before it judges more sessions of the project, and it marks no session as failed. A session fails for good only when the judge refuses the session itself: for example, the session is too large, or the same session fails 3 times. Evidence shows failed and too-short sessions in "Not judged".
+Sequential tries again later when the judge cannot answer: a rate limit, a server error, a network error, or a problem with the account of the AI provider. From 18 November 2026, Sequential then waits before it judges more sessions of the project, and it marks no session as failed. A session fails for good only when the judge refuses the session itself: for example, the session is too large, or the same session fails 3 times. Problems › Judged sessions shows failed and too-short sessions in "Not judged yet".
 
 ### What happens when the daily allowance runs out?
 
@@ -273,6 +273,6 @@ From 5 November 2026, Sequential does not try the waiting sessions again every h
 
 - [Reading a verdict](/docs/reading-verdicts): read one verdict.
 - [Questions: what the judge asks](/docs/rubric): change the questions and weights.
-- [Evidence: the sessions worth a look](/docs/watch): the judged sessions in lanes.
+- [Problems › Judged sessions: the sessions worth a look](/docs/watch): the judged sessions in lanes.
 - [Check the judge and read Calibration](/docs/feedback-and-calibration): checks and Calibration in full.
 - [AI and third parties](/docs/ai-and-third-parties): what the judge receives.

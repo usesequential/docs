@@ -63,6 +63,10 @@ You set up 2FA in the same way, but Sequential does not ask for a password. In p
 
 From 11 November 2026, on an account with no password, that sign-in must be your own proof: an email code, a passkey, or a verification link that you clicked in time. A sign-in with Google, GitHub, Microsoft or single sign-on does not count. This applies when you turn 2FA on or off, show the QR code again, make new backup codes, and confirm 2FA with your first code. So enter the first code within the 15 minutes. If it is too late, Sequential refuses the code: sign in again with an email code, and the same QR code still works until the set-up ends, 24 hours after it started.
 
+From 18 November 2026, the first code has more time. After you click **Turn on two-factor**, you can enter the first code on this device for 30 minutes, also when your sign-in is older than 15 minutes. On an account with no password, the section shows the time that is left, for example "Enter the first code from the app in the next 20 minutes." In the last minute, it says "Less than 1 minute is left." After the 30 minutes, Sequential refuses the code, and the section says "Your sign-in is too old to finish the setup. Sign in again. Then enter the code from the Sequential entry that you added to your app."
+
+If you sign in again before you enter the first code, the section says "Finish the setup that you started". You do not have to scan a new QR code: enter the code that the Sequential entry in your app shows now, then click **Turn on two-factor**. If you click **Start again with a new setup key**, the Sequential entry in your app stops working. Remove it from the app, then add the new one.
+
 1. Go to **Settings › Security**.
 
 2. Under Two-factor, click **Turn on two-factor**.
@@ -71,7 +75,7 @@ From 11 November 2026, on an account with no password, that sign-in must be your
 
    **If you signed in on this device more than 15 minutes ago**
 
-   The section says "Sign in again, then try again: this needs a sign-in from the last 15 minutes." Click **Sign in again**. Sequential signs you out on this device only. Sign in again, for example with a new emailed code, and Sequential takes you back to Security. From 11 November 2026, an account with no password reads instead: "Sign in again with an email code, then try again. A sign-in through a provider or single sign-on does not count here." Its button is **Sign in with an email code**. It signs you out and opens the sign-in page with your address filled in. The sign-in page then says: "To make this change, sign in with an email code: use "Email me a code". A sign-in through a provider or single sign-on does not count."
+   The section says "Sign in again, then try again: this needs a sign-in from the last 15 minutes." Click **Sign in again**. Sequential signs you out on this device only. Sign in again, for example with a new emailed code, and Sequential takes you back to Security. From 11 November 2026, an account with no password reads instead: "Sign in again with an email code, then try again. A sign-in through a provider or single sign-on does not count here." Its button is **Sign in with an email code**. It signs you out and opens the sign-in page with your address filled in. The sign-in page then says: "To make this change, sign in with an email code: use "Email me a code". A sign-in through a provider or single sign-on does not count." From 18 November 2026, the section says "Your sign-in is too old to start the setup. Sign in again, then start the setup." Before you click **Turn on two-factor**, it shows the time that is left, for example "Finish the setup in the next 10 minutes. After that, Sequential asks you to sign in again."
 
 3. Scan the QR code, save your backup codes, and enter the code from your app, as in [Set up two-factor authentication](#set-up-two-factor-authentication).
 
@@ -82,6 +86,8 @@ On Security, the Password section says "You sign in with emailed codes, so this 
 From 8 November 2026, the section says "This account has no password: add one to sign in without waiting for a mail." A row "Needs" says "Without two-factor: a sign-in on this device in the last 15 minutes. With two-factor on: a code from your authenticator, a backup code or a passkey in the last 15 minutes." The old text is behind "Read the full text ▾".
 
 From 11 November 2026, without two-factor, that sign-in must be an email code, a passkey or a verification link that you clicked in time. A sign-in with Google, GitHub, Microsoft or single sign-on does not count. The same applies when you add a passkey.
+
+From 18 November 2026, while your organisation requires 2FA and your 2FA is not on, the Password section does not let you set a password. It says "You can set a password after two-factor is on." Turn on 2FA first.
 
 1. Enter a **New password** of at least 10 characters.
 
@@ -166,8 +172,9 @@ Who sees and changes it:
 - The requirement applies to this organisation only. Other organisations keep their own setting.
 - Make two-factor optional turns the requirement off, at once and with no check.
 - On Settings › Members, owners and admins see "Two-factor on" or "No two-factor" for each teammate. See [Roles and permissions](/docs/roles-and-permissions).
-- Members and viewers see whether the requirement is on, on Settings › Organisation, but they cannot change it.
-- From 8 November 2026, members and viewers also see the rows of the rule under Two-factor for everyone.
+- Members see whether the requirement is on, on Settings › Organisation, but they cannot change it.
+- From 22 November 2026, viewers do not see Settings › Organisation in the list of Settings sections. A viewer can still read the requirement there, but cannot change it: [see the organisation's two-factor rule](https://app.usesequential.com/settings/organization). A viewer who must turn on 2FA sees the notice "Two-factor is required" on Settings › Security, as every teammate does.
+- From 8 November 2026, members and viewers also see the rows of the rule under Two-factor for everyone, on the same page.
 - Sequential records each change to the requirement in the [Audit log](/docs/audit-log).
 - Sequential support can also turn the requirement on or off. See [Changes by Sequential support](/docs/audit-log#changes-by-sequential-support).
 
@@ -186,8 +193,8 @@ In the check, each line shows up to 3 names, then "and N more".
 | "Turn on two-factor for your own account first." | Settings › Organisation | Your own account has no 2FA, so Require two-factor… is disabled. | Set up 2FA on your own account. |
 | "<organisation> now requires two-factor." | Confirmation | The requirement is on. | — |
 | "Two-factor is optional in <organisation> again." | Confirmation | Make two-factor optional turned the requirement off. | — |
-| "Required for every member." | Settings › Organisation, for members and viewers | The requirement is on. | — |
-| "Not required. Each member chooses." | Settings › Organisation, for members and viewers | The requirement is off. | — |
+| "Required for every member." | Settings › Organisation, for members and viewers (viewers open it with the link under Who sees and changes it) | The requirement is on. | — |
+| "Not required. Each member chooses." | Settings › Organisation, for members and viewers (viewers open it with the link under Who sees and changes it) | The requirement is off. | — |
 | "Sequential support made two-factor required for every member" | Audit log | Sequential support turned the requirement on. | — |
 | "Sequential support made two-factor optional again" | Audit log | Sequential support turned the requirement off. | — |
 
@@ -313,7 +320,7 @@ A reset signs out every device where you were signed in. From 23 October 2026, t
 
 A password change or reset also ends every claude.ai connection that you made, in every project. If Sequential cannot end them, it does not change your password. Try again. See [Connect claude.ai](/docs/connect-claude-ai).
 
-From 23 October 2026, a password reset also revokes every project access token (`sq_pat_…`) that you created, in every project. The email after the reset says how many. Its button, Open Agents, opens Agents, where you make new tokens for each project. A token that a teammate created stays.
+From 23 October 2026, a password reset also revokes every project access token (`sq_pat_…`) that you created, in every project. The email after the reset says how many. Its button, Open Agents & tokens, opens Settings › Agents & tokens, where you make new tokens for each project. A token that a teammate created stays.
 
 If Sequential cannot revoke the tokens, it does not reset your password. Try again. A password change keeps your tokens: after the change, the Password section lists the tokens that still work, with Revoke…, and an email tells you how many you have. The Password section is between Two-factor and Where you are signed in.
 
@@ -442,7 +449,7 @@ Changes to your own account that appear in the [Audit log](/docs/audit-log) only
 
 Settings › Your profile shows your Name and your Email. Edit the name and click Save name. You can also open Security from Settings › Your profile › Signing out. The email has a Verified or Not verified badge. You cannot change the email: the line under it says "Your email cannot be changed here: Sequential does not support moving an account to another address."
 
-Under Theme and language, choose Follow the system, Light or Dark. Follow the system follows the appearance setting of your device. It is the default. Sequential remembers the choice on this browser only, so set it again in another browser.
+Under Theme and language, choose Dark or Light. From 24 November 2026, Sequential is dark until you choose Light, and the appearance setting of your device does not change it. If you chose Follow the system before, Sequential is now dark. You can also switch with Light or dark at the bottom of the sidebar, or with Switch to light theme in Search or jump to. Sequential remembers the choice on this browser only, so set it again in another browser.
 
 From 8 November 2026, the Name field says "Your name, as your team sees it". The line under it says "At most 100 characters." The longer old text is behind "Read the full text ▾".
 

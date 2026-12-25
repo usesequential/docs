@@ -7,8 +7,8 @@
 > - **Who can:** Anyone signed in to Sequential can send feedback and read their own: Owner, Admin, Member and Viewer.
 > - **Before you start:** You do not need an organisation or a project.
 > - **You get:** Replies in the app and by email. Each item's status, in Your threads.
-> - **Know this:** In the app, only you see your feedback. Other teammates do not see it.
-> - **Know this:** An agent can send feedback for you (consent box "Also: it sends feedback to Sequential"). By default, it must ask first.
+> - **Know this:** In the app, other teammates do not see your feedback.
+> - **Know this:** An agent can send feedback for you (consent box "Send feedback to Sequential"). By default, it must ask first.
 
 ## Send feedback
 
@@ -61,7 +61,7 @@ From 8 November 2026, two rows under the list say what goes with your text. "Goe
 | Line | What it holds |
 |---|---|
 | Project | The open project. Sequential keeps it only if you can open the project |
-| Screen | The name of the screen that you are on, for example "Evidence" or "Workbench › Funnels". It also sends the page pattern, such as `/cases/[n]`. Not the real address |
+| Screen | The name of the screen that you are on, for example "Problems › Judged sessions" or "Analyse › Funnels". It also sends the page pattern, such as `/cases/[n]`. Not the real address |
 | Case, Session, Person or Account | On the page of one case, session, person or account: its number or id |
 | Browser | The browser name and main version, and the system name only, for example "Safari 18 on macOS" |
 | Window size | The window size, for example "1440 × 900" |
@@ -112,7 +112,7 @@ A thread shows your text and Sent with it, closed at first: the lines that Seque
 
 ## Who can see it
 
-Your feedback goes to the Sequential team. In the app, only you see it. Other teammates do not see it.
+Your feedback goes to the Sequential team. In the app, other teammates do not see it.
 
 Sequential records sessions of its own app, but it does not record what you write or what Sequential answers. The feedback panel and Feedback to Sequential in Settings › Your profile are marked `data-sq-private`, which every masking preset masks.
 
@@ -122,7 +122,7 @@ A project access token (`sq_pat_…`) cannot send or read feedback.
 
 An agent can send feedback for you with the tool `send_feedback`. It needs a connection made by sign-in, from claude.ai or from Claude Code, with the scope `feedback:write`.
 
-The scope `feedback:write` comes from the box "Also: it sends feedback to Sequential" on the consent page. From 1 November 2026, the box is ticked at first, when your role allows it. While it is ticked, a second box shows under it: "Let it send feedback without asking". That box is off at first.
+The scope `feedback:write` comes from the box "Send feedback to Sequential" on the consent page. From 1 November 2026, the box is ticked at first, when your role allows it. From 22 November 2026, for a viewer, it starts unticked: the viewer ticks it to add it. While it is ticked, a second box shows under it: "Send without showing me first". That box is off at first.
 
 By default, the agent must show you the exact kind and text, and send only after you say yes. After each send, Sequential emails you.
 
@@ -132,11 +132,11 @@ The email never holds the text. It goes only to a verified address, while you be
 
 From 16 October 2026, an agent can send feedback for you with the tool `send_feedback`. It needs a connection made by sign-in, from claude.ai or, from 19 October 2026, from Claude Code, with the scope `feedback:write`.
 
-The help line of the box "Also: it sends feedback to Sequential" says "It sends a bug report or an idea to the Sequential team as you, after it shows you the text. This is a write." The help line of "Let it send feedback without asking" says "It then sends without showing you the text first. You get a mail for each one."
+The help line of the box "Send feedback to Sequential" says "Sends a bug report or an idea to the Sequential team, as you. It shows you the text first, unless you tick the box below." The help line of "Send without showing me first" says "Off by default. You get a mail for each one."
 
-The tool sends a bug, a feature request or an idea about Sequential, not about your own site. Each call sends one item. The text has at most 1,000 characters and no title. Before Sequential stores it, it removes names, emails and secrets.
+The tool sends a bug, a feature request or an idea about Sequential, not about your own site. Each call sends one item. The text has at most 1,000 characters and no title. Before Sequential stores it, it removes email addresses, the names that it recognises from your project’s data, and secrets in a form that it recognises, such as a long token. It can miss some, so check the text when the agent shows it to you.
 
-- The agent must show you the exact kind and text, and send only after you say yes, unless you ticked "Let it send feedback without asking".
+- The agent must show you the exact kind and text, and send only after you say yes, unless you ticked "Send without showing me first".
 - If no words are left after Sequential removes emails and secrets, Sequential refuses the text. From 14 November 2026, a name counts as a word: if the text is only a name that Sequential removes, Sequential stores `[person]`.
 - The item is yours: it shows in Your threads, with the project of the connection. The team replies to it as to any other item.
 - In the list and in the thread, an item from an agent shows "sent by" and a name, for example "sent by Claude". The name is Sequential's name for a known app, else the name that the agent's app gives itself, else "Unknown agent". Sequential does not check a name that the app gives itself. An item that you sent from the app shows no "sent by".

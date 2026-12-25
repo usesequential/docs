@@ -1,6 +1,6 @@
 # How Sequential works
 
-> Your SDK sends events. About 30 minutes after a session's last event, the judge reads it. Problems in the events open cases, and Sequential measures each fix.
+> Your SDK sends events. About 30 minutes after a session's last event, the judge reads it. Problems in the events open cases. When a release names a case, Sequential measures the fix.
 
 > **Key facts**
 >
@@ -73,7 +73,7 @@ The judge never watches the video. It reads a digest of your stored events.
 - The judge sees pages, clicks, form submits, errors, failed requests, rage and dead clicks, and your custom events. A custom event comes with a short summary of its properties.
 - The digest carries paths, not hosts. It cuts every web address in any text to its path.
 - The digest shortens labels.
-- The digest includes no user id and no email.
+- The digest has no user id field, and Sequential removes emails in their usual form from its text. An id can still be in a digest when it is part of a page path, the text of an element, an error message or an event property.
 - The digest drops a custom-event property when a whole part of its key is a personal-looking word, such as email, name or phone. See [AI and third parties](/docs/ai-and-third-parties).
 - From the recording, the judge takes only the error counts that the recording measured: JS errors, failed requests and console errors.
 - If the recording did not measure a count, the digest leaves it out. Sequential never sends a missing count as zero. See [DevTools in replays](/docs/devtools).
@@ -84,15 +84,15 @@ The judge never watches the video. It reads a digest of your stored events.
 | Where | What it shows | When |
 |---|---|---|
 | The app | Your events. | About 60 seconds after they arrive. |
-| [Evidence](/docs/watch) | The week's sessions, in the lanes Broke for the user, Struggled and Minor. | After the judge reads a session, usually 30–35 minutes after its last event. |
-| The session page | The judge's reading. Each reading has Right and Wrong. | Usually 30–35 minutes after the session's last event. |
+| [Problems › Judged sessions](/docs/watch) | The week's sessions, in the lanes Broke for the user, Struggled and Minor. | After the judge reads a session, usually 30–35 minutes after its last event. |
+| The session page | AI reading. Each reading has Right and Wrong. | Usually 30–35 minutes after the session's last event. |
 | [Cases](/docs/findings) | The problems found in the events. Each case has a stage, such as New or Measuring. | At the next check for problems, every 15 minutes by default. |
-| A case: Did the fix work? | Sessions that hit the problem before and after the release that names the case. | Every hour, after a release names the case. |
+| A case: the result, under the stage question | Sessions that hit the problem before and after the release that names the case. | Every hour, after a release names the case. |
 | [Questions](/docs/rubric) | What the judge asks, and Calibration: how often people agree with the judge. | When people answer Right or Wrong. |
 
 A judgment can come later, or not at all. See [Why a judgment is late, missing, incomplete or out of date](#exact-limit-behaviours).
 
-A Right or Wrong mark does not judge the session again. It measures the judge: the judge's reading asks "Was the judge right?". See [Feedback and calibration](/docs/feedback-and-calibration).
+A Right or Wrong mark does not judge the session again. It measures the judge: the judge's reading asks "Was the AI reading right?". See [Feedback and calibration](/docs/feedback-and-calibration).
 
 ### How a case opens
 
@@ -102,7 +102,8 @@ The judge does not open cases. Sequential checks the events for problems every 1
 |---|---|
 | From the first session: a JS error in your own code, or a failed request with a 5xx status or with no status, such as a network failure or a timeout | One session from any person. |
 | From repeats: dead clicks, rage clicks, dead ends and requests with a 4xx status | The same problem in at least 3 sessions from at least 2 people in the last 7 days. |
-| A dead end that people leave with Back | At least 6 sessions from at least 4 people, and at least "20%" of the sessions that visited the page. |
+| Rage clicks on something that is not a link, a button or an input, such as a picture | From 25 November 2026: at least 10 people, and at least 0.1 % of the sessions that visited the page, in the last 7 days. |
+| A dead end that people come back to through the browser’s history, not in a loop | At least 6 sessions from at least 4 people, and at least "20%" of the sessions that visited the page. |
 
 Never a case:
 
@@ -125,27 +126,29 @@ Each case moves along five steps: New, Handed off, Fix linked, Shipped, Measured
 | Fix linked | A fix is linked. It is not in a release yet. |
 | Shipped | A release claims to fix it. Measuring starts soon. |
 | Measuring | The fix shipped. Sequential is counting sessions before and after. |
-| Fixed | No new occurrence since the fix, with enough traffic to tell. |
+| Fixed | Measured as fixed: when Sequential measured it, the problem had not come back after the fix release, with enough traffic to tell. |
 | Improved | The rate fell since the fix, but not to zero. |
 | No change | The fix shipped. The rate did not change enough to tell. |
 | Worse | The rate rose since the fix. |
 | Regressed | It was fixed, or quiet since the fix, then it came back. |
-| Not measured | There is nothing to compare yet. |
+| Not measured | Sequential has no result for this fix. |
 | Quiet since the fix | From 4 November 2026, for a case from your server. No occurrence in the 28 days after the fix, but it happened too rarely before it to prove it fixed. Sequential keeps watching your server for it. |
 
-1. On the case, click **Copy brief for an agent**, or **Hand to an agent** when a webhook is set up ([Hand off a case](/docs/findings#hand-off-a-case)).
+1. On the case, click **Copy brief**, or **Hand to an agent** when a webhook is set up ([Hand off a case](/docs/findings#hand-off-a-case)).
 
    Result: The case moves to Handed off.
 
-2. Under **Fix**, paste the URL of the pull request, commit or issue. Click **Link**.
+2. Under **Fix**, click **Link a fix** if its form is not open.
 
-3. Name the case in the release that ships the fix. An owner or an admin can also click **The fix is live** on the case. Then Sequential measures it. See [Record that the fix is live](/docs/findings#record-that-the-fix-is-live).
+3. Paste the URL of the pull request, commit or issue. Click **Link**.
+
+4. Name the case in the release that ships the fix. An owner or an admin can also click **The fix is live** on the case. Then Sequential measures it. See [Record that the fix is live](/docs/findings#record-that-the-fix-is-live).
 
 - Sequential counts the sessions with an event on the case's page, and from 4 November 2026 also the sessions that hit the problem in that window. Of these, it counts the sessions that hit the problem.
 - The before window is up to 14 days before the release. Sequential counts it once and keeps it.
-- The after window is up to 28 days after the release.
-- A fixed case is watched for 30 days for a return. A case that is quiet since the fix is watched for as long as it is open.
-- "Did the fix work?" says how many sessions after the release it needs to decide. The counts and the percent before and after are in the case's How counted text, for example "Before 2.4.0: 41 of 1,203 (3.4%) sessions hit it." From 9 November 2026, when the summary at the top of the case page shows the before and after bars, the card says the stage in words, for example "The rate fell since the fix, but not to zero.", and does not repeat the bars.
+- The after window is up to 28 days after the release, as long as Sequential keeps the case.
+- A fixed case is watched for 30 days for a return while the case is open. When Sequential could not read all of those days, or changed how it counts the problem during them, the watch is incomplete. A case that is quiet since the fix is watched for as long as it is open.
+- The case page says how many sessions after the release it needs to decide. The counts and the percent before and after are in the case's How counted text, for example "Before 2.4.0: 41 of 1,203 (3.4%) sessions hit it." From 9 November 2026, when the summary at the top of the case page shows the before and after bars, the page says the stage in words, for example "The rate fell since the fix, but not to zero.", and does not repeat the bars. From 8 December 2026, the bars are under the chart of How often, as Before and After, each with its count of sessions.
 - If a count fails, Sequential keeps the previous result. A failed count never becomes 0.
 - A case from your server alone has no sessions. Sequential counts its occurrences per day instead.
 

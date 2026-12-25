@@ -42,7 +42,7 @@ Sequential accepts data from its own SDK and from several vendor SDKs you may al
 | Sequential SDK | Call `captureException` where you handle errors. | Errors. |
 | PostHog (web) or PostHog (mobile) | Capture `$exception` events yourself. On web, send them with `captureException`. | Errors. |
 | PostHog (mobile) | Make sure the project records message text. On iOS, also set `captureLogs` in the app. On Android, logcat is on by default. | Console logs. Flutter apps get none. |
-| PostHog (mobile) | On Android, add `PostHogOkHttpInterceptor` (see [Mobile apps](/docs/mobile)). On iOS, URLSession timing is on by default. | Network timing. Flutter apps get none. |
+| PostHog (mobile) | On Android, add `PostHogOkHttpInterceptor` (see [Mobile apps](/docs/mobile)). On iOS, URLSession timing is on by default. In Flutter, it needs `posthog_flutter` 6.5.0 and a network adapter or calls to `Posthog().captureNetworkRequest()`, and Sequential has not yet tested it. | Network timing. |
 | Amplitude | Leave batching (`useBatch`) off. | Custom events. |
 | A server-side SDK (posthog-node, mixpanel-python, Segment and similar) | Sequential rejects these as bots, by design. Use the [backend SDK for Node](/docs/backend-sdk) (`@usesequential/node`) with a server key instead. It has its own route. | Your server’s events and errors. |
 
@@ -102,7 +102,7 @@ What Sequential does with PostHog (mobile) traffic:
 | Groups / accounts | No | As on web: Sequential accepts group calls, but `$groups` stays an event property: no accounts. |
 | Errors | Partial | Manually captured `$exception` events only. |
 | Session replay | Yes | Sequential stores PostHog's mobile session replay (iOS, Android) as sent and plays it. iOS replay is tested with a real app on the iOS simulator. Android replay is tested with a real Jetpack Compose app on the Android emulator (posthog-android 3.72.3). Masking is set in the SDK on the device. React Native and Flutter are accepted but unverified. |
-| DevTools: errors, console, network, performance | Partial | No JavaScript errors or page performance. Console logs only when the project records message text and the app sets iOS `captureLogs` (Android logcat is on by default). Network timing: iOS URLSession by default, Android needs `PostHogOkHttpInterceptor`. Flutter: none. See [Mobile apps](/docs/mobile). |
+| DevTools: errors, console, network, performance | Partial | No JavaScript errors or page performance. Console logs only when the project records message text and the app sets iOS `captureLogs` (Android logcat is on by default). Network timing: iOS URLSession by default, Android needs `PostHogOkHttpInterceptor`. Flutter: no console logs, and network timing is not yet tested. See [Mobile apps](/docs/mobile). |
 | Feature flags, surveys, experiments | No | As on web: Sequential’s remote config turns flags, surveys and heatmaps off; `/flags` and `/decide` have no route. Flags evaluate as off. |
 | Server-side SDKs | No | Browser and PostHog mobile SDKs only. Sequential rejects server-side SDK user agents as bots (403). To send events from your own server, use Sequential’s backend SDK for Node. |
 

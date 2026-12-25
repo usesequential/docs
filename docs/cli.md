@@ -4,7 +4,7 @@
 
 > **In short**
 >
-> - The Sequential CLI is the command `sequential`, in the npm package `@usesequential/cli`. It needs Node.js 18 or later.
+> - The Sequential CLI is the command `sequential`, in the npm package `@usesequential/cli`. It needs Node.js 22.15 or later.
 > - It records changes and releases from a CI job or a script, and it calls the same tools as an agent connected to Sequential.
 > - It reads a project access token (`sq_pat_…`) from `SEQUENTIAL_TOKEN`. It never prints the token.
 > - Each exit code tells your script what to do next. The CLI never tries again on its own.
@@ -25,7 +25,7 @@ npx @usesequential/cli tools
 
 The CLI reads its token from `SEQUENTIAL_TOKEN`. It must be a project access token (`sq_pat_…`). An owner or admin of your organisation makes one in Sequential: open the project, then Settings › Agents & tokens › Make a token. A token works for one project.
 
-- For the commands below, use the preset "CLI and CI". It holds `changes:read`, `changes:write` and `releases:write`. See [Limits](/docs/limits) for all presets.
+- To record changes and releases, use the preset "CLI and CI". It holds `changes:read`, `changes:write` and `releases:write`. See [Limits](/docs/limits) for all presets.
 - Put the token in your CI's secrets. Do not put it in a command line.
 - The CLI never prints the token and never writes it to disk.
 - A server key (`sqs_…`) sends events. It cannot call tools: the CLI refuses it before it sends a request.
@@ -71,21 +71,23 @@ Sequential then compares the sessions before and after the release, for each cas
 1. **The previous release:** the newest earlier deployment in the same GitHub environment whose newest status is `success`. On a `push` event, it is the commit before the push. `--base <sha>` gives the commit yourself.
 2. **The commits** from the previous release to this one. GitHub lists at most 250.
 3. **The merged pull requests** of these commits, newest first, each one time, at most 50. They go to the release as its changes: the title, the link and the number.
-4. **The cases:** `Sequential-Finding: F-12` trailers in the commit messages, and "Fixes F-12" in the titles and the text of the pull requests. Fix, fixed, close, closes, closed, resolve, resolves and resolved work too, and so do lists such as "Fixes F-3, F-4 and F-5". The CLI sends them after the ids of `--finding`, each one time, at most 50.
+4. **The cases:** `Sequential-Finding: F-12` trailers in the commit messages, from 14 December 2026 also in the text of the pull requests, each at the start of a line, and "Fixes F-12" in the titles and the text of the pull requests. Fix, fixed, close, closes, closed, resolve, resolves and resolved work too, and so do lists such as "Fixes F-3, F-4 and F-5". The CLI sends them after the ids of `--finding`, each one time, at most 50.
 
 The job needs the read permissions `deployments`, `contents` and `pull-requests`. Without them, GitHub refuses the calls, and the release is recorded without changes and without case ids from GitHub.
 
 When a read from GitHub fails, the command prints one line and still records the release. For example, after a rollback the previous release is not an ancestor of this commit:
 
 ```text
-GitHub: could not compare bbbbbbb...aaaaaaa (HTTP 404); the release is recorded without changes or finding ids from GitHub.
+GitHub: could not compare bbbbbbb...aaaaaaa (HTTP 404); the release is recorded without changes or case ids from GitHub.
 ```
 
 When it succeeds, the last line says what it recorded:
 
 ```text
-Recorded release 3f2a… (2 findings: F-1, F-12; 1 change since bbbbbbb)
+Recorded release 3f2a… (2 cases: F-1, F-12; 1 change since bbbbbbb)
 ```
+
+Before version 0.2.0, these lines said "finding" where they say "case".
 
 `--dry-run` reads git and GitHub too, and prints what the command would send. It sends nothing to Sequential.
 
@@ -131,6 +133,37 @@ jobs:
 - Each value gets to the command as an environment variable, never inside the script.
 - Vercel names each GitHub environment `Production – <vercel project>`. With more than one Vercel project, each Sequential project has its own token: map each environment to the secret that holds its token. The [README of the CLI](https://github.com/usesequential/sequential-cli#vercel-git-integration-record-each-production-deployment) has that workflow.
 
+### Without npx: the GitHub Action
+
+If your workflow cannot run npx, for example in a monorepo whose package manager blocks it, use the GitHub Action `usesequential/release-action@v0`. It runs the `sequential-release` command of `@usesequential/release-cli` from its own files, with no npx and no install. Its inputs are the options of that command, such as `version`, `sha`, `released-at` and `github-changes`. Keep the same permissions: `github-changes` reads the deployments, the commits and the pull requests. For Vercel:
+
+```yaml
+# .github/workflows/sequential-release.yml
+name: Sequential release
+on: deployment_status
+
+permissions:
+  deployments: read     # find the previous successful deployment
+  contents: read        # compare the two commits
+  pull-requests: read   # the merged pull requests and their text
+
+jobs:
+  record:
+    # Only a successful production deployment.
+    if: github.event.deployment_status.state == 'success' && startsWith(github.event.deployment.environment, 'Production')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: usesequential/release-action@v0
+        with:
+          token: ${{ secrets.SEQUENTIAL_RELEASES_TOKEN }}
+          version: ${{ github.event.deployment.sha }}
+          sha: ${{ github.event.deployment.sha }}
+          released-at: ${{ github.event.deployment_status.created_at }}
+          github-changes: 'true'
+```
+
+Without `environment`, the release gets the environment of the project. Set `environment` only when the workflow records a release of another environment.
+
 ### GitHub Actions on a tag push
 
 ```yaml
@@ -171,6 +204,8 @@ Fixes web#F-12, app#F-3
 ## See and call the tools
 
 The CLI calls the same tools as an agent connected to Sequential, with the same rules. See [Agent tools](/docs/agent-tools).
+
+In the examples below, the preset "Read cases" covers `list_findings` and `get_session`, and the preset "CLI and CI" covers `record_change`.
 
 ```bash
 sequential tools                       # the tools this token can use

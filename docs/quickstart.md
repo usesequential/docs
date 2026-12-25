@@ -5,7 +5,7 @@
 > **In short**
 >
 > - Steps 1 to 3: create an organisation and a project, then install one source. Check on Settings › Setup that your source shows "receiving".
-> - Steps 4 to 8: identify your users, send custom events for key moments, check masking, open a replay, then look at Evidence.
+> - Steps 4 to 8: identify your users, send custom events for key moments, check masking, open a replay, then look at Problems › Judged sessions.
 > - Steps 9 and 10: tailor the questions and invite your team.
 > - Optional: connect your coding agent to Sequential.
 
@@ -15,7 +15,7 @@
 - Your app's code, or a developer with access to it.
 - A place where your change is live, and a normal browser to open it (steps 2 and 3).
 - A test sign-in to your app (step 4).
-- The owner or admin role for steps 6 and 9, and to make a token for an agent in onboarding. The person who creates the organisation is its owner. Every role can connect claude.ai, in onboarding and on Agents.
+- The owner or admin role for steps 6 and 9, and to make a token for an agent in onboarding. The person who creates the organisation is its owner. Every role can connect claude.ai, in onboarding and in Settings › Connected agents.
 - For step 10, every role can invite while Who may invite is set to "Every member, up to their own role". See [Invite teammates](/docs/sign-up-and-invitations#invite-teammates).
 
 ## 1. Create your organisation and project
@@ -38,11 +38,11 @@ Done when: the Install step shows your project's key.
 From 8 November 2026, when an owner or admin creates a project, the Project step asks "What kind of app is it? (optional)". The choices are "Fitness or health", "Shop", "Software (SaaS)", "Content or media" and "Something else".
 
 - For the first four kinds, the step shows 3 yes-or-no questions with a tick box each. It says "Tick the questions you also want the judge to ask." No box is ticked at first.
-- For "Something else", it says "Sequential starts with general starting questions. You can add your own later, on Questions."
-- The step always says: "If you tick a question, we save your questions now. Your project then keeps its own set, and it does not get our later changes to the starting questions. You can change any question later, on Questions."
-- Sequential adds the ticked questions to the starting questions right after it creates the project. The Install step then says, for example, "Added 2 questions. You can change them on Questions."
+- For "Something else", it says "Sequential starts with general starting questions. You can add your own later, in Settings › Judge › Questions."
+- The step always says: "If you tick a question, we save your questions now. Your project then keeps its own set, and it does not get our later changes to the starting questions. You can change any question later, in Settings › Judge › Questions."
+- Sequential adds the ticked questions to the starting questions right after it creates the project. The Install step then says, for example, "Added 2 questions. You can change them in Settings › Judge › Questions."
 - With no kind, "Something else" or no tick, Sequential saves no questions. The project gets the starting questions, as before.
-- If Sequential cannot save them, the Install step says "Your project is ready, but the questions you ticked were not saved." Click "Add them on Questions". Questions then shows them, not saved yet. Click Save to keep them. If they are already in the list, Questions says "These questions are already in your list."
+- If Sequential cannot save them, the Install step says "Your project is ready, but the questions you ticked were not saved." Click "Add them in Settings › Judge › Questions". Settings › Judge › Questions then shows them, not saved yet. Click Save to keep them. If they are already in the list, Settings › Judge › Questions says "These questions are already in your list."
 - Sequential does not save the kind of app that you picked.
 
 The starter questions:
@@ -107,19 +107,19 @@ Done when: the change is live somewhere you can open in a normal browser.
 
 ### Install step: tabs, keys and messages
 
-The Install step opens on the Ask your coding agent tab. The prompt tells the agent to add the Sequential tag to the `<head>` of every page.
+The Install step opens on the Ask your coding agent tab. The prompt tells the agent to add the Sequential tag to the `<head>` of every page. From 9 December 2026, the prompt also asks the agent to identify your signed-in users with your app's own user id, and to call reset at sign-out. See [4. Identify your users](#4-identify-your-users). From 10 December 2026, it also asks the agent to send an event for each of the 1 to 3 moments that mean success in your app. See [5. Send custom events for key moments](#5-send-custom-events-for-key-moments).
 
-On the Paste the snippet tab, each source of the project with a live ingest key has a tab. The order is Sequential, PostHog, Mixpanel, Amplitude, Pendo, Smartlook and Replay only. The Sequential tab has a third form, Google Tag Manager (Custom HTML tag), for a Custom HTML tag in Google Tag Manager. See [Configure without attributes](/docs/sequential#configure-without-attributes).
+On the Paste the snippet tab, each source of the project with a live ingest key has a tab, in the order Sequential, PostHog, Mixpanel, Amplitude, Pendo, Smartlook and Replay only. Then every project has the tab Your server (Backend SDK). The Sequential tab has a third form, Google Tag Manager (Custom HTML tag), for a Custom HTML tag in Google Tag Manager. See [Configure without attributes](/docs/sequential#configure-without-attributes).
 
 On the Paste the snippet tab, after you press Copy, the button reads Copied. Then open your app in a normal browser.
 
 On the tabs:
 
-- Each tab, except Pendo, also shows the Ingest key of its source.
+- Each tab, except Pendo and Your server (Backend SDK), also shows the Ingest key of its source. Your server (Backend SDK) says where owners and admins make a server key, and to keep it secret.
 - On Pendo, the step says "Your Pendo API key:" and "not registered yet" or "registered". An owner or admin can paste the `apiKey` from the Pendo snippet and press Register. See [Organisations, projects and keys](/docs/organisations-and-projects).
 - Under an SDK that does not record by itself, Session replay gives the recorder line and the Replay key. On Sequential, the step says "Session replay is included in this tag." Both need a live replay key.
 
-Under the tabs, the step says that the keys in these snippets only let your site or app send events to your project. They cannot read anything, so they are safe to ship in a page or an app. You can revoke them in Settings, under Ingest keys.
+Under every tab except Your server (Backend SDK), the step says that the keys in these snippets only let your site or app send events to your project. They cannot read anything, so they are safe to ship in a page or an app. You can revoke them in Settings, under Ingest keys.
 
 The step also says that web recordings mask all text and inputs by default, and that apps mask as their SDK code sets it.
 
@@ -129,18 +129,26 @@ Under that, one line says where the step stands. The step can also show a messag
 
 | Message | What it means | What to do |
 |---|---|---|
-| "Waiting for the first event. Open your site in a browser with the snippet in place." | Nothing arrived yet. | — |
-| "It works", with the source and the time of the first event, such as "The first event came from the Sequential tag, 2 minutes ago." | The first event arrived. | — |
+| "Waiting for an event from the Sequential tag. Open your site in a browser with the snippet in place." The line names the source of the tab you chose. For PostHog, Mixpanel, Amplitude and Smartlook it ends "Open your site or app with the snippet in place." | Nothing from that source shows yet. | — |
+| "Waiting for an event from your server (Backend SDK). Send one with the snippet in place." | On Your server (Backend SDK): nothing from your server shows yet. | — |
+| "Waiting for a recording. Open your site in a browser with the snippet in place." | On the Replay only tab: no new recording yet. | — |
+| "Requests with this project's key for … reached Sequential …. Events can take a minute to show." | Requests with the key arrived in the last 2 minutes, and no event from them is stored yet. | Wait a minute. |
+| "! Requests with this project's key for … reached Sequential …, and none of their events has been stored since you opened this step." | Requests arrive, but Sequential stores nothing from them. A line under it gives the refusal and its fix, or the likely causes. | Do what that line says. |
+| "Sequential stored an event from … It can take a minute to show in Sequential." | The event is stored and shows soon. | — |
+| "It works", then "Sequential stored an event from …", such as "Sequential stored an event from the Sequential tag 2 minutes ago." | An event from that source shows in Sequential. | — |
+| "It works", then "Sequential stored a recording, last active …" | On the Replay only tab: a recording is stored. | — |
 | "Sequential could not check for events just now. It tries again every few seconds." | — | — |
 | For example: "This project has no live key for the Sequential tag." | The project has no live key for the Sequential tag. The step says so in a line like this one. | An owner or admin presses Create a key. |
 | "Only owners and admins make keys. Ask one of them." | Other roles see this line when the project has no live key for the Sequential tag. | — |
 | "Sequential could not load this project's keys." | The keys cannot load after a reload. | Press Try again. |
 
-The step checks every 5 seconds, only while the tab is visible, for 30 minutes. After that, the setup checklist on the Brief can check. See [The first run on the Brief](#the-first-run-on-the-brief).
+The step counts from when you opened it, and checks every 5 seconds, only while the tab is visible, for 30 minutes. After that, the line ends with "Stopped checking after 30 minutes." (or says "Sequential could not check for events, and stopped checking after 30 minutes."), and Check again checks for another 30 minutes. The setup checklist on the Brief can check too. See [The first run on the Brief](#the-first-run-on-the-brief).
 
 Until the step says It works, the button at the bottom is Skip for now, with "Whatever you skip waits on the Brief." After that, the button is Continue. Both open the Agent step. See [Connect your agent](#connect-your-agent).
 
 ### Install with a coding agent, and what starts the recorder
+
+From 26 November 2026, Settings › Setup first asks "How do you add the Sequential tag to your site?". "In my site’s code" puts Install first. "With Google Tag Manager" puts Install first, with the Google Tag Manager form of the Sequential tab open. "With my AI agent" keeps Install with your AI agent first, and so does the page before you answer. Setup does not keep the answer: it asks again on your next visit.
 
 1. On **Settings › Setup**, under Install with your AI agent, press **Copy prompt**. The prompt includes your keys.
 2. Paste it into your coding agent.
@@ -157,7 +165,7 @@ If the person has no Sequential key yet, create a trial for them. Do not leave a
 
 With Settings › Setup open, visit your site in a normal browser. Sequential rejects automated browsers as bots. For a mobile app, see [Mobile apps](/docs/mobile).
 
-Or, in onboarding, wait on the Install step. It says "It works" when the first event arrives.
+Or, in onboarding, wait on the Install step. It says "It works" once an event from the source you chose shows in Sequential, or on the Replay only tab, once Sequential stores a recording.
 
 The Sources card checks for 5 minutes. To keep checking, reload the page. Session replay can take up to about 7 minutes to show "receiving" on the Sources card.
 
@@ -177,15 +185,25 @@ Done when: your source reads "receiving" on the Sources card. If you are stuck, 
 
 While setup is not done, the Brief shows a setup checklist at the top. It has three steps: Send your sessions, Connect your agent and Give it a morning. Each step has one line that says where it stands.
 
+From 26 November 2026, an owner, admin or member sees the question "How will you use Sequential?" above the setup checklist, until they answer it in this browser for this project. A viewer is not asked.
+
+"By hand" finishes onboarding on the Brief. The Brief then shows the checklist "Finish setting up" at the top, with four steps: Send your sessions, Watch 3 recordings, Open a heatmap and Build a funnel. It shows, for example, "2 of 4 done". "With my AI agent" keeps the setup checklist as it is.
+
+Each checklist has a line under it to switch to the other: "Using an agent after all? Show the agent steps." and "Doing it by hand after all? Show the by-hand steps."
+
+Watch 3 recordings is done when you open 3 different sessions that have a recording, in this browser. Open a heatmap is done when you open a heatmap in this browser. Build a funnel is done when the project has a saved funnel. Send your sessions is done as in the setup checklist.
+
+Hide removes the by-hand checklist of this project in this browser, and it also stops when all four steps are done. Your answer, the steps that this browser marks and Hide are kept in this browser only.
+
 Click a step to open it. Only one step is open at a time. When Sequential knows the state of all three steps, the checklist shows, for example, "1 of 3 done".
 
 On a first run, the checklist has the title "Set up <project>". A first run is a project that has never received an event or a recording, and has no data for your dashboard. Under the checklist, a card says "<project> is ready. Nothing has arrived yet." The card says what appears, and when:
 
 - About a minute after a visit starts: events and recordings, once the Sequential tag is on your site.
 - About 35 minutes after a visit ends: the judge's verdict on that session. A session is judged once it has been quiet for 30 minutes.
-- Every 15 minutes: cases. A JavaScript error in your own code, or a request that fails with a server error or a network failure, opens one from its first session. Other problems need 3 sessions from 2 people.
+- Every 15 minutes: cases, once your site or app sends events. An error in your own code, or a request that fails with a server error (5xx) or a network failure, opens one from its first session. Most other problems need at least 3 sessions from 2 people. When detection is paused for the project, this line says "Paused".
 
-Under the card, "What a judged session looks like" shows a sample verdict, with "Sample · not your data". It is from a fictional shop. It goes when your first event arrives.
+Under the card, "What a judged session looks like" shows a sample verdict, with "Sample · not your data". It is from a fictional shop. The card and the sample go when your first event or recording arrives.
 
 After a first run, the checklist has the title "Finish setting up". It shows only while a step is not done. For an owner or admin, it shows while no live token of the project has made a call, or when this browser showed the first-run checklist. For a member or viewer, it shows only when your dashboard has no data and this browser showed the first-run checklist.
 
@@ -203,7 +221,7 @@ The line of Send your sessions:
 | "Waiting for the first event · Stopped checking after 5 minutes." | The step stopped checking. | Press Check again. |
 | For example: "Requests with your key reached Sequential 1 minute ago. Events can take a minute to show." | Requests with your key arrived, but no event is stored yet. The line says when. | — |
 | The line ends "but no events are stored." | After 2 minutes, or at once when Sequential refused requests that day. | The step gives a possible cause and Check your install. |
-| "Events are arriving." | The first event arrived while the Brief is open. | Press Open the dashboard to load your dashboard. |
+| "Events are arriving." | The first event arrived while the Brief is open. | Press Continue. The step is marked done, and the checklist moves on. Before 15 December 2026, the button read Open the dashboard; it did the same. |
 | "Last event" and a time | Later. The step lists each source with its last event. | — |
 | "Couldn’t check for events right now." | Sequential cannot check. | Press Try again. |
 
@@ -211,7 +229,7 @@ Connect your agent:
 
 - For an owner or admin, the step holds the Agent step of onboarding, with Check again. See [Connect your agent](#connect-your-agent).
 - The line says, for example, "Not connected" or "Connected · <token name> · last call 2 hours ago". A token counts when it works, has made a call, is not a trial's token, and can read more than the timeline.
-- Members and viewers see "An agent is connected", or "No agent connected yet · you can connect claude.ai or ChatGPT yourself under Agents."
+- Members and viewers see "An agent is connected", or "No agent connected yet · you can connect claude.ai or ChatGPT yourself under Settings › Connected agents."
 
 Give it a morning:
 
@@ -238,7 +256,7 @@ Done when: after a test sign-in, People lists you. The line under your name show
 
 > **Some pages do not join earlier events yet**
 >
-> With the Sequential SDK, PostHog or Mixpanel, People, each person's page, funnels, flows, retention and Workbench › Events count the events sent before identify under the value you passed. This can take up to 5 minutes. The Brief counts people the same way. With a vendor SDK, People also lists the anonymous id as a separate user.
+> With the Sequential SDK, PostHog or Mixpanel, People, each person's page, funnels, flows, retention and Analyse › Events count the events sent before identify under the value you passed. This can take up to about 6 minutes from when Sequential accepts the identify. With a vendor SDK, People also lists the anonymous id as a separate user.
 
 ### Which value to pass
 
@@ -246,17 +264,17 @@ A user id, an email or an account key all work. Sequential uses the value exactl
 
 Until you identify a visitor, their events carry an anonymous id for each browser. Sequential stores the events sent before identify under the anonymous id.
 
-With a vendor SDK, People also lists the anonymous id from before your test sign-in. With the Sequential SDK, PostHog or Mixpanel, it lists that id only until the link to your value shows, up to 5 minutes later.
+With a vendor SDK, People also lists the anonymous id from before your test sign-in. With the Sequential SDK, PostHog or Mixpanel, it lists that id only until the link to your value shows, up to about 6 minutes after Sequential accepts the identify.
 
 ## 5. Send custom events for key moments
 
-Send one event for each business moment, such as starting checkout. Give it a stable name, such as `checkout_started`. Put the details in properties.
+Send one event for each business moment, such as a purchase. Give it a stable name, such as `purchase_completed`. Put the details in properties, such as the amount as a number and the currency: `sequential.capture('purchase_completed', { value: 49, currency: 'EUR' })`.
 
 A filter can test a property too, but separate names keep each moment easy to find and count. So give moments that you count separately different names.
 
 With the Sequential SDK, call `sequential.capture(name, props)`. Names that start with `$` are reserved. `capture()` throws an error on them.
 
-Done when: your event shows on Workbench › Events when you add a filter on the field Event with its name. See [Send custom events](/docs/custom-events).
+Done when: your event shows in Analyse › Events when you add a filter on the field Event with its name. See [Send custom events](/docs/custom-events).
 
 ### Event names and where events are used
 
@@ -304,16 +322,16 @@ Changes apply from the next page load. They never apply to earlier recordings.
 
 ## 7. Open a replay
 
-1. Click **Evidence** in the rail.
+1. In the rail, click **Problems**. Then click the **Judged sessions** tab.
 2. Click a session card. The session opens in the peek, with the player.
 
 A recording can take up to about 6 minutes after its last upload to become playable. If you cannot play the session now, the card says why in place of the moment.
 
-Done when: the recording plays, and What they did under it lists your events. See [Find and replay sessions](/docs/sessions-and-replay).
+Done when: the recording plays, and Steps under it lists your events. See [Find and replay sessions](/docs/sessions-and-replay).
 
 ### When a recording is missing or shows no events
 
-The card on Evidence can say:
+The card in Problems › Judged sessions can say:
 
 | Message | What it means | What to do |
 |---|---|---|
@@ -321,25 +339,25 @@ The card on Evidence can say:
 | "Recording not ready yet" | — | — |
 | "No recording" | — | — |
 
-Sequential builds the Evidence list from analytics events. So a recording appears only if the same session also sent events.
+Sequential builds the list in Problems › Judged sessions from analytics events. So a recording appears only if the same session also sent events.
 
 If the recording shows no events, the recording and the events had different session ids. See [Troubleshooting](/docs/troubleshooting).
 
-## 8. Look at Evidence
+## 8. Look at Problems › Judged sessions
 
-Evidence shows the sessions of the last 7 days in lanes, the worst first. Judging starts about 30 minutes after the session's last event. The judge judges a session with at least 3 meaningful events.
+Problems › Judged sessions shows the sessions of the last 7 days in lanes, the worst first. Judging starts about 30 minutes after the session's last event. The judge judges a session with at least 3 meaningful events.
 
-Done when: you see judged sessions in the lanes. See [Evidence](/docs/watch) and [Reading a verdict](/docs/reading-verdicts).
+Done when: you see judged sessions in the lanes. See [Problems › Judged sessions](/docs/watch) and [Reading a verdict](/docs/reading-verdicts).
 
-### If Evidence shows a message
+### If Problems › Judged sessions shows a message
 
 | Message | What it means | What to do |
 |---|---|---|
-| "Nothing the judge could read in the 7 calendar days to today." | Every session was too short, is waiting to be read, or the judge could not read it. | — |
+| "Nothing the AI could read in the 7 calendar days to today." | Every session was too short, is waiting to be read, or the judge could not read it. | — |
 | "No session in the 7 calendar days to today." | Sequential received no session in these days. | — |
 | "Judging is off for this project, so new sessions are not judged." | Background judging is switched off for this project. This line is under the title. | An owner or admin turns it on with Judge new sessions automatically, under Settings › Recording & data › Judging. |
 
-If background judging is off, new sessions show in Not judged. See [Evidence](/docs/watch).
+If background judging is off, new sessions show in Not judged yet. See [Problems › Judged sessions](/docs/watch).
 
 ### When a session is judged, and what a card shows
 
@@ -353,7 +371,7 @@ Each card has a short verdict. It also shows the moment to watch, for example "S
 
 The questions are what the judge asks about each judged session.
 
-1. In the rail, select **Questions**.
+1. In the rail, select **Settings**. Under Judge, select **Questions**.
 2. Click **Edit questions**, then **Add a signal**.
 3. Under Try on a session, pick a recent session and click **Try it**.
 4. Click **Save**.
@@ -435,9 +453,9 @@ Sequential first checks that the claude.ai sign-in is on. Until the check answer
 - When the sign-in is on, the tabs are claude.ai, ChatGPT, Claude Code and Other MCP clients. claude.ai is open at first.
 - Otherwise, the tabs are Claude Code and Other MCP clients, and Claude Code is open at first. The step then says "claude.ai and ChatGPT: Not available yet.", or "Couldn’t check whether claude.ai and ChatGPT are available" with Retry.
 
-claude.ai and ChatGPT connect with a sign-in to Sequential, not with a token. Each has its own tab in onboarding and on Agents, while the sign-in is on. See [Connect claude.ai](/docs/connect-claude-ai) and [Connect ChatGPT](/docs/connect-chatgpt).
+claude.ai and ChatGPT connect with a sign-in to Sequential, not with a token. Each has its own tab in onboarding and in Settings › Connected agents, while the sign-in is on. See [Connect claude.ai](/docs/connect-claude-ai) and [Connect ChatGPT](/docs/connect-chatgpt).
 
-The same messages show on Agents:
+The same messages show in Settings › Connected agents:
 
 | Message | What it means | What to do |
 |---|---|---|
@@ -462,7 +480,7 @@ It has the scopes `sessions:explore`, `ask:use`, `findings:read`, `findings:veri
 
 The token includes `analytics:read`, so your agent can use the analytics tools. See [Analytics from an agent](/docs/limits#analytics-from-an-agent).
 
-It is the same token that Agents makes. One token serves the step and Agents until you reload the page. After it makes a new token, Sequential revokes your earlier "Coding agent (onboarding)" tokens that were never used. It never revokes the token of the Settings › Setup prompt.
+It is the same token that Settings › Connected agents makes. One token serves the step and Agents until you reload the page. After it makes a new token, Sequential revokes your earlier "Coding agent (onboarding)" tokens that were never used. It never revokes the token of the Settings › Setup prompt.
 
 If Sequential cannot make the token, the step says why and shows Create token. Press it to try again. Other messages:
 
@@ -471,9 +489,9 @@ If Sequential cannot make the token, the step says why and shows Create token. P
 | "To create a token for your agent, enter a code from your authenticator app, or one of your backup codes." | Your second factor is needed. The step asks for the code in place. | Enter the code. Then Sequential makes the token. |
 | "Sign in again (this signs you out on this device), then come back here for your token." | You must sign in again. | Press Sign in again. After the sign-in, Sequential opens this step again. |
 | "The token is shown masked and goes only to your clipboard when you copy. It is not shown again, so copy it now." | In onboarding: Sequential shows the token only once. | — |
-| "The token in these snippets is shown once. Copy yours now, and treat it like a password." | On Agents: Sequential shows the token only once. | — |
+| "The token in these snippets is shown once. Copy yours now, and treat it like a password." | In Settings › Connected agents: Sequential shows the token only once. | — |
 
-Later, open Agents in the rail. Connect an agent has a tab for each agent: claude.ai while its sign-in is on, then Claude Code, Cursor, Codex, Claude Desktop, Other MCP clients and Read-only endpoint (no write tools).
+Later, open Settings › Connected agents. Connect an agent has a tab for each agent: claude.ai while its sign-in is on, then Claude Code, Cursor, Codex, Claude Desktop, Other MCP clients and Read-only endpoint (no write tools).
 
 For an owner or admin, Sequential makes the token itself when you open a tab that uses one. The token is named "Coding agent (onboarding)". It has the same scopes, and it expires in 90 days.
 
@@ -483,16 +501,16 @@ For an owner or admin, Sequential makes the token itself when you open a tab tha
 ### Checking the connection, skipping, and other ways to connect
 
 - Check the connection checks one time if the token was used. A request that Sequential accepts with the token counts as a use. On `/mcp`, the first connection already counts. If there is no use yet, the step says "No call with this token yet. Run the setup, ask your agent a question, then check again."
-- The step has one button to leave. Until your agent uses the new token, the button is Skip for now. Next to it, the step says "You can connect an agent later, under Agents." After that, the button is Go to the Brief. Both open the Brief. Neither creates a token. A token that the step made stays. Revoke it on Agents if you do not use it.
+- The step has one button to leave. Until your agent uses the new token, the button is Skip for now. Next to it, the step says "You can connect an agent later, under Settings › Connected agents." After that, the button is Go to the Brief. Both open the Brief. Neither creates a token. A token that the step made stays. Revoke it in Settings › Connected agents if you do not use it.
 - On Claude Code and Other MCP clients, members and viewers see that only owners and admins make tokens. For example: "Other MCP clients connect with a project token, and only owners and admins make tokens. Ask one of them." When the step has a claude.ai tab, the line ends "Ask one of them, or connect claude.ai or ChatGPT, which work for every role."
 - On Settings › Setup, Add an agent access token to this prompt is in the bar of the Install with your AI agent card, next to Copy prompt. It creates a token with the first six scopes above and adds a section to the prompt: "Connect the Sequential MCP server (optional)". The section has the Claude Code command with the token. It tells any other agent to add the same URL and `Authorization` header to its user-level MCP config. Then it tells the agent to confirm the connection with one call to `list_sessions`. If the Sequential tools load only in a new session, the agent tells you to restart it and makes the call then. The card then says "The token in this prompt is shown once. Copy the prompt now, and treat it like a password." and "The token expires in 90 days." If you reload or leave the page, the prompt no longer has the token.
-- From 8 November 2026, rows show on the card once the prompt has the token. "Reads" says "This project’s cases, sessions and verdicts, whether a fix worked, and its event analytics". "Asks" says "Which sessions match a description, checked by the judge. It can spend the project’s daily agent budget." "Changes" says "Getting a fix brief marks the case as handed off." "Expires" says "In 90 days". "Shown" says "On this page only, until you reload or leave it. The copied prompt holds it and tells your agent to add it to its MCP config." "Stored" says "By Sequential: only a hash of it and its last four characters, never the token". "Revoke" says, for example, "In Settings › Agents & tokens: “Setup prompt on 8 Nov 2026”". Under the rows, the line "The token in this prompt is shown once. Copy the prompt now, and treat it like a password." always shows. The two old lines are behind "Read the full text ▾".
+- From 8 November 2026, rows show on the card once the prompt has the token. "Reads" says "This project’s cases, sessions and verdicts, whether a fix worked, and its event analytics". "Asks" says "Which sessions match a description, checked by the judge. It can spend the project’s daily agent budget." "Changes" says "Nothing." "Expires" says "In 90 days". "Shown" says "On this page only, until you reload or leave it. The copied prompt holds it and tells your agent to add it to its MCP config." "Stored" says "By Sequential: only a hash of it and its last four characters, never the token". "Revoke" says, for example, "In Settings › Agents & tokens: “Setup prompt on 8 Nov 2026”". Under the rows, the line "The token in this prompt is shown once. Copy the prompt now, and treat it like a password." always shows. The two old lines are behind "Read the full text ▾".
 - The Brief shows a setup checklist while setup is not done. Its steps Send your sessions and Connect your agent hold the same Install and Agent steps. See [The first run on the Brief](#the-first-run-on-the-brief).
 - For the tools that an agent gets, see [Agent tools](/docs/agent-tools). For the scopes and limits, see [Limits](/docs/limits#programmatic-access).
 
 ## Limits
 
-- A recording appears on Evidence only if the same session also sent analytics events.
+- A recording appears in Problems › Judged sessions only if the same session also sent analytics events.
 - The judge judges a session with at least 3 meaningful events. System events do not count. Judging starts about 30 minutes after the session's last event.
 - Sequential picks up only sessions from the last 7 days for judging.
 - On busy days, sessions can wait for the project's daily allowance.

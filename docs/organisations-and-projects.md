@@ -406,18 +406,21 @@ Archived projects:
 
 ### Settings sections and who sees them
 
-Settings, in the left rail, opens the settings of the project that you are looking at. The sections are in three groups: This project, Organisation and You.
+Settings, in the left rail, opens an overview of the project that you are looking at: one card for each area. Most cards show the area's state in one line, for example "Last event 5 minutes ago" or "No live ingest key". A card that needs you says "Needs you". Click a card to open its section. The list at the side has five groups: This project, Judge, Agents, Organisation and You. Judge holds Questions and Case rules. When product context is on for the organisation, it also holds Product context. Agents holds Connected agents and Agents & tokens.
 
 | Section | What it is for | Who sees it |
 |---|---|---|
+| Overview | One card for each area. Most cards show its state in one line. Click a card to open it. | Everyone |
 | Project | The project's name, environment, organisation and your role. Then four lines: Data, Keys, Agent and Refused (see The Project section). Then Where hand-offs go, the webhook for hand-offs. | Everyone. Where hand-offs go: owners and admins. |
 | Setup | Whether each source is receiving. The install snippet and Install with your AI agent. | Everyone. Snippet and Install with your AI agent: members, admins and owners. |
 | Recording & data | The project (the name, slug and environment, with Save; archive; delete), What applies, the [recording settings](/docs/recording-settings), Who may send data, the switch Judge new sessions automatically, and Recent changes, the project's last 10 audit entries as sentences. | Everyone. Changing them, and Recent changes: owners and admins. |
 | Keys | Every ingest key, with copy, rotate and revoke, the Pendo API key and the Server keys | Members, admins and owners |
+| Case rules | The [mute rules](/docs/findings): which cases they move to the Muted tab. | Everyone. Adding or removing a rule: owners, admins and members |
+| Product context | What your product does and what you intend, for the judge. Only when product context is on for the organisation. See [Product context](/docs/product-context). | Everyone. Changing it: owners and admins. Proposing: members |
 | Agents & tokens | How to connect an agent, your own connections, and the project access tokens (`sq_pat_…`) for agents and CI jobs | Everyone. Every token of the project: owners and admins |
 | Data out | Export a date range and Warehouse export. See [Export your data](/docs/export-your-data) | Everyone. Starting an export: owners and admins |
 
-The [questions](/docs/rubric) and Calibration are on the Questions page, in the left rail. [Changes](/docs/changes) has its own page in the left rail too. An old project settings address opens the matching place. For example, the old Insights address opens the Questions page.
+The [questions](/docs/rubric) and Calibration are in Settings › Judge › Questions. [Changes](/docs/changes) has its own page in the left rail too. An old project settings address opens the matching place. For example, the old Insights address opens Settings › Judge › Questions.
 
 On Setup, Sequential and Session replay always show whether they are receiving. Another source shows only after its first event, as on Settings › Project. To confirm a new install, see [Check your install](/docs/verify).
 
@@ -470,14 +473,14 @@ Register the new key under Pendo API key. When every source has a live key, Sett
 
 ### What happens to an action when I switch project?
 
-- If you choose another project while Sequential sends your answer to a decision on the Brief, it sends nothing more for that decision, to either project. Dismiss all N like this… on a case also stops. See [Cases and fixes](/docs/findings).
-- Undo puts nothing back after you choose another project: on the Board after you remove an item, and in Ask after an answer is taken off your Board.
-- Sequential sends some changes in more than one request, for example a save to the Board, or a save of a funnel or saved view that tries the name again as "Name (2)". If, while it sends one, you choose another project, you sign out or someone else signs in, or you switch between the demo and your own data, Sequential does not send the rest.
+- If you choose another project while Sequential sends your answer to a decision on the Brief, it sends nothing more for that decision, to either project. Dismiss all like this… on a case also stops. See [Cases and fixes](/docs/findings).
+- Undo puts nothing back after you choose another project: in Analyse › Saved after you remove an item.
+- Sequential sends some changes in more than one request, for example a save to Analyse › Saved, or a save of a funnel or saved view that tries the name again as "Name (2)". If, while it sends one, you choose another project, you sign out or someone else signs in, or you switch between the demo and your own data, Sequential does not send the rest.
 
 | Message | Where | What it means | What to do |
 |---|---|---|---|
 | "This decision belongs to the project you left. Nothing more was sent for it." | A decision on the Brief | Sequential sent nothing more for that decision, to either project. | — |
-| "The open project changed, so nothing was put back." | Undo on the Board, and in Ask | Undo put nothing back. | — |
+| "The open project changed, so nothing was put back." | Undo in Analyse › Saved | Undo put nothing back. | — |
 | "The open project or account changed before this was sent, so it was not sent." | A change that Sequential sends in more than one request | Sequential did not send the rest. | — |
 
 ### Can I change an organisation's slug?

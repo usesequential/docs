@@ -11,7 +11,7 @@ A click on the search button at the top of the rail also opens it. Then type. Yo
 
 | To | Type |
 |---|---|
-| Ask the judge a question | 3 or more characters, then press Enter. Ask opens with your question. |
+| Ask the judge a question | 3 or more characters, then press Enter. The Ask panel opens on the right, over the page, and asks about the whole project for the last 7 days. |
 | Open a case | Text from its title or page, or its number. |
 | Open a person | A name, an email, an id or the name of the person's newest account. Press Enter to open the person's page. See [Find a person](#find-a-person) for what matches. |
 | Go to a page, a Settings section or a saved view | Words of its name or other words for it. |
@@ -29,7 +29,7 @@ A click on the search button at the top of the rail also opens it. Then type. Yo
 
 ## What it shows
 
-A page, a section, a saved view, a project or a command matches when each typed word is in its name or in other words for it. Upper and lower case are ignored. For example, "findings" finds Cases, and "theme" finds the theme commands.
+A page, a section, a saved view, a project or a command matches when each typed word is in its name or in other words for it. Upper and lower case are ignored. For example, "findings" finds Problems, and "theme" finds the theme command.
 
 ### The order of the groups
 
@@ -46,12 +46,12 @@ With nothing typed, the list shows these groups, in this order:
 
 When you type, the list shows these groups, in this order:
 
-1. Ask: from 3 characters, the first row asks the judge your text. Press Enter, and Ask opens with your question.
+1. Ask: from 3 characters, the first row asks the judge your text. Press Enter. The Ask panel opens on the right, over the page, and asks about the whole project for the last 7 days.
 2. Open by id: when your text looks like an id. See [Open by id](#open-by-id).
 3. On this page: the commands of the open page that match your text.
 4. Cases: see [Find a case](#find-a-case).
 5. People: from 2 characters. See [Find a person](#find-a-person).
-6. Go to: the pages of the rail, and the pages of Workbench, for example Workbench › Funnels.
+6. Go to: the pages of the rail, and the pages of Analyse, for example Analyse › Funnels.
 7. Settings: the Settings sections, at most 8 rows.
 8. Saved: the saved filters, funnels, flows and retention views of the project, at most 8 rows.
 9. Switch project: your other projects that are not archived.
@@ -62,16 +62,16 @@ When you type, the list shows these groups, in this order:
 ### How each group shows its rows
 
 - Cases: each row shows the case number, its title and its stage.
-- People: the search starts a short time after you stop typing. Each row shows the person's name, else the email, else the id. An id longer than 14 characters shows its last 6 characters: "Visitor 5b2f8a" for an anonymous person, and "…9c41e7" for an identified person. Next to it is the account, else the email.
-- Go to: each page of the rail shows its key, for example "g c" for Cases.
-- Settings: a section of the open project starts with the project's name, for example "<project> › Keys". The other sections start with "Settings ›", for example "Settings › Members". "<project> › Calibration" opens the calibration on Questions. The sections of your other projects are also here. Such a row opens that project first.
-- Saved: next to each is its kind and size, for example "Funnel · 3 steps". A view opens on its Workbench page. If Workbench cannot show the view, a message says why, and nothing opens.
+- People: the search starts a short time after you stop typing. Each row shows the person's name, else the email, else the id. An id longer than 14 characters shows its last 6 characters: "Visitor 5b2f8a" for an anonymous person, and "…9c41e7" for an identified person. From 8 December 2026, an id that has the form of an email address shows as it is. Next to it is the account, else the email.
+- Go to: each page of the rail shows its key, for example "g r" for Problems.
+- Settings: a section of the open project starts with the project's name, for example "<project> › Keys". The other sections start with "Settings ›", for example "Settings › Members". From 22 November 2026, a viewer does not see Settings › Organisation here. "<project> › Calibration" opens the calibration in Settings › Judge › Questions. The sections of your other projects are also here. Such a row opens that project first.
+- Saved: next to each is its kind and size, for example "Funnel · 3 steps". A view opens on its Analyse page. A saved filter opens on Events with its Break down by, if it has one and Analyse can group by it. If Analyse cannot show the view, a message says why, and nothing opens.
 - Switch project: each row says "Switch to <project> · <organisation>". The project opens on Brief.
 - Switch organisation: next to each is its project, its number of projects, or "No project yet".
 
 ### All commands
 
-Commands: New funnel, Invite people, Get more sessions, Help for this page, Send feedback to Sequential, two theme commands, Open the Tallyfox demo or Leave the demo, and Sign out. The two theme commands are the ones not in use now: Switch to light theme, Switch to dark theme or Use the system theme. New funnel opens an empty funnel in Workbench › Funnels.
+Commands: New funnel, Invite people, Get more sessions, Help for this page, Send feedback to Sequential, a theme command, Open the Tallyfox demo or Leave the demo, and Sign out. The theme command is the one not in use now: Switch to light theme or Switch to dark theme. New funnel opens an empty funnel in Analyse › Funnels.
 
 ## Find a case
 
@@ -80,7 +80,7 @@ When you type, the Cases group shows:
 | Cases | What matches |
 |---|---|
 | Open cases | Your text in the title or the page, or the number: `F-12`, `f12` or `#12` |
-| Cases of every status, dismissed cases too | From 2 characters, your text in the title only. The search ignores upper and lower case. At most 5. |
+| Cases of every status, dismissed cases too | From 2 characters, your text in the title or the page, or the number. The search ignores upper and lower case. At most 5. |
 
 For the messages of Cases and People, see [Messages on this page](#messages-on-this-page).
 
@@ -114,7 +114,7 @@ Paste an id with no spaces, of at most 200 characters. The Open by id group then
 | You paste | Open by id shows |
 |---|---|
 | `F-12`, `f12` or `#12` | "Open case F-12" |
-| A session id such as `s-…` or `sess-…` | "Open session …" and "Events in session …", which opens Workbench › Events for that session. |
+| A session id such as `s-…` or `sess-…` | "Open session …" and "Events in session …", which opens Analyse › Events for that session. |
 | A user id such as `u-…` or `user-…`, or an email address | "Open person …" |
 | A UUID | The two session rows and the person row, because a UUID can be a session id or a user id |
 
@@ -164,11 +164,11 @@ The list shows at most 40 rows. With many open cases and nothing typed, the 40 r
 
 ### What if my id has another shape?
 
-Other text is a search, not an id. Open by id knows only the id shapes in [Open by id](#open-by-id). To find a person by another id, type the full id. To open a session by another id, use [Evidence](/docs/watch) or Workbench › Sessions.
+Other text is a search, not an id. Open by id knows only the id shapes in [Open by id](#open-by-id). To find a person by another id, type the full id. To open a session by another id, use [Problems › Judged sessions](/docs/watch) or Analyse › Sessions.
 
 ### Why is a date range command missing?
 
-These pages have the commands: People, and Workbench › Events, Funnels, Retention, Flows, Sessions, Heatmaps, Where people struggle and Accounts. Heatmaps and Where people struggle have no Last 90 days.
+These pages have the commands: People, People › Accounts, Problems › By page, and Analyse › Events, Funnels, Retention, Flows, Sessions and Heatmaps. Heatmaps and Problems › By page have no Last 90 days.
 
 On this page does not show the range that the page shows now, or a range that the page does not have. The commands are not there while the page shows a view that is too long for its address. See [What each address can carry](/docs/filters-and-saved-views#what-each-address-can-carry).
 

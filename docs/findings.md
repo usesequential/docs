@@ -14,23 +14,25 @@
 >
 > - An error in your own code, a 5xx or a network failure: from its first session.
 > - An error from your server: from its first occurrence, also when it is in no browser session.
-> - Other problems: at least 3 sessions, of at least 2 people, in the last 7 days. For a dead end, the sessions with Back count only toward a higher bar.
+> - Other problems: at least 3 sessions, of at least 2 people, in the last 7 days. For a dead end, the sessions that came back through the browser’s history, not in a loop, count only toward a higher bar. From 25 November 2026, repeated taps on something that is not a link, a button or an input, such as a picture, need at least 10 people and at least 0.1 % of the sessions that visited the page.
 
 ## Take a case to a measured fix
 
-Use Cases to follow a problem from the first time Sequential counts it to the release that is meant to fix it.
+Use Problems › Cases to follow a problem from the first time Sequential counts it to the release that is meant to fix it.
 
-1. Open the case from **Cases** in the left rail.
+1. Open the case from **Problems › Cases**.
 
-2. Give the fix brief to a developer or an agent: click **Copy brief**.
+2. Give the fix brief to a developer or an agent: in the Case file, click **What the agent receives** or press B, then click **Copy brief**.
 
-   Result: On a project with no agent webhook, owners and admins see Copy brief for an agent in its place. See [Copy the brief](#copy-the-brief).
+   Result: At the stage New, on a project with no agent webhook, owners and admins also have Copy brief in the decision box. See [Copy the brief](#copy-the-brief).
 
-3. Under **Fix**, paste the address of the pull request, commit or issue for the fix.
+3. In the decision box, click **Link a fix**. At stages other than Handed off, it is under **More ▾**.
 
-4. Click **Link**.
+4. Paste the address of the pull request, commit or issue for the fix.
 
-5. Record a release marker for each release. Name the case in it, for example `"finding_ids": ["F-12"]`, or with a `Sequential-Finding: F-12` trailer that `sequential-release` reads. From 11 November 2026, an owner or an admin can also click **The fix is live** on the case page. See [Record that the fix is live](#record-that-the-fix-is-live).
+5. Click **Link**.
+
+6. Record a release marker for each release. Name the case in it, for example `"finding_ids": ["F-12"]`, or with a `Sequential-Finding: F-12` trailer that `sequential-release` reads. From 11 November 2026, an owner or an admin can also click **The fix is live** on the case page. See [Record that the fix is live](#record-that-the-fix-is-live).
 
 Result: About once an hour, Sequential compares the sessions before the release with the sessions after it. After the release, the Did the fix work? card on the case shows what the rate did. It never says why.
 
@@ -40,33 +42,33 @@ For noise, [dismiss the case](#confirm-or-dismiss-a-case) or mute cases like it.
 
 ## Find a case
 
-1. In the left rail, click **Cases**, or press G, then C.
+1. In the left rail, click **Problems**, or press G, then R. Then click the **Cases** tab.
 
 2. Choose a tab: All, Open, Fixed, Dismissed or Muted.
 
-   Result: Each tab shows its count. The page opens on Open.
+   Result: Each tab shows its count. The page opens on Open. From 9 December 2026, New this week follows the tabs while a case is new this week or put off. See [The Cases list in detail](#the-cases-list-in-detail).
 
-3. Read a row: the id and the title, then the kind, the page, the counts and when Sequential last saw it.
+3. Read a row: the id and the title, then the kind, the page and when Sequential last saw it.
 
-   Result: On the right are bars for the last 14 days, the stage dots and the stage pill. The counts read like "5 people, 12 sessions". A case from your server reads "your server" in place of the page.
+   Result: On the right are the counts of the last 7 days, the bars for the last 14 days (a day that Sequential no longer keeps reads "No data"), the stage dots and the stage pill. From 9 December 2026, the counts are in their own column, for example "5 people" over "12 sessions", and each bar is the occurrences of one UTC day. Point at a bar to read its day, for example "3 Dec: 5 occurrences · 2 people". A case whose occurrences all came from your server reads "your server" in place of the page. From 10 December 2026, any other case with no page, for example an app error with no screen name, reads "page or screen unknown". Before, it read "your server" too. Before 9 December 2026, the counts read like "5 people, 12 sessions" after the page, and each bar was the sessions of one day.
 
 4. Click a row to open the case.
 
 | Tab | What it lists |
 |---|---|
-| Open | The open cases that are not at the stage Fixed and that no mute rule mutes. A case that is Quiet since the fix is not confirmed, so it stays on Open. If the problem comes back, the case goes back to Open. |
+| Open | The open cases that are not at the stage Fixed and that no mute rule mutes. A case that is Quiet since the fix is not confirmed, so it stays on Open. If a Fixed case comes back within its 30-day watch, in the time that Sequential reads, it goes back to Open. |
 | Fixed | The open cases at the stage Fixed: Sequential measured and confirmed the fix. |
 | Dismissed | The dismissed cases. Each has Reopen. |
 | Muted | The open cases that a mute rule mutes. The tab is there only while a mute rule mutes a case. |
 
 Fixed and Muted list open cases too. Reopen makes a dismissed case open again. For the stage words, see [The stages](#the-stages).
 
-### When the Cases page is empty
+### When Problems › Cases is empty
 
 | Message | Where | What it means | What to do |
 |---|---|---|---|
 | "No case here." | A tab with no case | The tab has no case. | — |
-| "A case opens when the same problem reaches several sessions; an error opens one at once." | A tab with no case, while detection is on | The page adds this line while detection is on. | — |
+| "A case opens when the same problem reaches several sessions. An error in your own code, or a request that fails with a 5xx or a network failure, opens one at once." | A tab with no case, while detection is on | The page adds this line while detection is on. | — |
 | "No case matches." | Filter cases | The filter matches no case. | — |
 
 On the Open tab, an empty list also shows Ask your agent to look for problems. While detection is paused, every empty tab shows it. It is not there while Filter cases has text. It is also not there when no event and no recording has reached the project yet. When Sequential cannot read this, the button shows.
@@ -78,69 +80,112 @@ On a project where detection is paused, the line under the title says so. See [H
 ### The Cases list in detail
 
 - From 4 November 2026, there is also Muted, while a mute rule mutes a case.
-- From 1 November 2026, the id of a case, such as F-12, is a button in the list, on the board and on the case page. Click it to copy the id. It does not open the case. The button then reads "Copied" for 2 seconds. If the browser refuses the copy, it says "Could not copy. Select F-12 and copy it." In the list and on the board, a hint shows when you point to the id or move the keyboard focus to it: "Name F-12 in the release that ships the fix. Your release step, your agent, or an owner or admin on the case page can record it. Then Sequential measures the fix." Press Esc to hide it. On the case page, this line shows under the summary of the case. From 12 November 2026, it does not show on a dismissed case. See [Mark a release](#mark-a-release).
-- The line under the title counts the open cases, for example "12 open, 3 of them new. 1 has gone quiet." Under the tabs, one line says how the list is sorted, then the rule, for example: "Sorted by impact: people reached, weighted by the share who gave up. Cases open at 3 sessions from 2 people in 7 days, or at once on a failed request or an error in your own code." While detection is paused, the line gives only the order. On the board, it gives only the rule.
-- Cases that happen now come first. Quiet cases come after them. Fixed and dismissed cases come last. Inside each group, Sort sets the order: Impact (the default: the people reached, weighted by the share who gave up), People (the most people first), Sessions (the most sessions first, also sessions with no person id) or Newest (the newest case first). A tie goes to the case seen latest. With People or Sessions, each row shows that number darker. The order is in the address, for example `?sort=people`, so you can share it. From 3 November 2026, this browser remembers the order that you chose, for each project, and Cases opens in it the next time. A link with `?sort=` opens in its own order. With nothing remembered, or in a browser that keeps no site data, such as a private window, Cases opens at Impact. To go back to Impact, choose it in Sort. Your teammates and your other browsers keep their own order. When you come back to Cases in the same tab within 10 minutes, the last list shows at once, with its tab, its filter and its scroll, and "Updating…" shows next to the tabs while Sequential reads the list again. The board always uses Impact.
+- From 1 November 2026, the id of a case, such as F-12, is a button in the list, on the board and on the case page. Click it to copy the id. It does not open the case. The button then reads "Copied" for 2 seconds. If the browser refuses the copy, it says "Could not copy. Select F-12 and copy it." In the list and on the board, a hint shows when you point to the id or move the keyboard focus to it: "Name F-12 in the release that ships the fix. Your release step, your agent, or an owner or admin on the case page can record it. Then Sequential measures the fix." Press Esc to hide it. On the case page, this line is the last line of NOW, under the stage question. From 12 November 2026, it does not show on a dismissed case. From 22 November 2026, it shows only while a fix can still go live: not at Shipped, Measuring, Fixed or Quiet since the fix. See [Mark a release](#mark-a-release).
+- Until 14 December 2026, a line under the title counted the open cases, for example "12 open, 3 of them new. 1 has gone quiet." From 14 December 2026, that line is gone: the tabs, and New this week while it shows, give the counts. Under the list, one line says how the list is sorted, then the rule, for example: "Sorted by impact: people reached, weighted by the share who gave up. An error in your own code, or a request that fails with a 5xx or a network failure, opens a case at once. Most other problems open one at 3 sessions from 2 people in 7 days." While detection is paused, the line gives only the order. On the board, it gives only the rule.
+- Cases that happen now come first. Quiet cases come after them. Fixed and dismissed cases come last. Inside each group, Sort sets the order: Impact (the default: the people reached, weighted by the share who gave up), People (the most people first), Sessions (the most sessions first, also sessions with no person id) or Newest (the newest case first). A tie goes to the case seen latest. From 14 December 2026, Impact multiplies the people that a case reached by the share of them who gave up, the same order as New problems on the Brief. A case with no judged session counts as if half of them gave up, so it can rank lower than before. From 24 December 2026, a new case stands on top for 48 hours when it is an error in your own code, an error on your server, or a request that failed with a 5xx status or got no answer. One person is enough. An error that Sequential labels as likely noise does not count. The 48 hours start when Sequential opens the case, and a dismissed case that comes back does not get them again. They end earlier when someone mutes or dismisses the case, when it is already being handled, or when its fix is confirmed. At most 3 cases stand there at the same time. Such a case has a label beside its stage, and the line under the list adds "Up to 3 new errors come first for 48 hours." The orders People, Sessions and Newest, and the view New this week, do not change. Before 9 December 2026, with People or Sessions, each row showed that number darker. The order is in the address, for example `?sort=people`, so you can share it. From 3 November 2026, this browser remembers the order that you chose, for each project, and Problems › Cases opens in it the next time. A link with `?sort=` opens in its own order. With nothing remembered, or in a browser that keeps no site data, such as a private window, Problems › Cases opens at Impact. To go back to Impact, choose it in Sort. Your teammates and your other browsers keep their own order. When you come back to Problems › Cases in the same tab within 10 minutes, the last cases show at once, and "Updating…" shows next to the tabs while Sequential reads the list again. From 9 December 2026, the tab, the filter and the scroll come back only when you return with Back or Forward, or reload the page. From the rail or a link, the list opens on Open, with no filter, at the top. The board always uses Impact.
 - From 3 November 2026, cases of one pattern show as one row in the list when 2 or more of them have the same standing: live, quiet, fixed or dismissed. Click the row to see its cases. A group only shows the cases together: each case keeps its number, its stage, its fix and its measuring. The patterns are:
-  - dead ends where most people came straight back with their own Back button: "People go straight back with the Back button";
+  - dead ends where most people came straight back through their browser’s history: "People go straight back through the browser's history";
   - dead ends where most returns were not recorded as Back: "People come straight back";
-  - dead clicks on one control on several pages: "Clicks on "Continue" do nothing", or the selector of the control when Sequential cannot show its text;
+  - dead clicks on one control on several pages: "Clicks on "Continue" do nothing", or the selector of the control when Sequential cannot show its text. From 21 December 2026, rage clicks on the same control are in this group too, on one page or on several, and the group then reads "Dead or rage clicks on "Continue"";
   - failed requests with one method to one host, such as "POST requests to api.example.com fail";
   - errors with the label Other sites’ code, by the host of their script, such as "Errors in scripts from cdn.example.com".
 
-  Rage clicks and other errors are not in a group. A group takes its place among the single cases by its total in the chosen order. The address keeps the open groups (`?open=`).
+  Other errors are not in a group. A rage click case that needed the higher bar, because its clicks were on something that is not a control, is not in a group either. A group takes its place among the single cases by its total in the chosen order. The address keeps the open groups (`?open=`).
 - To filter, enter at least 2 characters in Filter cases. The filter reads the title, the page and the id.
-- List and Board change the view. Board puts each case in a column by its step: New, Handed off, Fix linked, Shipped and Measured. On every tab but Open, the dismissed cases are below the columns.
-- Press J and K to select a case, and Enter to open it. Press V to change the view.
-- The page reads at most 100 cases.
-- An open case with no session and no person in the last 7 days is quiet. Its counts read "quiet now". While no fix is linked, the row adds "Not seen since" the day, then "Check that it still happens."
-- A case of errors from your server in no browser session, but with people, is not quiet. Its counts name only the people, for example "3 people (server only)".
+- List and Board change the view. Board puts each case in a column by its step: New, Handed off, Fix linked, Shipped and Measured. On every tab but Open, the dismissed cases are below the columns. From 9 December 2026, a column, and the dismissed cases, show at most 50 cases. Under them, for example, **1,950 more, see the List** opens the List. While the page has read fewer cases than the project has, the board says so, for example "The board shows the first 100 of 1,200 cases by impact.", with **Load more** when another page can be read. Then each count reads, for example, "12+", the line under a column says "at least 1,950 more, see the List", and a column with no case says "None in the first 100 cases." After 10,000 cases, the board shows only the note that the List shows, for example "Showing the first 10,000 of 12,400 cases by impact."
+- Press J and K to select a case, and Enter to open it. Press V to change the view. From 9 December 2026, press / to go to Filter cases, N for New this week and A for Agent says…, while each one shows.
+- From 9 December 2026, the page reads 100 cases at a time, most impact first. Click **Load more** under the list for the next 100. After 10,000 cases, the list says, for example, "Showing the first 10,000 of 12,400 cases by impact." Filter cases and Sort work on the cases that the page has read. Before 9 December 2026, the page read at most 100 cases.
+- From 9 December 2026, New this week follows the tabs, with its count, while a case is new this week or you have put one off. It lists the open cases at the stage New that opened in the last 7 days, that no mute rule mutes, that nobody has handed off, and that no person has confirmed, reopened or kept in Open. Each row has **Later**. Later puts the case off in this browser until next Monday (UTC), and says "Put off until Monday." with Undo. Your teammates and your other browsers do not see it. While you have put cases off, **Put off · 2** shows under the tabs. Click it to list them. Each has **Bring back**. When no new case waits, New this week says "Nothing new waiting. Well done." Before 9 December 2026, New this week was a pill that opened a panel with the same Later, Put off and Bring back.
+- An open case with no occurrence in the last 7 days is quiet. Its counts read "quiet now". While no fix is linked, the row adds "Not seen since" the day, then "Check that it still happens."
+- A case of errors from your server in no browser session, but with people, is not quiet. Its counts name only the people, for example "3 people (server only)". From 8 December 2026, a case of errors from your server where no person was identified gives its occurrences, for example "7 occurrences (server only)", or "seen this week (server only)" when Sequential has no count. Before, it read "no occurrence this week".
 - From 25 October 2026, Sequential counts a dismissed case again at each check, as it counts an open one. The case stays dismissed. When it had no occurrence in the last 7 days, its counts read "no occurrence this week".
 
 ## A case's page
 
-A case's page has a main column and a side panel. On a page 900 px wide or narrower, there is one column.
+From 23 November 2026, a case's page reads from the top: the header, the stage question, NOW, then the Case file. From 8 December 2026, How often comes between the stage question and NOW, across the whole page. On a page wider than 900 px, NOW has the answer on the left and the decision box on the right. On a narrower page there is one column, and the decision box comes first, under the question.
 
-| Part | What it holds, from the top |
+| Part | What it holds |
 |---|---|
-| Main column | A likely-noise note · What happens · How often · Steps before it happened · Since when and Done when · Evidence: up to 5 sample sessions · Who it reaches · Did the fix work? · What the agent receives: the fix brief |
-| Side panel | The decision card, with the buttons for your role · Fix · Releases that name this case · Changes · What happened to this case: the history |
+| Header | The id, the kind and the page · the title · the stage rail |
+| Stage question | One question for the stage, for example "Is it real, and who fixes it?" |
+| How often | The count of the case, once: its occurrences and people in the last 30 or 7 days, and a chart of each UTC day |
+| NOW, on the left | What answers the question now: the summary, and the facts that the stage needs |
+| Decision box, on the right | The stage pill, what the case needs, the buttons for your role, More ▾ and Preview the brief |
+| Case file | One line for each part: The problem · Evidence · Who it reaches · Fix timeline · What the agent receives. Click a line to open it. |
 
 ### Every part of a case page
 
-A case's page has two columns when the page is wider than 900 px: the main column, and a side panel on the right. The side panel stays in view while you scroll. On a narrower page there is one column: first the decision card, then the main column, then Changes, Fix and the history.
+From 23 November 2026, the page has the stage question, NOW, the decision box and the Case file. Before, it had a main column and a side panel with the cards Fix, Releases that name this case, Changes and What happened to this case. What those cards held is now in the decision box, in NOW and in the Fix timeline.
+
+On a page wider than 900 px, NOW and the decision box are side by side. The decision box stays in view while you scroll. When it is taller than the screen, it scrolls by itself. On a narrower page there is one column: the question, How often, the decision box, NOW, then the Case file.
 
 At the top, the page shows:
 
-- The id, the kind and the page, for example "F-12 · Failed request · /checkout". A case from your server reads "your server" in place of the page. A likely-noise case adds Likely noise.
+- The id, the kind and the page, for example "F-12 · Failed request · /checkout". A case whose occurrences all came from your server reads "your server" in place of the page. From 10 December 2026, any other case with no page, for example an app error with no screen name, reads "page or screen unknown". Before, it read "your server" too. A likely-noise case adds Likely noise.
 - The title. From 20 October 2026 it is the short title when Sequential has one: the sentence of the kind without its long part. Else it is the full title. When the short title is only a type, such as "HTTP 501", the page uses the full title. In the short title:
   - An exception keeps its type and its message, without its page, for example "TypeError: price.toFixed is not a function" (from 25 October 2026). An exception with no message keeps its type and its page.
   - A failed request is without its host.
-- A summary. From 8 November 2026, its headline says how often it happened in the last 7 days, for example "12 sessions from 9 people in the last 7 days." Once a fix release is measured, the headline gives the result, for example "After 2.4.0: 3% of sessions hit it, down from 15%.", and bars show the sessions before and after. While Sequential still measures, the headline starts with "So far after 2.4.0: ". A row of counts follows, for example Last 7 days "12 sessions, 9 people" and, for a case from the browser, Gave up "about 4 of 9 judged (±2)". For a dead end, the scope line also gives the sessions that visited the page, for example "1 of 73 sessions that visited the page (1%, 95% range 0–7%)". If Sequential could not count the sessions that visited the page in its latest check, the scope line leaves this part out until a later check counts them. It never shows 0 for this. The brief leaves the count out too. A fix that came back shows a red line, for example "It was fixed in 2.4.0, then it came back." The sentence that the page showed before is under How counted ▾.
 - The stage rail. See [The stages](#the-stages).
 
-The main column, from the top:
+Under the header, one question for the stage:
 
-1. A likely-noise note, for example "The browser dropped a page-data request before an answer came back."
-2. What happens: the facts of the problem. An error has Error and Where in the code. A failed request has Request and Answer. A request that never completed reads "No answer (the request did not finish)", because it has no HTTP status. A dead end has Element, Selector, Sends people to and How they came back. A click has Element and Selector.
-3. How often: bars for each UTC day of the last 30 days. A day that Sequential holds no data for reads "no data", never 0. A day with a partial count has a partial bar. Under the bars: why the case opened, and for a quiet case, "Not seen since" the day.
-4. Steps before it happened: the steps from the fix brief. Times count from the session's first event. Replay at and a time opens the session at the moment.
-5. Since when and Done when: from the fix brief. Since when also lists the changes that Sequential recorded in the 3 days before the case was first seen, at most 3, the nearest first. Each change shows its kind and when it started, for example "3 h before", or "running" if it had not ended. The line ends with "Nearness is not cause." If no change was recorded, there is no line. If Sequential cannot read the changes, it says "The changes before it could not be read just now."
-6. Evidence: the sample sessions. The last paragraphs of this block describe them.
-7. Who it reaches: the top 5 Browsers, Systems and Releases of the sessions. A case from your server says "None from a server error."
-8. Did the fix work? See [Read the result](#read-the-result).
-9. What the agent receives: the fix brief, open by default. Under it, GitHub repository and Write a GitHub issue yourself. From 13 November 2026, a dismissed case does not show this section.
+| Stage | Question |
+|---|---|
+| New | Is it real, and who fixes it? |
+| Handed off | Is a fix on its way? |
+| Fix linked | Is the fix in a release? |
+| Shipped, Measuring, Not measured | Did the fix work? |
+| Fixed, Improved, Quiet since the fix | What the fix did |
+| No change, Worse, Regressed | The fix did not hold. What next? |
+| Dismissed | Why it was dismissed |
 
-The side panel, from the top:
+While an agent asks to take a case at New or Handed off, the question is "An agent asked to take it. Approve?"
 
-1. The decision card: the stage pill, what the case needs now, and the buttons for your role. See [Hand off a case](#hand-off-a-case) and [Confirm or dismiss a case](#confirm-or-dismiss-a-case). A viewer sees Dismiss… turned off, with "A viewer reads cases. An owner, admin or member can dismiss them." A case at Fixed says "Fixed. No new occurrence since" the release, "with enough traffic to tell."
-2. On a likely-noise case, Dismiss all N like this…. See [Likely noise and other labels](#likely-noise-and-other-labels).
-3. Fix, in its own card.
-4. Releases that name this case. From 9 November 2026, an owner or an admin can name the case in a release here, or remove it from one. See [Mark a release](#mark-a-release).
-5. Changes. From 22 October 2026, a case page has a Changes card under Fix. See [Changes card](#changes-card).
-6. What happened to this case: the history. See [The stages](#the-stages).
+NOW shows, from the top, the parts that the stage needs:
 
-On a case, Evidence lists up to 5 sample sessions, for example "5 examples from the last 7 days". A sample shows the person, how long ago the session was, the judge's reading and the moment, for example "Error at 1:24". Your own sessions read "You". Click a sample to open the session beside the case, at that moment. In place of the moment, a sample can show No recording, Recording not ready yet, Recording expired or No playable recording.
+- From 23 November 2026, at New and when a fix did not hold, on a case with a sample session that is not from your server: a still of one sample session at the moment of the case, then the Steps of that session. Before 8 December 2026, the headline of the summary came first. The still is one paused frame of the recording, at most 380 px high. ‹ and › show the other samples. When a fix did not hold, Sequential shows first a sample that belongs to the measured fix check, when there is one: this changes only the order. A sample that Sequential cannot place against that check has the tag "not known". Before 15 December 2026, the tag also said after or before. Replay at and a time plays the whole recording in the peek. When the still cannot be drawn, for example from an app recording, it says "The still could not be drawn. Replay at" the time "opens the recording." The rest of the summary follows.
+- A likely-noise note, for example "The browser dropped a page-data request before an answer came back."
+- On a dismissed case: who dismissed it, when and why. An agent's reason has the label "In the agent's words".
+- The summary. From 8 December 2026, it has no headline and no bars: How often, above NOW, says the count once. From 8 November 2026 to 8 December 2026, its headline said how often it happened in the last 7 days, for example "12 sessions from 9 people in the last 7 days.", or, once a fix release was measured, the result, for example "After 2.4.0: 3% of sessions hit it, down from 15%.", with bars of the sessions before and after. For a case from the browser, a row of counts follows, for example Gave up "about 4 of 9 judged (±2)". Before 8 December 2026, the row also had Last 7 days, for example "12 sessions, 9 people". For a dead end, the scope line also gives the sessions that visited the page, for example "1 of 73 sessions that visited the page (1%, 95% range 0–7%)". If Sequential could not count the sessions that visited the page in its latest check, the scope line leaves this part out until a later check counts them. It never shows 0 for this. The brief leaves the count out too. A fix that came back shows a red line, for example "It was fixed in 2.4.0, then it came back." The sentence that the page showed before is under How counted ▾. From 8 December 2026, where How often shows its chart, the sentence is under the How counted ▾ of How often.
+- At Handed off: the hand-off, for example who copied the brief and when, or the issue that was opened.
+- At New: What happens and Steps before it happened. Where NOW shows the still, What happens is in The problem.
+- At Handed off and Fix linked: the fix links. See [Link the fix](#link-the-fix).
+- From Measuring: the result of the measurement. See [Read the result](#read-the-result). At Shipped, the summary says that a release claims the fix.
+- From Fix linked: the releases that name the case. See [Mark a release](#mark-a-release).
+- When a fix did not hold: Steps before it happened.
+
+The Case file has one line for each part. Click a line to open it, and click it again to close it:
+
+- The problem: What happens, Steps before it happened, Since when and Done when. NOW shows What happens at New, and Steps at New and when a fix did not hold. From 23 November 2026, where NOW shows the still, What happens is the first part of The problem, and its line starts with the first fact, for example "Download receipt · First seen …". A new case with no sample session, and a case from your server, keep What happens in NOW.
+- Evidence: the sample sessions. At New and when a fix did not hold, it is open when NOW shows no still of a sample session. From 23 November 2026, when 2 or more samples read alike, its line says so, for example "3 sessions read alike: “…”". Where NOW shows no still, ▷ plays the first sample of the largest group that has a recording that plays. From Shipped, when some of the sessions of the last 7 days came before the release, its line says so, for example "Last 7 days, mostly before 2.4.0: …" or "Last 7 days, partly before 2.4.0: …".
+- Who it reaches. A case from your server does not have this line.
+- Fix timeline: what happened to the case. See below.
+- What the agent receives: it opens the brief in a drawer. A dismissed case does not have this line.
+
+The parts:
+
+- What happens: the facts of the problem. An error has Error and Where in the code. A failed request has Request and Answer. A request that never completed reads "No answer (the request did not finish)", because it has no HTTP status. A dead end has Element, Selector, Sends people to, How they came back and Why it opened. Why it opened says why the case opened and, when Sequential has counted it, whether it would open today. A dead end that opened before 20:55 UTC on 14 October 2026 has Today in its place, which says only whether it would open today, and has neither row when Sequential has not counted that. A click has Element and Selector.
+- How often, under the stage question. From 8 December 2026, it says the count of the case once, for example "57 occurrences · 12 people" and "in the last 30 days · each person counted once". 7 days · 30 days sets the window. It opens on 30 days. It opens on 7 days when the first occurrence of the last 30 days is in the last 7, or when Sequential holds no data for a day of the last 30. The chart has a bar of the occurrences of each UTC day and a line of the people that day, on one scale. Point at a day, or move along the chart with ← and →, to read it, for example "3 Dec: 5 occurrences · 2 people". A day that Sequential holds no data for reads "No data", never 0. A count that is only a lower bound reads "at least", for example "3 Dec: at least 5 occurrences · 2 people". With no fix release on the chart, it names the busiest day, for example "Busiest: Wed 2 Dec · 9 occurrences · 4 people". A fix release is on the chart, for example "Fix 2.4.0 · 19 Nov". A long commit hash in the version is cut to its first 8 characters, for example "Fix backend@4686ed93 · 8 Dec". Point at the flag to see the whole version. While Sequential measures the fix, the days so far are shaded: Measuring. For a fix measured in sessions, Before 2.4.0 and After follow under the chart, each with its count of sessions, for example "12 of 300 sessions". A sentence can say it in words, for example "Since 2.4.0 on 19 Nov: no occurrence in 6 days." Under the chart are the legend, when Sequential counted, for example "Counted 6 minutes ago", Days as a table, which shows the same days as a table, and How counted ▾. Then why the case opened, and for a quiet case, "Not seen since" the day. A case from your server where no person was identified shows only its occurrences, with no people. Before 8 December 2026, How often was a line of the Case file, with bars for each UTC day of the last 30 days.
+- Steps before it happened: the steps from the fix brief. Times count from the session's first event. Replay at and a time opens the session at the moment. From 22 November 2026, the page shows the steps of the first session. When the brief has one more session, a line follows: "1 more session took the same path · Show" when its steps are the same, else "1 more session · Show". Show opens its steps. From 23 November 2026, where NOW shows the still of a sample session, the Steps are the steps of that session, with no such line.
+- Since when and Done when: from the fix brief. Since when also lists the changes that Sequential recorded in the 3 days before the case was first seen, at most 3, the nearest first. Each change shows its kind and when it started, for example "3 h before", or "running" if it had not ended. The line ends with "Nearness is not cause." If no change was recorded, there is no line. If Sequential cannot read the changes, it says "The changes before it could not be read just now."
+- Who it reaches: the top 5 Browsers and Systems of the sessions of the last 7 days. From 8 December 2026, a note under its name says so: "Sessions of the last 7 days". From 22 November 2026, it has no Releases column. A case from your server has no Who it reaches: Evidence says "None from a server error."
+- What the agent receives: click the line or press B. The brief opens in a drawer on the right. The drawer has Copy brief, the brief, and GitHub repository with Write a GitHub issue yourself. While the brief is held back, the line and the drawer say so. To close the drawer, press Esc, click × or click outside it.
+
+The decision box, from the top:
+
+- The stage pill. If a mute rule mutes the case, the box says so under it.
+- What the case needs now, and the main button for your role. From 23 November 2026, on a likely-noise case at New, Dismiss… is the main button for owners, admins and members, and the hand-off is a plain button. At Handed off, Link a fix is the main button, unless the box offers the hand-off again. A viewer has no Dismiss…. At New, and when a fix did not hold (No change, Worse or Regressed), a viewer sees "A viewer reads cases. An owner, admin or member can dismiss them." It does not show while an agent's request waits.
+- The other buttons for the stage. When an agent suggests a verdict, the box shows the suggestion first, then "or decide it yourself".
+- More ▾, with the other actions in three groups: Hand off (Send to webhook, Open an issue for your agent, Hand back to an agent, Write a GitHub issue yourself), Record the fix (Link a fix, The fix is live, Name a release, Link a change) and Decide (Confirm problem, Dismiss…, Mute cases like this, Exempt from mute rules, Let mute rules apply). It shows only what your role can do at the stage.
+- Preview the brief, at New and Handed off, and while an agent asks. Press B.
+
+A case at Fixed says "Fixed. When Sequential measured it, the problem had not come back after" the release, "with enough traffic to tell." For a case from your server, it says "with enough days of server traffic to tell."
+
+A form opens in the decision box, for example Link a fix, Name a release or the reason to dismiss. One form is open at a time. On a likely-noise case, Dismiss all like this…. From 22 November 2026, it is inside the Dismiss form, and from 23 November 2026 the list of the cases opens in NOW, with the number of cases after it, for example "Dismiss all like this… (5)". See [Likely noise and other labels](#likely-noise-and-other-labels).
+
+The Fix timeline lists what happened to the case, the oldest first: the hand-off, the fix links, the pull requests, the changes, the releases that name the case, the results, the verdicts and the mute rules. Each entry says who and when. Its line gives the milestones, for example "Handed off 5 days ago → pull request 4 days ago → release 3 days ago", then the number of entries. It leaves out a milestone that NOW or the stage pill already shows. When no milestone is left and no pull request, commit or issue is linked to the case, it says "Nothing linked yet", for example "Nothing linked yet · 2 entries". From 10 December 2026, when a link is there, for example at Fix linked, where NOW shows the link, the line gives only the number of entries, for example "2 entries". Before, it said "Nothing linked yet" there too.
+
+On a case, Evidence lists up to 5 sample sessions, for example "5 examples from the last 7 days". A sample shows the person, how long ago the session was, the judge's reading and the moment, for example "Error at 1:24". From 23 November 2026, samples that the judge read the same way show together: one line, for example "3 sessions read alike: “…”" with the pills of the reading, then up to 3 rows of people, then "2 more like this · Show". A row shows the person, how long ago the session was and the moment, without the reading. Show adds the other sessions of the group. A sample that reads like no other shows on its own, as before. Until the readings arrive, each sample shows on its own. A session that NOW already shows, in the still or in the Steps, is not repeated in the rows. It still counts. Your own sessions read "You". Click a sample to open the session beside the case, at that moment. In place of the moment, a sample can show No recording, Recording not ready yet, Recording expired or No playable recording.
 
 When the last 7 days hold more sessions than the samples, a button such as "Show all 12 sessions of the last 7 days" lists them. It lists at most the newest 100.
 
@@ -148,7 +193,7 @@ With no sample, Evidence says why. For a quiet case, it says "No sample session:
 
 ## Confirm or dismiss a case
 
-In the decision card, owners, admins and members get two buttons: Dismiss… and Confirm problem.
+In the decision box, owners, admins and members get two buttons: Dismiss… and Confirm problem.
 
 | If the case is | Do this |
 |---|---|
@@ -158,7 +203,7 @@ In the decision card, owners, admins and members get two buttons: Dismiss… and
 
 To dismiss a case:
 
-1. In the decision card, click **Dismiss…**.
+1. In the decision box, click **Dismiss…**. At stages other than New and the stages where a fix did not hold, it is under **More ▾**.
 
    Result: It opens Not a problem and Won’t fix, with a box for an optional reason: "Why is it not a problem? (optional, kept with the case)".
 
@@ -182,23 +227,25 @@ Some cases carry a label:
 
 ### Likely noise and other labels
 
-On a likely-noise case, Dismiss all N like this… dismisses the open cases of the same kind of noise. Each case is dismissed on its own, with the same reason. If you open another project while it runs, it stops before the next case, for example "2 of 5 cases dismissed. Stopped: You opened another project." The cases that it dismissed stay dismissed. It does not try the other cases. To undo one, click Reopen on the case.
+On a likely-noise case, Dismiss all like this… dismisses the open cases of the same kind of noise. Each case is dismissed on its own, with the same reason. If you open another project while it runs, it stops before the next case, for example "2 of 5 cases dismissed. Stopped: You opened another project." The cases that it dismissed stay dismissed. It does not try the other cases. To undo one, click Reopen on the case.
 
 - From 25 October 2026, `list_findings` and `get_finding` also give `noise`. It is a label, not a verdict:
   - `page_data`: a request for the data of a SvelteKit page (a path that ends in `/__data.json`) that the browser dropped before any answer. This is most often a page change or a cancelled preload.
   - `resize_observer`: the ResizeObserver loop notice of the browser. It is usually harmless.
   - `browser_injected`: an error only in code that the browser puts into the page. Such an error opens no case from 1 November 2026, so only a case that opened before that date has this label.
-  - `third_party`: from 3 November 2026, an error never seen in the own scripts of your site. See From the first session in [How a case opens in detail](#how-a-case-opens-in-detail).
-  - `cors_masked`: from 3 November 2026, the "Script error." of the browser: an error in a script from another origin that was loaded without CORS, so the browser hid its message and stack. It can be your own script on another host, such as your CDN. To see the real error, add `crossorigin="anonymous"` to that script tag and send an `Access-Control-Allow-Origin` header from that host.
+  - `third_party`: from 3 November 2026, an error never seen in the own scripts of your site. See From the first session in [How a case opens in detail](#how-a-case-opens-in-detail). From 24 November 2026, it is also an error that only says that an analytics or ad tool is missing (see [What never opens a case](#what-never-opens-a-case)). Such an error opens no new case, so only a case that opened before that date has this label for it.
+  - `cors_masked`: from 3 November 2026, the "Script error." of the browser: an error in a script from another origin that was loaded without CORS, so the browser hid its message and stack. It can be your own script on another host, such as your CDN. To see the real error, add `crossorigin="anonymous"` to that script tag and send an `Access-Control-Allow-Origin` header from that host. From 19 December 2026, when only browsers sent the error, the title of such a case reads "An error in a script from another origin (the browser hides its details) on <page>". An older case can keep its earlier title.
   - `null`: any other case.
 
-  A case with a `noise` label still opens. It stays open until a member dismisses it. The app shows the `noise` label as "Likely noise". From 3 November 2026, a case with `third_party` shows "Other sites’ code" in its place, with the sentence "An error only in scripts from other sites, a browser extension, or with no script named, never in your site’s own code. It is usually harmless, but it matters when your page needs that script, such as a payment or sign-in widget." Such a case is not likely noise: the agent prompt and the counts on the Brief keep it. A case with `cors_masked` shows "Details hidden by the browser", with the sentence "The browser hid this error’s message and stack, because the script came from another origin without CORS. It can be your own script on another host, such as your CDN. Add crossorigin="anonymous" to its script tag, with a CORS header on that host, to see the real error." It is not likely noise either.
+  A case with a `noise` label still opens. It stays open until a member dismisses it. The app shows the `noise` label as "Likely noise". From 3 November 2026, a case with `third_party` shows "Other sites’ code" in its place, with the sentence "An error only in scripts from other sites, a browser extension, or with no script named, or an error because an analytics or ad tool did not load. It is usually harmless, but it matters when your page needs that script, such as a payment or sign-in widget." From 24 November 2026, the sentence names a tool that did not load. Before, it ended "never in your site’s own code." Such a case is not likely noise: the agent prompt and the counts on the Brief keep it. A case with `cors_masked` shows "Details hidden by the browser", with the sentence "The browser hid this error’s message and stack, because the script came from another origin without CORS. It can be your own script on another host, such as your CDN. Add crossorigin="anonymous" to its script tag, with a CORS header on that host, to see the real error." It is not likely noise either.
 
 ## Mute cases
 
 You can mute kinds of cases that you do not want in Open. A muted case stays open and still counts. It leaves Open, the Brief and the count of open cases, and shows on the tab Muted. Sequential deletes nothing.
 
-1. On a case, click **Mute cases like this**.
+See [Product context](/docs/product-context).
+
+1. On a case, click **More ▾**, then **Mute cases like this**.
 
 2. Choose the cases that the rule covers.
 
@@ -209,41 +256,41 @@ You can mute kinds of cases that you do not want in Open. A muted case stays ope
 | Choice | Options |
 |---|---|
 | Page | Any page, only the page of this case, or every page under the page one level up. A page with a language part, such as `/:lang/plan`, covers every language. A rule with a page never covers a case from your server, which has no page. |
-| How people came back, for a dead end only | Any way, Most came back with their own Back, or The app sent most of them back. When most returns of this case are not known, there is also Most returns are not known. Most means more than half of the returns. |
+| How people came back, for a dead end only | Any way, Most came back through their browser’s history, or Most came back through the app or a page load. When most returns of this case are not known, there is also Most returns are not known. Most means more than half of the returns. |
 
 ### How mute rules work
 
 - From 4 November 2026, you can mute kinds of cases that you do not want in Open.
 - With no open case that matches, the button is Save rule. When the project has this rule already, the dialog says "You have this rule already", and the button is Edit the rule.
-- Under the tabs, a line counts them, for example "3 muted by your rules · See the rules". With rules and no muted case, it says, for example, "1 rule · nothing muted now".
-- A rule never mutes a case that someone acted on: a case that was handed off, that has a fix link or a measurement, that a person confirmed or reopened in their latest verdict, or that someone kept in Open. From 5 November 2026, a confirm from an agent does not keep a case out of a rule. The dialog names each of these cases and why, for example "F-12 stays in Open: a person confirmed it" or "F-14 stays in Open: its fix is being checked". When someone acts on a muted case, it goes back to Open at once.
+- Under the list, a line counts them, for example "3 muted by your rules · See the rules". With rules and no muted case, it says, for example, "1 rule · nothing muted now".
+- A rule never mutes a case that someone acted on: a case that was handed off, that has a fix link or a measurement, that a person confirmed or reopened in their latest verdict, or that someone exempted from mute rules. From 5 November 2026, a confirm from an agent does not keep a case out of a rule. The dialog names each of these cases and why, for example "F-12 stays in Open: a person confirmed it" or "F-14 stays in Open: a release names it as its fix". Before 10 December 2026, it read "its fix is being checked". When someone acts on a muted case, it goes back to Open at once.
 - Each time Sequential looks for problems, it checks the rules again. A new case that matches a rule opens in Muted. A case that no longer matches, for example a dead end where most people now come back in a different way, goes back to Open.
-- In the list, a muted case has the pill Muted and a line such as "Muted by “Dead ends on /:lang/plan (every language) where most people came back with Back” · since 3 Nov". For 7 days, a case that went back to Open says why, for example "Back in Open: the rule was removed" or "Back in Open: someone acted on it".
-- On a muted case, Keep in Open takes it back to Open, and no rule mutes it after that. Let rules apply undoes this. Unmute: edit the rule opens Settings › Cases.
-- Settings › Cases lists the rules, how many cases each one mutes, and the case that it was made from. Edit changes a rule. Remove asks first. When you remove a rule, its cases go back to Open, unless another rule mutes them.
-- Owners, admins and members can make, change and remove rules, and use Keep in Open. A viewer sees "Ask a member who can triage to mute cases like this."
-- A project has at most 50 rules. Sequential refuses a second rule for the same cases: "A rule like this exists already. Edit it in Settings → Cases."
+- In the list, a muted case has the pill Muted and a line such as "Muted by “Dead ends on /:lang/plan (every language) where most people came back through the browser’s history” · since 3 Nov". For 7 days, a case that went back to Open says why, for example "Back in Open: the rule was removed" or "Back in Open: someone acted on it".
+- On a muted case, Exempt from mute rules (under More ▾) takes it back to Open, and no rule mutes it after that. Let mute rules apply undoes this. Before 23 November 2026, these were Keep in Open and Let rules apply. Unmute: edit the rule opens Settings › Case rules.
+- Settings › Case rules lists the rules, how many cases each one mutes, and the case that it was made from. Edit changes a rule. Remove asks first. When you remove a rule, its cases go back to Open, unless another rule mutes them.
+- Owners, admins and members can make, change and remove rules, and use Exempt from mute rules. From 20 November 2026, an agent connection can make and remove rules too: see [For agents and the API](#for-agents-and-the-api). From 23 November 2026, a viewer does not see these buttons, and no line about them.
+- A project has at most 50 rules. Sequential refuses a second rule for the same cases: "A rule like this exists already. Edit it in Settings › Case rules."
 - The [audit log](/docs/audit-log) records each change, with who made it.
 
 ## Hand off a case
 
-Everyone on the project can copy the brief, viewers too. To read the brief first, go to What the agent receives in the main column of the case.
+Everyone on the project can copy the brief, viewers too. To read or copy the brief, click What the agent receives in the Case file, or press B. From 23 November 2026, the brief opens in a drawer on the right, with Copy brief.
 
 From 13 November 2026, a dismissed case hands nothing to an agent. Its page does not show What the agent receives or Write a GitHub issue yourself. If you dismiss a case after a hand-off in the same visit, the prompt to paste to your agent goes too. Reopen brings the brief back. A new hand-off shows a new prompt.
 
 ### Copy the brief
 
-At the stage New, the decision card has Copy brief. On a project with no agent webhook, owners and admins see Copy brief for an agent in its place. It records the hand-off and puts the brief on the clipboard.
+From 23 November 2026, Copy brief is in the brief's drawer: click Preview the brief or press B. At the stage New, on a project with no agent webhook, owners and admins also have Copy brief in the decision box. Copy brief records the hand-off and puts the brief on the clipboard.
 
 1. Open the case.
 
-   Result: The decision card is at the top of the side panel.
+   Result: The decision box is beside NOW. On a narrow page, it is under the stage question.
 
 2. Click **Copy brief**.
 
 ### Write a GitHub issue yourself
 
-1. In the main column of the case, go to **What the agent receives**.
+1. In the Case file, click **What the agent receives**.
 
 2. Under **GitHub repository**, enter the repository as `owner/name`.
 
@@ -255,7 +302,7 @@ At the stage New, the decision card has Copy brief. On a project with no agent w
 
 | Message | Where | What it means | What to do |
 |---|---|---|---|
-| "The brief is held back until its people check passes. It cannot be copied yet." | The case page | Sequential cannot check the brief for known people. Until then, Copy brief, Copy brief for an agent and Write a GitHub issue yourself do not work. The case and its evidence still show. | — |
+| "The brief is held back until its people check passes. It cannot be copied yet." | The case page | Sequential cannot check the brief for known people. Until then, Copy brief and Write a GitHub issue yourself do not work. The case and its evidence still show. | — |
 | "The clipboard is not available here." | When a copy fails | The copy failed. | — |
 | "Remembered in this browser only" | GitHub repository | Sequential remembers the repository in this browser only, for each project. | — |
 | "Type the repository as owner/name to open an issue." | The hint under GitHub repository | Write a GitHub issue yourself is off. The hint under the field says why. | — |
@@ -264,8 +311,8 @@ At the stage New, the decision card has Copy brief. On a project with no agent w
 
 To hand cases to a coding agent:
 
-- [Hand to an agent](#hand-to-an-agent): owners and admins hand a case to their own coding agent from the decision card.
-- [Let your agent resolve cases](#let-your-agent-resolve-cases): copy a prompt for your coding agent from the bar on Cases.
+- [Hand to an agent](#hand-to-an-agent): owners and admins hand a case to their own coding agent from the decision box.
+- [Let your agent resolve cases](#let-your-agent-resolve-cases): copy a prompt for your coding agent from the bar in Problems › Cases.
 - [Set up the agent webhook](#set-up-the-agent-webhook): Send to webhook posts the fix brief to whatever starts your coding agent.
 
 ### What the brief holds
@@ -274,49 +321,50 @@ To hand cases to a coding agent:
 - From 15 October 2026, when an open case had no occurrence in the last 7 days, the brief says "Not seen since" the last time, "(more than 7 days). Check that it still happens before you change code." Its definition of done then says that zero occurrences after a change do not show a fix. For an agent, `list_findings` and `get_finding` give `quiet_since`: the last occurrence of such a case. For any other case, `quiet_since` is `null`.
 - From 9 October 2026, the brief has a Steps before it happened section. It shows the last steps before the case in up to 2 sample sessions, sessions with a recording first, and up to 6 steps for each: the pages that the person opened, as route templates, the clicks and the form submits, the names of custom events and the errors. In the copy that a token, an agent, a webhook or a hand-off gets, a click or a form step reads "(element text withheld)", and a click case says "Element text: withheld" and masks the selector. From 2 November 2026, a click step and a click case quote the label when it is made only of common interface words, and the selector keeps its class names and ids that are made only of such words, such as `.add-to-cart`. From 11 October 2026, the brief that you copy in the app is the same copy. The text of each step is in its own quoted block, up to 60 characters, redacted and screened like every quote. The section quotes at most 1,200 bytes in all. It never shows the properties of custom events. When a session has a recording, the section links to the replay at that moment. The link contains the session id, only when the id has 8 to 64 letters, digits and hyphens.
 - The brief tells an agent to call `link_fix` only when the agent's token can call it.
-- From 9 November 2026, the brief ends with a Report section, the one instruction for the end of a fix. It tells the agent to name the case: "Fixes F-12" in the pull request description, and the trailer `Sequential-Finding: F-12` on the fix commit. Then it says who records the release that ships the fix. When a token recorded a release of the project's environment in the last 30 days, it says "Your release step records releases: do not call record_release." Else it tells the agent that Sequential measures the fix only after a release that names the case is recorded, and to tell you that a release step (CI or the Sequential CLI) can record it. From 10 November 2026, it also names an agent connected with "Also: it records releases" ticked. From 11 November 2026 (brief@17), it also names an owner or an admin with "The fix is live" on the case's page. An agent that can record releases is told how to record it.
+- From 9 November 2026, the brief ends with a Report section, the one instruction for the end of a fix. It tells the agent to name the case: "Fixes F-12" in the pull request description, and the trailer `Sequential-Finding: F-12` on the fix commit. Then it says who records the release that ships the fix. When a token recorded a release of the project's environment in the last 30 days, it says "Your release step records releases: do not call record_release." Else it tells the agent that Sequential measures the fix only after a release that names the case is recorded, and to tell you that a release step (CI or the Sequential CLI) can record it. From 10 November 2026, it also names an agent connected with the permission "record releases". From 11 November 2026 (brief@17), it also names an owner or an admin with "The fix is live" on the case's page. An agent that can record releases is told how to record it. From 14 December 2026 (brief@23), it also tells the agent to put `Sequential-Finding: F-12` in the commit message and "Fixes F-12" in the pull request, so that the release step names the case. When the release step named no case in the last 30 days, it says so, and when Sequential cannot check the release step, it says that too.
 - The first lines of the brief give its screening state. If they say "screen paused, N quoted passages withheld", each quoted passage reads `[instruction-like text removed]`. Sequential could not check its allowance. Open the case again later and copy the brief again.
+- From 3 December 2026 (brief@19), the brief of a case at a measured stage with a recorded fix release has one more line near the top: "A release that names F-<n> as its fix has released_at <YYYY-MM-DD HH:MM> UTC. Before you change code, check what Sequential measured since that release, with get_verification (scope findings:verify) or on the case page: the fix may already be live."
 
 ### Hand to an agent
 
-Owners and admins hand a case to their own coding agent from the decision card. The agent opens the pull request, and you review it.
+Owners and admins hand a case to their own coding agent from the decision box. The agent opens the pull request, and you, or your agent, review it.
 
-- When the project has no agent webhook, the button is Copy brief for an agent. It records the hand-off and puts the brief on the clipboard: "Brief copied. Paste it into your coding agent." If the browser refuses the copy, the card shows the prompt and the brief to copy.
-- When the webhook is ready, the button is Hand to an agent. It records the hand-off, then shows a prompt to copy. From 1 November 2026, it starts with a line that names the project by its slug, for example "Use the Sequential tools on the project "shop": pass project "shop" to every call that takes a project argument." Then: "Fix Sequential finding F-12. Read its brief with get_fix_brief (number 12) and follow it, including its Report section." Copy prompt and Copy the brief copy them.
+- When the project has no agent webhook, the button is Copy brief. Before 23 November 2026, it was Copy brief for an agent. It records the hand-off and puts the brief on the clipboard: "Brief copied. Paste it into your coding agent." If the browser refuses the copy, the box shows the prompt and the brief to copy.
+- When the webhook is ready, the button is Hand to an agent. It records the hand-off, then shows a prompt to copy. From 1 November 2026, it starts with a line that names the project by its slug, for example "Use the Sequential tools on the project "shop": pass project "shop" to every call that takes a project argument." Then: "Fix Sequential finding F-12. Read its brief with get_fix_brief (number 12) and follow it, including its Report section." Copy prompt and Copy brief copy them.
 - Your agent needs Sequential connected, with a token that has `findings:read`. See [Agent tools](/docs/agent-tools).
-- Send to webhook appears only when the project has a webhook that is turned on, and the server can sign webhooks. From 26 October 2026, Sequential's hosted service signs webhooks.
+- Send to webhook is under More ▾. It appears only when the project has a webhook that is turned on, and the server can sign webhooks. From 26 October 2026, Sequential's hosted service signs webhooks.
 - Sequential records the hand-off before it shows the prompt. If it cannot check all the quoted text in the brief, it sends nothing and says so. Try again in a minute.
-- The server refuses another hand-off of the same case for 7 days after the last one that succeeded. Until then, the card says "You can hand it to an agent again on" a date. A refused hand-off says "This case went to an agent recently, or a request is waiting. It can go again after 7 days."
-- After that date, the card offers the hand-off again. On a case with a result such as No change, the button is Hand back to an agent.
-- A dismissed case, or one with a fix link, cannot be handed over. With a link, the card says "A fix is linked. Unlink it to hand the case back to an agent."
-- An agent can also ask for a draft, with the tool `request_fix_draft` and a token that has `findings:draft`. The card then shows "An agent asked to take this case" with the time, and the pill Waiting on you. Owners and admins see "Approve to send it the brief." and choose Approve hand-off or Decline. Approve hand-off gives you the prompt and the brief to paste. The agent never receives the brief from this request. To record the request, Sequential prepares the brief and checks its quoted text. If Sequential cannot prepare the brief now, it refuses the request with `screen_incomplete`: "The finding's brief could not be rendered right now. Try again later." From 13 November 2026, dismissing the case ends a request that still waits, so the card shows the dismissal and no request to approve. A hand-off that an owner or admin already approved does not change. Reopen does not bring the request back: the agent asks again. An agent cannot ask on a dismissed case, also when the dismissal comes while Sequential prepares the brief: it gets 409 `dismissed`, "This finding was dismissed; a person must reopen it first." Two rare answers changed on the same day. A case that is deleted while the request is made answers 404 `not_found`, "No such finding." And when another change to the same case keeps it busy for too long, the request gets 503 `dispatch_unavailable` with a wait of 5 seconds: "The request could not be recorded right now. Try again in a few seconds." Sequential records nothing then, and the agent can ask again. A person's hand-off gets the same 503, with `Retry-After: 5`.
+- The server refuses another hand-off of the same case for 7 days after the last one that succeeded. Until then, the box says "You can hand it to an agent again on" a date. From 23 December 2026, on that day itself it says "today, after" a time. From 23 December 2026, a refused hand-off names the day or the time too, when the app can read it. When another request or hand-off of the case came first, it says "There is already a request or a hand-off for this case." When the app finds neither, it says "This case could not be handed to an agent just now. Try again later."
+- After that date, the box offers the hand-off again. On a case with a result such as No change, the button is Hand back to an agent.
+- A dismissed case, or one with a fix link, cannot be handed over. With a link, the box says "A fix is linked. Unlink it to hand the case back to an agent."
+- An agent can also ask for a draft, with the tool `request_fix_draft` and a token that has `findings:draft`. The card then shows "An agent asked to take this case" with the time, and the pill Waiting on you. Owners and admins see "Approve to send it the brief." and choose Approve hand-off or Decline. Approve hand-off gives you the prompt and the brief to paste. The agent never receives the brief from this request. To record the request, Sequential prepares the brief and checks its quoted text. If Sequential cannot prepare the brief now, it refuses the request with `screen_incomplete`: "The finding's brief could not be rendered right now. Try again later." From 13 November 2026, dismissing the case ends a request that still waits, so the page shows the dismissal and no request to approve. A hand-off that an owner or admin already approved does not change. Reopen does not bring the request back: the agent asks again. An agent cannot ask on a dismissed case, also when the dismissal comes while Sequential prepares the brief: it gets 409 `dismissed`, "This finding was dismissed; a person must reopen it first." Two rare answers changed on the same day. A case that is deleted while the request is made answers 404 `not_found`, "No such finding." And when another change to the same case keeps it busy for too long, the request gets 503 `dispatch_unavailable` with a wait of 5 seconds: "The request could not be recorded right now. Try again in a few seconds." Sequential records nothing then, and the agent can ask again. A person's hand-off gets the same 503, with `Retry-After: 5`.
 - `request_fix_draft` writes, so it is not on `/mcp/readonly`. claude.ai never gets `findings:draft`: it cannot be granted through OAuth.
-- Members and viewers do not see Copy brief for an agent, Hand to an agent or Approve hand-off. Others see "An owner or admin can approve it."
-- On the case page, E hands off or approves, X declines or dismisses, and B shows or hides the brief. A dismissed case has no B.
+- Members and viewers do not see Hand to an agent, the Copy brief of the decision box or Approve hand-off. They can use Copy brief in the brief's drawer. Others see "An owner or admin can approve it."
+- On the case page, E hands off or approves, X declines or dismisses, and B opens the brief's drawer. A dismissed case has no B.
 
 ### Let your agent resolve cases
 
-From 2 November 2026, a bar under the header of Cases gives you a prompt for your coding agent, such as Claude Code or Cursor, with the Sequential connector, in the repository of your app. It says, for example, "Let your agent resolve 6 open cases · likely noise left out".
+From 2 November 2026, a bar in Problems › Cases gives you a prompt for your coding agent, such as Claude Code or Cursor, with the Sequential connector, in the repository of your app. From 14 December 2026, the bar is under the list of cases, or under the board or the empty state. Before, it was under the header. It says, for example, "Let your agent resolve the 6 open cases · likely noise left out". From 25 December 2026, it takes only the cases that need work when you choose nothing, and it says how many it leaves out and why, for example "Let your agent resolve the 1 case that needs work · left out: 2 with a shipped fix, 3 likely noise". A case needs work when it is open, with no request waiting for approval and no hand-off in the last 7 days. The first time that you copy its brief, or that your agent gets it with `findings:link`, is a hand-off too. A case with a linked or shipped fix is left out, unless the fix did not help or could not be measured. From 9 December 2026, while New this week shows, it names the cases in that list as new, for example "Let your agent resolve the 4 new cases", or from 25 December 2026, when you choose nothing, "the 4 new cases that need work".
 
-- Copy prompt copies the prompt at once: all open cases, without the likely noise. The button says "Copied" for a moment.
-- Customize opens the choices: New, All open or Selected. With Selected, select the cases in the list. Leave out likely noise and Leave out quiet cases each show how many cases they leave out. A quiet case is open, with no occurrence in the last 7 days. The panel shows the count and the prompt, which you can read but not edit. Its Copy prompt is under the prompt.
+- Copy prompt copies the prompt at once: the cases that need work, without the likely noise. Before 25 December 2026, it was all open cases, without the likely noise. The button says "Copied" for a moment.
+- Customize opens the choices: Needs work, New, All open or Selected. From 9 December 2026, when one of your own agent connections in this project is live and can read cases, the panel starts with "You're all good: your agent is connected." Otherwise it says what the agent does with the prompt. With Selected, select the cases in the list. Leave out likely noise and Leave out quiet cases each show how many cases they leave out. A quiet case is open, with no occurrence in the last 7 days. The panel shows the count and the prompt, which you can read but not edit. Its Copy prompt is under the prompt.
 - The prompt names the project and the cases by number only, newest first, at most 20. It never holds a case title. With more, it says "The newest 20 of 34 cases are in the prompt."
-- For each case, the prompt tells the agent to call `get_fix_brief`, find the cause in your code, fix it with a test, and do what the brief's Report section says. Getting a fix brief marks the case as handed off. From 9 November 2026, the prompt is the same for every role. At the end, it asks the agent to list each case with what it did and its pull request URL, or why it left it.
-- Each open row in the list has its own Copy prompt for that one case.
-- If you have no connection yet, the panel says "No agent connected yet? Connect your agent in Agents."
+- For each case, the prompt tells the agent to call `get_fix_brief`, find the cause in your code, fix it with a test, and do what the brief's Report section says. With `findings:link`, getting a fix brief marks the case as handed off. From 9 November 2026, the prompt is the same for every role. At the end, it asks the agent to list each case with what it did and its pull request URL, or why it left it.
+- From 9 December 2026, the rows and the groups in the list have no Copy prompt of their own. To give the agent one case, choose Selected and select it. Before, each open row had its own Copy prompt for that one case.
+- If you have no connection yet, the panel says "No agent connected yet? Connect your agent in Settings › Connected agents."
 - If the copy fails, the panel opens so that you can select the prompt and copy it.
 
 The pull request alone does not measure the fix. Sequential measures a release that names the case. See [Releases from GitHub: changes and case ids](#releases-from-github-changes-and-case-ids). An owner or an admin can also record the release on the case page. See [Record that the fix is live](#record-that-the-fix-is-live).
 
 ### What counts as a handoff
 
-- Copy brief, Copy brief again and Write a GitHub issue yourself in the app.
-- Copy brief for an agent, Hand to an agent, Send to webhook and Approve hand-off, once Sequential has recorded the hand-off. A webhook send that fails does not count. The audit log records it as `finding.dispatched`, not `finding.handed_off`.
-- A token that reads the case or its brief. GET `/api/findings/:n` carries the fix brief, so it counts as a handoff. So do GET `/api/findings/:n/brief`, the `get_fix_brief` tool and POST `/api/agent/get_fix_brief`.
+- Copy brief and Write a GitHub issue yourself in the app.
+- Hand to an agent, Send to webhook and Approve hand-off, once Sequential has recorded the hand-off. A webhook send that fails does not count. The audit log records it as `finding.dispatched`, not `finding.handed_off`.
+- A token that holds `findings:link` and gets the fix brief with the `get_fix_brief` tool, over MCP or POST `/api/agent/get_fix_brief`. From 7 December 2026, GET `/api/findings/:n` and GET `/api/findings/:n/brief` give the same brief but do not hand the case off.
 
 These do not count: opening the case in the app, the cases list, and the `get_finding` tool. A token request that Sequential refuses, because it could not screen the brief, does not count either.
 
-The `get_fix_brief` tool tells MCP clients that it changes data. Its `readOnlyHint` is false, its `destructiveHint` is false and its `idempotentHint` is true. Its description says that the call writes. If the case has no hand-off time yet, the call sets it to now and records `finding.handed_off` in the audit log. Only a case at the stage `new` then shows `handed_off`. Each call also records a delivery of the brief. If a write fails, the agent still gets the brief. A client can then ask you before it calls the tool. A token with `findings:read` can still call it.
+The `get_fix_brief` tool tells MCP clients that it changes data. Its `readOnlyHint` is false, its `destructiveHint` is false and its `idempotentHint` is true. Its description says that the call writes. With `findings:link`, if the case has no hand-off time yet, the call sets it to now and records `finding.handed_off` in the audit log. Only a case at the stage `new` then shows `handed_off`. Each call also records a delivery of the brief. If a write fails, the agent still gets the brief. A client can then ask you before it calls the tool. A token with `findings:read` can still call it.
 
 Sequential keeps the time of the first handoff. The audit log records only that first handoff, as `finding.handed_off`. See [Audit log](/docs/audit-log).
 
@@ -329,10 +377,10 @@ Owners and admins set up the webhook under Settings › Project › Where hand-o
 - The line under the field reads "An https:// address on the standard port, with no user name, password, #part or IP address." For an address that Sequential refuses, it says why, for example "Use an https:// address on the standard port (443), with no user name, password or #part."
 - Send a test posts a test body with no case in it, and tells you whether your webhook answered.
 - New signing secret… makes a new secret after you click Make a new secret, and shows it once. The old secret stops working at once. Sequential cannot show a secret again.
-- Each delivery is a POST with a JSON body of five fields: `finding`, `revision`, `template_version`, `finding_url` and `brief_markdown`, the screened fix brief. It holds no user ids, emails or recordings. Its Steps before it happened section can hold a replay link with a session id.
+- Each delivery is a POST with a JSON body of five fields: `finding`, `revision`, `template_version`, `finding_url` and `brief_markdown`, the screened fix brief. It holds no recordings, and Sequential never adds a user id or an email to it. An error message or a page path that the brief quotes can still contain one. `finding_url` is the address of the case page with its project, for example `<app address>/findings/28?project=<project id>`. Its Steps before it happened section can hold a replay link with a session id.
 - Each delivery is signed. The header `X-Sequential-Signature` is `t=<unix seconds>,v1=<hex>`, where `v1` is the HMAC-SHA256 of `<t>.<raw body>` with your secret. With a new secret, the section says how your receiver checks it.
 - Sequential sends once per click and waits up to 5 seconds. It does not follow redirects, and it refuses an address in a private network. A test counts too: a project can send up to 20 a day.
-- If a send fails, the case says why, for example "Your webhook did not take the brief: it did not answer in time."
+- If a send fails, the case says why, for example "The hand-off to your webhook failed: it did not answer in time."
 - From 26 October 2026, Sequential's hosted service signs webhooks. Each project's secret comes from the server's signing key. A server without a signing key says "This server has no signing key, so it cannot post hand-offs, test the webhook or make a signing secret yet." There, cases offer only the copy.
 - From 8 November 2026, beside the address, the section shows On or Off and when it was set, for example "Set 3 hours ago". Under it, one line says what the state means, and rows follow. While the webhook is on, the line is "When a case is handed to an agent by webhook, Sequential posts its brief to this address." "Posts" says "The case’s brief, its number and its link, signed with your signing secret". "Tries" says "Once. Only a 2xx answer counts as delivered; there is no retry." "Limit" says "20 posts a day (UTC) for this project, tests included".
 - From 8 November 2026, while the webhook is off, the line is "The webhook is off, so a hand-off is copied as a prompt or opened as an issue instead." One row, "Posts", says "Only a test, when you send one". With no webhook, the line is "No webhook is set, so a hand-off copies the case’s brief for you to paste into a coding agent." and there are no rows.
@@ -340,11 +388,11 @@ Owners and admins set up the webhook under Settings › Project › Where hand-o
 
 ## Link the fix
 
-1. On the case, go to **Fix**.
+1. On the case, click **Link a fix** in the decision box.
 
-   Result: It is a card of its own in the side panel. On a narrow page, it comes after the main column.
+   Result: At Handed off, Link a fix is a button in the box, and the main button while the agent has not linked a fix. At other stages, it is under More ▾ › Record the fix. From 23 November 2026, the form opens in the box when you click it. Before, the form was in the Fix card of the side panel.
 
-2. Under **Fix**, paste the address of the pull request, commit or issue.
+2. Paste the address of the pull request, commit or issue.
 
 3. Keep the list next to it at **Auto**, or choose the kind: Pull request, Commit or Issue.
 
@@ -356,7 +404,7 @@ Owners and admins set up the webhook under Settings › Project › Where hand-o
 
    Link stays off until the address starts with `https://`. With Auto, Sequential tells the kind from the path of the address. If it cannot tell, choose the kind and click Link again. See [Links in detail](#links-in-detail).
 
-To remove a link, click × next to it. It acts at once. It does not ask you to confirm.
+To remove a link, click × next to it: in NOW at Handed off and Fix linked, else on the link's entry in the Fix timeline. From 22 November 2026, Sequential asks "Remove this link?". Click Remove, or Keep it. Before, it acted at once.
 
 | Who | Add a link | Remove a link |
 |---|---|---|
@@ -382,7 +430,7 @@ The form shows only on an open case.
 
 From 11 November 2026, an owner or an admin can say on the case page when a fix went live. Sequential then records a release that names the case, and measures the case as for any release. You need no CI job, no token and no agent.
 
-1. Open the case. In the decision card, click **The fix is live**.
+1. Open the case. In the decision box, click **The fix is live**. At some stages, it is under **More ▾**.
 
    Result: The button shows at New, Handed off and Fix linked. After Improved, No change, Worse, Regressed or Not measured, it says **A new fix is live**.
 
@@ -394,8 +442,8 @@ From 11 November 2026, an owner or an admin can say on the case page when a fix 
 
    Result: For example: "Recorded. Release fix-2026-11-11-1432 names this case. Sequential measures it from 2 hours after that time."
 
-- The form says: "Sequential compares the sessions in the 14 days before this time with the sessions that start 2 hours or more after it, for up to 28 days." For a case from your server, it says: "Sequential compares how often your server reported it in the 14 days before this time with the days from 2 hours after it. It needs at least 7 days, and your server must keep sending events."
-- When no browser event carries that name, Sequential measures by time. Then the card says: "Counting the sessions that started 2 hours or more after the fix went live. Nothing to do until it has enough traffic." See [Release basis and time basis](#release-basis-and-time-basis).
+- The form says: "Sequential compares the sessions in the 14 days before this time with the sessions that start 2 hours or more after it, for up to 28 days, as long as Sequential keeps the case." For a case from your server, it says: "Sequential compares how often your server reported it in the 14 days before this time with the days from 2 hours after it. It needs at least 7 days, and your server must keep sending events."
+- When no browser event carries that name, Sequential measures by time. Then the box says: "Counting the sessions that started 2 hours or more after the fix went live. Nothing to do until it has enough traffic." See [Release basis and time basis](#release-basis-and-time-basis).
 - At Fix linked, an owner or an admin reads: "A fix is linked. When it is live for your users, say so, and Sequential measures it." A member or a viewer reads: "An owner or admin can record that the fix is live." They have no button.
 - The button does not show in the demo, for staff who view as a customer, on a case that is not open, or while an agent asks to take the case.
 - The form never changes a release that is recorded. To name the case in a recorded release, use Name a release on the case page. See [Mark a release](#mark-a-release).
@@ -408,7 +456,7 @@ From 11 November 2026, an owner or an admin can say on the case page when a fix 
 | "Give the date and time the fix went live." | The fix is live | Live since is empty, or not a date and time. | — |
 | "That time does not exist on that day." | The fix is live | The clock skips that time on that day, for example when summer time starts. Give another time. | — |
 | "The time is later than now." | The fix is live | Give a time that is not in the future. | — |
-| "This time is before the case opened, so it cannot be the fix." | The fix is live | Give a time after the case opened. | — |
+| "This time is before the case was first seen, so it cannot be the fix." | The fix is live | Give a time no earlier than the day and time the case was first seen. The Case file shows the day: First seen. | — |
 | "Release 2.4.0 (…) already names this case and is not earlier. Sequential measures against the latest release." | The fix is live | A release at this time or later names the case. Give a later time. | — |
 | "A release name is 1 to 64 letters, digits or signs, with no spaces." | The fix is live | Change the name. | — |
 | "Release 2.4.0 exists already, recorded for …. Name this case in it under “Name a release”, or change the name." | The fix is live | A release with this name is recorded at another time. The form does not change it. | — |
@@ -424,15 +472,17 @@ From 11 November 2026, an owner or an admin can say on the case page when a fix 
 
 A release marker tells Sequential that you shipped a version, and which cases it is for. From 11 November 2026, an owner or an admin can also record one on the case page, with no token. See [Record that the fix is live](#record-that-the-fix-is-live).
 
-Record the marker with POST `/api/releases`. Name the cases in `finding_ids`, for example `["F-12"]`. The token needs the `releases:write` scope, for example a project access token (`sq_pat_…`) with that scope. An agent can use the `record_release` tool. From 10 November 2026, an agent connected through claude.ai or ChatGPT can use it too, when an owner, an admin or a member ticked "Also: it records releases" for it. See [Connect claude.ai](/docs/connect-claude-ai#the-consent-page).
+Record the marker with POST `/api/releases`. Name the cases in `finding_ids`, for example `["F-12"]`. The token needs the `releases:write` scope, for example a project access token (`sq_pat_…`) with that scope. An agent can use the `record_release` tool. From 10 November 2026, an agent connected through claude.ai or ChatGPT can use it too, when an owner, an admin or a member chose Full access or ticked "Record releases" for it. See [Connect claude.ai](/docs/connect-claude-ai#the-consent-page).
 
 Sequential checks each release that an agent records, from an agent connection or from an access token marked for an agent. A CI token gets none of these checks. One call names at most 5 cases. Each case must be an open case of this project. It must have opened at or before the release time. It must not have come back after its last fix. An agent cannot name a case again that a person removed from this release. One case that fails refuses the whole call, for example with "F-12 is not a case in this project." Sequential screens the title, the notes and the change list. It drops a text that fails the screen, and the answer lists it under `adjusted`. Daily limits apply to each agent and to each project. See [Limits](/docs/limits).
 
-In CI, install the package `@usesequential/release-cli` (Node.js 18 or later). Its command is `sequential-release`. In GitHub Actions, use `usesequential/release-action@v0`. For example:
+In CI, install the package `@usesequential/release-cli` (Node.js 18 or later). Its command is `sequential-release`, for example:
 
 ```text
 npx @usesequential/release-cli --version <v>
 ```
+
+In GitHub Actions, you can use `usesequential/release-action@v0` instead. It runs the same command with no npx. See [Without npx: the GitHub Action](/docs/cli#without-npx-the-github-action).
 
 `SEQUENTIAL_RELEASES_TOKEN` is required. It is a project access token (`sq_pat_…`) of one project, with the `releases:write` scope. Always pass it from a secret store. See [The sequential-release command](#the-sequential-release-command).
 
@@ -440,7 +490,7 @@ Use a build id as the version, such as the commit sha or the number of the CI bu
 
 With the Sequential SDK, add `data-release` to the tag, for example `data-release="2.14.1"`, or call `sequential.register({ $release: '2.14.1' })` on each page load, so that every event carries the release name. See [Sequential SDK](/docs/sequential).
 
-Sequential shows the version of a recorded marker to your team and to agents as the name of the release, for example in "It came back on fe@3 in 4 sessions.". So do not put text there that a person outside your team can set.
+Sequential shows the version of a recorded marker to your team as the name of the release, and to agents when a person or your CI recorded it, for example in "It came back on fe@3 in 4 sessions.". So do not put text there that a person outside your team can set.
 
 When a marker names no environment, it gets the project's environment.
 
@@ -466,20 +516,20 @@ For one repository with several projects, write the project key before the numbe
 
 > **Recording a version again**
 >
-> If you record a version again for the same environment, the new marker replaces the old marker: its commit, its time and its texts. From 6 November 2026, it keeps the cases that the old marker names and adds the new ones after them. Together they can be at most 50: Sequential refuses a call with more, and cuts nothing. Only a person removes a case from a release, in the app. From 10 November 2026, a token or an agent connection cannot record a version that a person retracted: Sequential refuses with "A person retracted this release." From 10 November 2026, an agent that a member connected cannot replace a version that your release pipeline or a person recorded. Sequential refuses, for example with "Version 2.4.0 was recorded by your release pipeline or by a person. An agent that a member connected cannot change it. Ask an owner or an admin." An agent that an owner or an admin connected can replace it. See [Changes](/docs/changes). Without `released_at`, the new marker gets the time of the call, so the marker moves.
+> If you record a version again for the same environment, the new marker replaces the old marker: its time, its texts and, if you send one, its commit. Before 16 December 2026, a call without a commit removed the stored commit. From 16 December 2026, a call with another commit starts the checks of the cases that the release names again from nothing, and a time that is not later than the old marker's becomes the time of the call. Sequential tells sessions apart by version and time, not by commit. If you reuse a version, sessions of the older build can still count after the new time. To keep builds apart, give each build its own version. From 6 November 2026, it keeps the cases that the old marker names and adds the new ones after them. Together they can be at most 50: Sequential refuses a call with more, and cuts nothing. Only a person removes a case from a release, in the app. From 10 November 2026, a token or an agent connection cannot record a version that a person retracted: Sequential refuses with "A person retracted this release." From 10 November 2026, an agent that a member connected cannot replace a version that your release pipeline or a person recorded. Sequential refuses, for example with "Version 2.4.0 was recorded by your release pipeline or by a person. An agent that a member connected cannot change it. Ask an owner or an admin." An agent that an owner or an admin connected can replace it. See [Changes](/docs/changes). Without `released_at`, the new marker gets the time of the call, so the marker moves.
 
 ### Name a case in a release on its page
 
-From 9 November 2026, a case page has the card Releases that name this case, under Fix. It lists the releases of the project's environment that name the case, the newest first. With no such release, it says "No release names this case yet." From 12 November 2026, a dismissed case does not ask for a release. Its card has no Name a release, and it shows only when a release names the case already: the list stays, and an owner or an admin can still click Remove from this release. With no such release, the card is not shown. Did the fix work? is not shown either while it only says "No release names F-12 yet. Sequential measures a fix once a release names it." Reopen brings them back. From 11 November 2026, an owner or an admin also reads, for example: "When the fix is live, use “The fix is live” on this page."
+From 9 November 2026, the case page lists the releases of the project's environment that name the case, the newest first. From 23 November 2026, they are lines in NOW from Fix linked. At Fix linked with no such release, NOW says "No release in production names this case yet." The name of your project's environment replaces production. At New and Handed off, and on a dismissed case, each release that names the case is an entry of the Fix timeline. From 16 December 2026, a release that went live before the case was first seen is listed too, with "It went live before this case was first seen, so it cannot hold the fix: Sequential does not measure this case against it." When every release in NOW is such a release, an owner or an admin also reads the sentence about The fix is live. Before, the list was the card Releases that name this case, under Fix. From 12 November 2026, a dismissed case does not ask for a release. It has no Name a release, and an owner or an admin can still click Remove from this release. With no such release, the measurement is not shown either. From 22 November 2026, the measurement shows on a case only when it has something to say: a result, a release that names the case, a fix link that counts, or that Sequential could not check the releases. It no longer says "No release names F-12 yet." Reopen brings them back. From 11 November 2026, an owner or an admin also reads, for example: "When the fix is live, use “The fix is live” on this page."
 
-Only an owner or an admin can change the list. A member or a viewer sees the list without buttons. The demo, and staff who view as a customer, see no buttons either. A token cannot use the card: an agent or your CI names cases when it records the release.
+Only an owner or an admin can change the list. A member or a viewer sees the list without buttons. The demo, and staff who view as a customer, see no buttons either. A token cannot use these buttons: an agent or your CI names cases when it records the release.
 
-- To name the case in a release: under Name a release, choose the release in Release to name, then click Name. The list offers only releases of the project's environment that came after the case opened and do not name the case yet. The card says "Sequential measures this case against the release you name."
-- To remove the case from a release: click Remove from this release. The card asks "Remove this case from release 2.4.0?" Click Remove, or Keep it to change nothing. "Sequential stops measuring this case against it."
+- To name the case in a release: click Name a release in the decision box. At stages other than Fix linked, it is under More ▾. Choose the release in Release to name, then click Name. The list offers only releases of the project's environment that went live since the case was first seen and do not name the case yet. The form says "Sequential measures this case against the release you name."
+- To remove the case from a release: click Remove from this release, on the release's line in NOW from Shipped, else on its entry in the Fix timeline. Sequential asks "Remove this case from release 2.4.0?" Click Remove, or Keep it to change nothing. "Sequential stops measuring this case against it."
 
-After a change, Sequential measures the case again at once. The card then says, for example, "Release 2.4.0 names this case now. Sequential measures it again." or "Release 2.4.0 no longer names this case."
+After a change, Sequential usually measures the case again at once. In a project with a lot of traffic, it does so in an hourly check, so it can take an hour or more. The page then says, for example, "Release 2.4.0 names this case now. Sequential measures it again." or "Release 2.4.0 no longer names this case."
 
-From 10 November 2026, the card lists every release of the environment that names the case, also an older one. A retracted release is not listed. The choices under Name a release come from the newest 100 releases. When there are 100 or more, the card says "The choices come from the newest 100 releases."
+From 10 November 2026, the page lists every release of the environment that names the case, also an older one. A retracted release is not listed. The choices under Name a release come from the newest 100 releases. When there are 100 or more, the form says "The choices come from the newest 100 releases."
 
 Sequential refuses a change, with these words:
 
@@ -547,35 +597,38 @@ One repository, several projects. A case number belongs to one project: `F-12` c
 
 ## Read the result
 
-The Did the fix work? card on the case shows the measurement for the newest release that names the case.
+From 23 November 2026, NOW shows the measurement for the newest release that names the case, under the stage question. Before, it was the Did the fix work? card.
+
+A release’s page counts what happened to the cases it named, such as fixed (held, still watched, incomplete watch or came back), improved, no change, worse, still measuring and not measured. A result that Sequential shows but does not count, for example one measured before Sequential tracked builds, is listed apart as not counted. A fix held when no new occurrence came in the 30 days after Sequential measured it as fixed. When Sequential could not read all of the 30 days after a fix, or changed how it counts the problem during them, its watch is incomplete, and the release’s page does not call it held. Agents read the same counts in list_changes and get_change, as release.fix_outcomes.
 
 ### Before the first measurement
 
 | Message | Where | What it means | What to do |
 |---|---|---|---|
-| "No release names F-12 yet. Sequential measures a fix once a release names it." | Did the fix work? | No marker for the project's environment names the case. A marker for another environment does not count. | Name the case in `finding_ids` of the marker. Check the `environment` that your CI job sends. An owner or an admin can also click **The fix is live** on the case page. See [Mark a release](#mark-a-release). |
+| "No release names F-12 yet. Sequential measures a fix once a release names it." | The case page, in NOW | Before 22 November 2026: no marker for the project's environment names the case. A marker for another environment does not count. From 22 November 2026, the page does not show this line: Did the fix work? stays hidden until a release since the case was first seen names the case. | Name the case in `finding_ids` of the marker. Check the `environment` that your CI job sends. An owner or an admin can also click **The fix is live** on the case page. See [Mark a release](#mark-a-release). |
 
-After the first measurement, the card shows:
+After the first measurement, NOW shows:
 
-- The stage pill and one sentence that says what the rate did.
+- One sentence that says what the rate did. From 22 November 2026, it has no stage pill: the decision box shows the stage.
 - When both windows were counted, two bars with the Before and After rates on one scale, each with its percent.
-- From 9 November 2026, on a case counted in sessions whose summary at the top already shows the before and after bars, the card shows the stage in words in place of its own bars, for example "The rate fell since the fix, but not to zero."
-- Under the bars, how many sessions it needs after the release.
-- A line that says these are counts, not causes, and how long ago Sequential computed them, then a link to the release.
+- From 9 November 2026, on a case counted in sessions whose summary at the top already shows the before and after bars, NOW shows the stage in words in place of its own bars, for example "The rate fell since the fix, but not to zero." From 22 November 2026, it shows neither: the bars at the top say it. From 8 December 2026, these bars are under the chart of How often: Before 2.4.0 and After, each with its count of sessions, for example "12 of 300 sessions". When How often cannot show its chart, NOW shows its own bars and its sentence.
+- How many sessions it needs after the release. From 22 November 2026, only while Sequential still measures, or once enough sessions came. From 23 November 2026, a meter shows it, for example "To call it · 80 of 120 sessions".
+- A line that says these are counts, not causes, and how long ago Sequential computed them.
+- The release that names the case, as a link, for example "Release 2.4.0 · Nov 19 · Faster checkout →". The title is the release's own title, when it has one.
 
-The card compares two groups of sessions. Other changes can move the rate too, for example another release or a change in traffic. The card lists the ones that Sequential can see. It cannot see all of them.
+The measurement compares two groups of sessions. Other changes can move the rate too, for example another release or a change in traffic. NOW lists the ones that Sequential can see. It cannot see all of them.
 
-### Messages on Did the fix work?
+### Messages about the result
 
 | Message | Where | What it means | What to do |
 |---|---|---|---|
-| "A fix is linked. Sequential measures it once a release names this case: your release step, your agent, or an owner or admin in Sequential can record it." | Did the fix work? | Before the first measurement: a pull request, commit or issue link is on the case. | Record the release with the case in `finding_ids`. From 10 November 2026, an agent connected through claude.ai or ChatGPT can record it with `record_release`, when "Also: it records releases" was ticked. From 9 November 2026, an owner or an admin can also name the case in a recorded release, under Releases that name this case. From 11 November 2026, an owner or an admin can click **The fix is live** on the case page. See [Record that the fix is live](#record-that-the-fix-is-live). |
-| "Release v1.4.0 claims to fix it. Measuring starts with the next sessions." | Did the fix work? | A release marker names the case. The first measurement has not run yet. | — |
-| "Sequential could not check the releases just now." | Did the fix work? | Before the first measurement: Sequential could not read the release markers. So it does not say that no release named the case. If Sequential cannot read the markers but has a stored result, it shows that result. | Reload the page. |
-| "Before fe@2: 12 of 300 (4%) sessions hit it. After: 0 of 150 (0%)." | Did the fix work? | An example of the one sentence next to the stage pill, after the first measurement. It says what the rate did. | — |
-| "Counts, not causes: this says what changed, not why. Computed" | Did the fix work? | The line under the bars. Then how long ago, then a link to the release. | — |
-| "Release fe@2: the cases it named and what else changed around it" | Did the fix work? | The link to the release. | — |
-| "80 of 120 sessions needed after the release to call it." | Did the fix work? | The result is Measuring. The card gives the count so far and the count needed. | — |
+| "A fix is linked. Sequential measures it once a release in production, released since the case was first seen, names this case: your release step, your agent, or an owner or admin in Sequential can record it." | The case page, in NOW | Before the first measurement: a pull request, commit or issue link is on the case. | Record the release with the case in `finding_ids`. From 10 November 2026, an agent connected through claude.ai or ChatGPT can record it with `record_release`, when "Record releases" was ticked. From 9 November 2026, an owner or an admin can also name the case in a recorded release, under Releases that name this case. From 11 November 2026, an owner or an admin can click **The fix is live** on the case page. See [Record that the fix is live](#record-that-the-fix-is-live). |
+| "Release v1.4.0 claims to fix it. Measuring starts with the next sessions." | The case page, in NOW | A release marker names the case. The first measurement has not run yet. | — |
+| "Sequential could not check the releases just now." | The case page, in NOW | Before the first measurement: Sequential could not read the release markers. So it does not say that no release named the case. If Sequential cannot read the markers but has a stored result, it shows that result. | Reload the page. |
+| "Before fe@2: 12 of 300 (4%) sessions hit it. After: 0 of 150 (0%)." | The case page, in NOW | An example of the one sentence in NOW, after the first measurement. It says what the rate did. From 22 November 2026, no stage pill is next to it, and NOW leaves it out when the before and after bars show above it: from 8 December 2026, under the chart of How often. | — |
+| "Counts, not causes: this says what changed, not why. Computed" | The case page, in NOW | The last line of the result. Then how long ago. | — |
+| "Release fe@2 · Nov 19 · Faster checkout →" | The case page, in NOW | The line of the release that names the case, a link to the release. From 23 November 2026. Before, the link said "Release fe@2: the cases it named and what else changed around it". | — |
+| "To call it · 80 of 120 sessions" | The case page, in NOW | The result is Measuring. The meter gives the count so far and the count needed. Before 23 November 2026, it said "80 of 120 sessions needed after the release to call it." | — |
 
 | Result | What it needs |
 |---|---|
@@ -588,7 +641,7 @@ The card compares two groups of sessions. Other changes can move the rate too, f
 | Not measured | Sequential could not compare the two windows. The sentence says why. |
 | Quiet since the fix | Only for a case from your server. See [A case from your server](#a-case-from-your-server). |
 
-Improved, No change and Worse are decided once, at the first run with enough sessions. Regressed and Not measured are final for that release. Fixed is final after 30 days with no session that had it. Quiet since the fix is not final.
+Improved, No change and Worse are decided once, at the first run with enough sessions. Regressed and Not measured are final for that release. Fixed is final after 30 days with no session that had it. When Sequential could not read all of those 30 days, or changed how it counts the problem during them, Fixed is final too, with an incomplete watch. Quiet since the fix is not final.
 
 Before you trust a result, read:
 
@@ -597,12 +650,16 @@ Before you trust a result, read:
 - [The before and after windows](#the-before-and-after-windows)
 - [Notes under the rates](#notes-under-the-rates)
 
+From 25 December 2026, the Brief says under Needs you which results are new since your last visit, for example "New fix results since Friday: F-5 came back · F-1 fixed". It names up to three cases. The day or time is your last visit, not when a problem came back.
+
+The line shows only four results: came back (Regressed), got worse, no change and fixed. It leaves out a fixed result that Sequential does not count, a muted case, and a result whose time Sequential does not know. A visit counts when the Brief was open for 5 seconds. Your browser keeps the time of your last visit, for each project. So the same result can show again in another browser, and there is no line on your first visit.
+
 ### A case from your server
 
 From 25 October 2026, Sequential also measures a fix for a case whose occurrences all came from your server. Such a case has no sessions to count, so Sequential counts occurrences and days. A day is 24 hours from the start of the window.
 
 - Before: from the first occurrence of the case, at most 14 days before the release, up to the release.
-- After: from 2 hours after the release, for at most 28 days. The 2 hours leave out old servers that still run during a deploy.
+- After: from 2 hours after the release, for at most 28 days, as long as Sequential keeps the case. The 2 hours leave out old servers that still run during a deploy.
 - Fixed: no occurrence for at least N days, and your server sent events to Sequential on at least N of those days. N is 7, or 6 × the days on which your server sent events before the release ÷ the days on which the error happened before the release, if that is more. The days on which your server sent events before the release count as at least 7. If this is not met by day 28, the result is Not measured. So a server that sends nothing never reads as fixed.
 - Quiet since the fix: from 4 November 2026, when N is more than 28, no occurrence came in the 28 days after the release, and your server sent events on each of the 28 days. The error happened too rarely before the release for 28 days to prove a fix. So this is not Fixed: the case stays on Open, and the agents do not see it as `confirmed_fixed`. If your server did not send events on one of the 28 days, the result is Not measured. The card says, for example, "No occurrence in the 28 days after backend@41, and your server sent events on all 28. Before it, it happened on 1 of 6 server days: too rare to prove fixed (that needs 42 days). Still watched: if your server reports it again, this case shows it came back."
 - Improved or Worse: from day 7, when the 95 % interval of the occurrences per day after the release ÷ before is wholly below or above 1.
@@ -639,11 +696,11 @@ The sentences say what the rate did, for example "Before fe@2: 12 of 300 (4%) se
 - Otherwise it uses the time basis.
 - Once a measurement is on the release basis, it stays on it.
 - Until the result is final, a measurement on the time basis moves to the release basis once your events carry the release name.
-- From 11 November 2026, when the time of a release moves by 1 second or more, Sequential measures the cases that it names again from the new time, also a result that was final. This happens when a person corrects the time on the release page, and when your CI or an agent records the same version again with another time. A post without a time records the time of the request, so a CI job that records the same version again without a time moves the time too. After a correction on the release page, Sequential starts to measure at once. After a post from CI or an agent, it measures in its next hourly check. See [Changes](/docs/changes).
+- From 11 November 2026, when the time of a release moves by 1 second or more, Sequential measures the cases that it names again from the new time, also a result that was final. This happens when a person corrects the time on the release page, and when your CI or an agent records the same version again with another time. A post without a time records the time of the request, so a CI job that records the same version again without a time moves the time too. After a correction on the release page, Sequential usually starts to measure at once. In a project with a lot of traffic, or after a post from CI or an agent, it measures in an hourly check, so it can take an hour or more. See [Changes](/docs/changes).
 
 ### How many sessions are needed
 
-The needed count is the number of after-window sessions that Sequential needs to tell. While the result is Measuring, the card shows it under the bars, for example "80 of 120 sessions needed after the release to call it."
+The needed count is the number of after-window sessions that Sequential needs to tell. While the result is Measuring, NOW shows it, for example "To call it · 80 of 120 sessions".
 
 - While no session after the release had it: at least 3 sessions, and at least 6 divided by the rate before (the rule of three). For a rate before of 4 %, this is 150.
 - Once a session after the release had it: the number that a two-proportion test needs to show the rate halved, at 95 % and with 80 % power.
@@ -656,8 +713,10 @@ The needed count is the number of after-window sessions that Sequential needs to
 | "It did not happen before fe@2, so there is nothing to compare." | No session in the before window had it, or no session reached the page. The before window is the 14 days before the release. If the case was first seen later, the window starts then. |
 | "The sessions before fe@2 are older than Sequential keeps, so there is nothing to compare." | Some of the data that the before window needs is no longer kept. |
 | "The sessions after fe@2 are past what Sequential keeps, and there was no verdict before they went." | Some of the data that the after window needs is no longer kept. |
-| "Four weeks after fe@2, too few sessions came to tell whether it worked." | 28 days passed and the after window still had too few sessions. |
-| "No session has reported release fe@2 yet, so Sequential does not measure it yet. It checks every hour until 28 days after the release." | From 10 November 2026: an agent recorded the release, and your project's sessions report releases, but no session has reported this version since one day before the release. The version is likely not the string that your app sends as its release. A release that your CI or a person recorded is still measured by time. |
+| "Four weeks after fe@2, too few sessions came to tell whether it worked." | 28 days passed and the after window still had too few sessions. From 9 December 2026, the card says this only when Sequential does not have the session counts. |
+| "Four weeks after fe@2: 40 of the 120 sessions needed came, and none had it. It was rare before (3 of 900), so showing that it at least halved takes 120 sessions without it." | From 9 December 2026, with the counts: 28 days passed, too few sessions came, and none of them had the problem. |
+| "Four weeks after fe@2: 40 of the 120 sessions needed came. 2 had it, against 3 of 900 before: too few to tell whether it halved." | From 9 December 2026, with the counts: 28 days passed, too few sessions came, and some of them had the problem. |
+| "No session has reported release fe@2 yet, so Sequential does not measure it yet. It checks every hour until 28 days after the release, as long as Sequential keeps the case." | From 10 November 2026: an agent recorded the release, and your project's sessions report releases, but no session has reported this version since one day before the release. The version is likely not the string that your app sends as its release. A release that your CI or a person recorded is still measured by time. |
 
 - Not measured is final for that release, except for a release that no session has reported yet: Sequential checks it every hour, and measures the fix if sessions report the version within 28 days of the release. A newer marker that names the case starts a new measurement.
 - When Sequential did not read a window, it never shows the window as 0.
@@ -683,6 +742,7 @@ A note never changes the result. Sequential does not say what moved the rate.
   - On the time basis, every session counts.
   - If one of these sessions had it, the result becomes Regressed. The history says "came back", with the release when Sequential has one.
   - After 30 days with none, Fixed is final.
+  - When Sequential could not read all of those 30 days, or changed how it counts the problem during them, Fixed is final too, with an incomplete watch. The release’s page does not call it held.
 - Regressed and Not measured are final for that release.
 - Quiet since the fix, for a case from your server, is not final. Sequential watches it for as long as the case is open. See [A case from your server](#a-case-from-your-server).
 - A newer marker that names the same case starts a new measurement. The card always shows the newest one.
@@ -695,7 +755,7 @@ A note never changes the result. Sequential does not say what moved the rate.
 - It measures only the newest marker, for the project's environment, that names the case.
 - One run measures at most 200 cases over all projects. Cases not measured yet go first, then the cases measured longest ago.
 - A marker less than 2 minutes old waits for the next run.
-- If a run fails, the card keeps the last result and says "The last measurement failed; it retries on its own."
+- If a run fails, the case page keeps the last result and says "The last measurement failed; it retries on its own."
 
 ### Archived projects
 
@@ -713,7 +773,7 @@ Sequential looks for five kinds of problems in your events: Error, Failed reques
 |---|---|---|
 | From the first session | A JavaScript error in your own code, or a request that fails with a server error (5xx) or a network failure, such as a timeout | The first session it happens in. One session of one person is enough. |
 | From your server | An error that your server sends with the [backend SDK](/docs/backend-sdk) | Its first occurrence, also when it is in no browser session |
-| When it repeats | A rage click, a dead click, a dead end, or a request that fails with another status, such as 404 | At least 3 sessions, of at least 2 different people, in the last 7 days. For a dead end, the sessions with Back count only toward a higher bar. |
+| When it repeats | A rage click, a dead click, a dead end, or a request that fails with another status, such as 404 | At least 3 sessions, of at least 2 different people, in the last 7 days. For a dead end, the sessions that came back through the browser’s history, not in a loop, count only toward a higher bar. |
 
 Judgments never create a case. Some problems never open a case, for example an error from a browser extension or a request that the page cancelled.
 
@@ -724,14 +784,17 @@ Sequential opens a case in one of two ways:
 - From the first session. A JavaScript error (Error) in your own code, or a request that fails with a server error (5xx) or a network failure, such as a timeout, opens a case from the first session it happens in. One session of one person is enough, an anonymous person too. Until it repeats in 3 sessions from 2 people, its fix brief says "Opened from its first session", and the agents' `first_session` is `true`. From 3 November 2026, an error is in your own code when one of its occurrences ran in a script from the site of the page, that is the same domain or one of its subdomains, or from a host in Allowed origins. An error from your server is always your own code. From 4 November 2026, an error that says the browser could not load a part of your own code, such as "Importing a module script failed." or "Loading chunk 12 failed.", counts as your own code too. It most often comes after a release that removed a file that an open page still needed. An error only in scripts from other sites, such as a CDN or an ad or social script, or with no script named, such as `[native code]`, opens a case only when it repeats, as in When it repeats. Agents see such a case with `noise: "third_party"` in `list_findings` and `get_finding`. An open error case that is not in your own code gets that label when it happens again.
 - From your server. An error that your server sends with the [backend SDK](/docs/backend-sdk) opens a case from its first occurrence, also when it is in no browser session. Until it repeats, its fix brief says "Opened from its first occurrence: an error from your server opens a finding at once." In the list and on the case, its page reads "your server". Its sample sessions are browser sessions only, so a case with only errors in no browser session shows "None from a server error." under Evidence. An error in no browser session counts in the people and occurrences of the case, not in its sessions. From 25 October 2026, Sequential measures a fix for a case from your server by its occurrences, not by sessions. See [A case from your server](#a-case-from-your-server). Agents read `sources`: `browser`, `server` or both.
 - When it repeats. A rage click, a dead click, a dead end, or a request that fails with another status, such as 404, opens a case when the same problem happened in at least 3 sessions, of at least 2 different people, in the last 7 days.
+- Repeated taps on something that is not a control. From 25 November 2026, a rage click case needs more when each of its rage clicks in the last 7 days was on something that is not a control, such as a picture, a block of text or a card: at least 10 people, and at least 0.1 % of the sessions that visited the page. Not a control means that the element is not a link, a button or an input, and that the session has no click on the element itself from 1 second before the rage click to 10 seconds after it. Sequential takes the element from the tag in the event, or from the end of its selector when the event has no tag. When neither names an element, the rage click counts as before. When Sequential cannot count the sessions that visited the page, such a case opens as before, at 3 sessions of 2 people. A case that is already open stays open, and its counts update.
 - A dead end and how people came back. From 14 October 2026, Sequential also records how each person came back from the page that the click opened:
-  - with Back: the person's own Back button or swipe, also a Back that reloads the page. From 3 November 2026, the Sequential SDK also counts a Back that the router of the page answers, for example with `replaceState`;
-  - sent by the app: a redirect, or a navigation that the page made;
-  - not known: Sequential cannot tell. This is so with a Sequential SDK from before 9 October 2026, with another tool's SDK, and in a browser without the Navigation API, such as Firefox. From 4 November 2026, a return with no click, half a second or more after the step, is not known too, also when the SDK recorded it as a navigation that the page made.
+  - through the browser’s history: a move back or forward, by the person (a button, a swipe or a key) or by the page’s own script, also one that reloads the page. From 3 November 2026, the Sequential SDK also counts a Back that the router of the page answers, for example with `replaceState`. From 26 November 2026, a move in a browser without the Navigation API counts here too. Before, it was not known.
+  - through the app or a page load: a redirect or a navigation that the page made, or a new page load, such as a link that loads the whole page, a typed address or a reload;
+  - not known: Sequential cannot tell. This is so with a Sequential SDK from before 9 October 2026 and with another tool’s SDK. From 4 November 2026, a return with no click, half a second or more after the step, is not known too, also when the SDK recorded it as a navigation that the page made.
 
-  The sessions sent back by the app and the sessions not known open a dead end at 3 sessions of 2 people, as in When it repeats. The sessions with Back count only toward a higher bar: at least 6 sessions, of at least 4 people, and at least 20 % of the sessions that visited the page. A dead end that opens by that bar is a pattern of people going back, not a fault. Its title reads "People often go straight back from <page> after "<text>" on <page>". From 3 November 2026, when the app took more people back than Back and not known together, the title reads ""<text>" on <page> leads to <page>, and the app goes straight back by itself". This can be a guard or a redirect in your app, so it can still be a problem to check.
+  The sessions that came back through the app or a page load, or in a way not known, open a dead end at 3 sessions of 2 people, as in When it repeats. The sessions that came back through the browser’s history, not in a loop, count only toward a higher bar: at least 6 sessions, of at least 4 people, and at least 20 % of the sessions that visited the page. A dead end that opens by that bar is a pattern of people going back, not a fault. Its title reads "People often go straight back from <page> after "<text>" on <page>". From 3 November 2026, when more people came back through the app or a page load than through the browser’s history and in a way not known together, the title read ""<text>" on <page> leads to <page>, and the app goes straight back by itself". From 20 December 2026, it reads ""<text>" on <page> leads to <page>, and the app or a page load brings most back". A case that Sequential has not found again since that change keeps the earlier title. Coming back through the app or a page load can be a guard or a redirect in your app, so it can still be a problem to check.
 
-  On the case, What happens has a How they came back row. It counts the sessions by how people came back, for example "with Back ×2, in a way not recorded ×1". The other kind reads "by a link in the app". A kind with no sessions is left out. A dead end found before 14 October 2026 has no counts, so it has no row.
+  From 26 November 2026, Sequential also finds loops. In a loop, the person’s latest page view before their click on the page, as Sequential recorded it, came by the app’s own navigation or a page load that was not a move back or forward; they clicked something on the page that took them to a page that they had first seen, in the same session and on the day (UTC) of the click, before they first saw this page that day; and then they came back through the browser’s history. How they came back shows loops apart: "in a loop". For a dead end that is already a case, loops count toward the bar of 3 sessions of 2 people, so the case stays open. A new dead end does not open on its loops: it must pass one of the two bars without them.
+
+  On the case, What happens has a How they came back row. It counts the sessions by how people came back, for example "through the browser’s history ×2, in a way not known ×1". The other kinds read "through the app or a page load" and "in a loop". A kind with no sessions is left out. A dead end found before 14 October 2026 has no counts, so it has no row.
 
 ### What never opens a case
 
@@ -739,23 +802,29 @@ Some problems never open a case, under either rule:
 
 - an error from a browser extension: its stack, frame or message names a `chrome-extension://`, `moz-extension://` or Safari extension address
 - from 1 November 2026, an error only in code that the browser itself puts into the page: its message names `__firefox__` (Firefox for iOS), `__gCrWeb` (Chrome for iOS) or `webkit.messageHandlers`, and its frame names no http or https script, or only the page itself at line 1, such as `global code@https://example.com/:1:20`. From 3 November 2026, it is also an error whose frame names the script of an in-app browser, such as `iabjs://` in the in-app browser of Facebook or Instagram, and no http or https script. On 3 November 2026, Sequential dismissed such a case that was still open, as the last paragraph of this block describes. `list_errors` still lists such an error, with `noise: "browser_injected"`
-- an error or a request on an ad, analytics or tag host, such as Google Analytics, Google Tag Manager, Hotjar or Segment. Payment and sign-in services are not on that list, and neither is the API of your own app: their failed requests count as usual. From 3 November 2026, the list also has the logging and remote config hosts of Firebase, the tag of Pinterest, and the paths `/rmkt/` and `/pagead/` on `www.google.com`.
+- from 24 November 2026, an error that only says that an analytics or ad tool is missing: its whole message is a ReferenceError for `_AP_tracker` (AffiliatePort), `sznIVA` (Seznam retargeting) or `pintrk` (the Pinterest tag), such as `pintrk is not defined` or `Can't find variable: pintrk`. The visitor's browser or an ad blocker stopped that tool from loading. Another error in the code of that tool still counts.
+- an error or a request on an ad, analytics or tag host, such as Google Analytics, Google Tag Manager, Hotjar or Segment. Payment and sign-in services are not on that list, and neither is the API of your own app: their failed requests count as usual. From 3 November 2026, the list also has the logging and remote config hosts of Firebase, the tag of Pinterest, and the paths `/rmkt/` and `/pagead/` on `www.google.com`. From 1 December 2026, the list also has AppLovin and Smartlook, for requests only: an error in their scripts still counts.
+- from 1 December 2026, a request to an address of Google's tags on any host, such as a tag server on your own site: its path has `g/collect`, `ccm/collect`, `pagead` or another address of Google's tags as whole parts. The paths of your own app, such as `/api/collect` or `/g/collection`, still count.
 - a request that the page cancelled, or that the browser cancelled because the person left the page
 - from 3 November 2026, a request that failed with no HTTP status, as a network failure or hidden, when the session has no stored event later than 1 second after it. This is the page going away. A 4xx or 5xx status always counts, and so does a network failure in the middle of a visit.
 - a prefetch request
-- from 3 November 2026, a dead click or a rage click on a form field (`input`, `textarea` or `select`): that click only puts the cursor in the field. The recorder does not send the type of an input, so a click on a submit or button input does not count either.
+- from 1 December 2026, the background request that Next.js sends after a page change to refresh a page in its cache: a `HEAD` request of a page's data file, `/_next/data/<build id>/….json`. Next.js ignores its answer. A `GET` of the same address still counts.
+- from 1 December 2026, a request to the path `/ebpaap` or `/clickID` on the host of the page. The in-app browsers of Facebook and Instagram on Android send these requests, not your site. The same path on another host, a longer path or the same path in other letter case still counts.
+- from 3 November 2026, a dead click on a form field (`input`, `textarea` or `select`): that click only puts the cursor in the field. The recorder does not send the type of an input, so a dead click on a submit or button input does not count either. From 25 November 2026, a rage click on the `label` of a form field does not count either: a tap on a label only puts the cursor in its field. A rage click on a field itself still counts. The Sequential SDK sends no rage click for an input that is not a button, a `select` or a `textarea`.
 - from 5 November 2026, a dead click on a control that was already selected, such as a tab that is already open or a unit that is already chosen. Nothing changes after such a click, and rightly so. Only the Sequential SDK from the CDN tells Sequential about it (`$el_state: "selected"`). A rage click on such a control still counts.
-- from 3 November 2026, a dead click or a rage click on a link that leaves the site: a link to another host, such as an app store, or a link such as `mailto:`, `tel:` or `itms-apps:`. A link on the same host, a `javascript:` link and a click with no link still count.
+- from 25 November 2026, a rage click that is a near miss: quick taps on an element that is not a link, a button or an input, when the person clicks a control inside that element, such as a link or a button, from 1 second before the rage click to 5 seconds after it. The person missed the control, then hit it. Rage clicks on a control that sends no click, such as a disabled button, still count.
+- from 3 November 2026, a dead click on a link that leaves the site: a link to another host, such as an app store, or a link such as `mailto:`, `tel:` or `itms-apps:`. A link on the same host, a `javascript:` link and a click with no link still count. A rage click on such a link still counts.
 - from 3 November 2026, a dead end that starts with a click on the own control of a consent manager: Cookiebot, OneTrust, Didomi, Usercentrics or Quantcast Choice. Such a click often reloads the page to store the choice. The own Accept button of your site is not on that list. Later on 3 November 2026, the rule became narrower: Sequential leaves out such a dead end only when the next page is a reload. When the person goes back from the next page instead, the dead end counts.
 
-On 3 November 2026, Sequential checked the open cases again under these rules. It dismissed a case only when the rules no longer count it and a rule gives the reason: in the last 7 days, none of its occurrences counted and a new rule left them out, or it is an error only in code that the browser puts into the page. A case that only stopped happening was not dismissed. Such a case shows under Dismissed, with Reopen. Its history says "Sequential dismissed it:" and the reason, for example "Sequential's detection changed: a click that only puts the cursor in a form field is no longer a dead click. Sequential closed this case." If you reopen the case, Sequential does not dismiss it again for the same rules. Its links, its hand-off and its history stay. When a rule becomes narrower, Sequential can also reopen a case that it closed. On 3 November 2026, it reopened one case of the consent rule. Its history says "Sequential reopened it:" and the reason, "Sequential's detection changed: a click in a cookie consent banner hides a dead end only when the page then reloads, not when the visitor goes back. Sequential reopened this case."
+On 3 November 2026, Sequential checked the open cases again under these rules. It dismissed a case only when the rules no longer count it and a rule gives the reason: in the last 7 days, none of its occurrences counted and a new rule left them out, or it is an error only in code that the browser puts into the page. A case that only stopped happening was not dismissed. Such a case shows under Dismissed, with Reopen. Its history says "Sequential dismissed it:" and the reason, for example "Sequential's detection changed: a click that only puts the cursor in a form field is no longer a dead click. Sequential closed this case." On 24 November 2026, Sequential checked the open cases again once, under the rules of that day. A case of a missing analytics or ad tool that it dismissed then says "Sequential's detection changed: this error means that an analytics or ad tool did not load, usually because the visitor's browser or an ad blocker stopped it. It is not a problem of your site, so it no longer counts. Sequential closed this case." If you reopen the case, Sequential does not dismiss it again for the same rules. Its links, its hand-off and its history stay. Sequential does not close a case in this way when it has a fix link or a verification, was handed off or kept open, or when a person last confirmed or reopened it. On 3 November 2026, it reopened one case of the consent rule. Its history says "Sequential reopened it:" and the reason, "Sequential's detection changed: a click in a cookie consent banner hides a dead end only when the page then reloads, not when the visitor goes back. Sequential reopened this case."
 
 ### How Sequential joins and counts cases
 
 From 3 November 2026, one problem is one case in more places:
 
-- A dead click, a rage click or a dead end is one case on every language and version of its page. A language is a first part of the path that is a language code, such as `/en/` or `/en-GB/`. A version is the part right after it, made of letters and then 2 or more digits, such as `/abc01/`. So `/en/abc01/step` and `/hu/xyz02/step` are one page. Nothing else in a path is joined. The case shows the page where it happened most. In the brief, the sessions that visited the page are the sessions on all of those pages.
+- A dead click, a rage click or a dead end is one case on every language and version of its page. A language is a first part of the path that is a language code, such as `/en/` or `/en-GB/`. A version is the part right after it, made of letters and then 2 or more digits, such as `/abc01/`. So `/en/abc01/step` and `/hu/xyz02/step` are one page. Nothing else in a path is joined. The case shows the page where it happened most. From 19 December 2026, when Sequential found the case on more than one of these pages in the last 7 days, its title also says how many others, for example "Clicks on "Continue" do nothing on /en/m01/plan (and 2 other versions of this page)". In a title, a version of the page is any of the joined pages, with another language part, another version part, or both. An older case can keep its earlier title. In the brief, the sessions that visited the page are the sessions on all of those pages.
 - From 3 November 2026, a dead click or a rage click is one case for each control on its page. Sequential knows the control by its selector, or by its text when it has no usable selector, so the translated texts of one button are one case. Sequential compares selectors by their first 120 characters. So if two controls have long selectors that are the same for the first 120 characters, Cases and Frustration show them as one control. A dead end is one case for each pair of pages, the page and the page that it leads to, whichever control started it. Its title shows the label that people clicked most often. From 6 November 2026, Sequential counts the labels exactly. If two labels have the same count, the title shows the label that is first in sort order. So the title does not change from one check to the next when the clicks do not change.
+- From 25 November 2026, taps on an element with no text that is repeated side by side, such as cards in a row, are one case. Sequential joins the dead clicks or rage clicks on one page whose selectors differ only by the position of an element, such as `:nth-of-type(2)` or `:nth-child(3)`, when the element has no text, its selector is shorter than 120 characters, and neither the element nor an element that contains it is a link, a button, an input, a `select`, a `textarea` or a `label`. Elements with different texts, and buttons side by side, stay separate cases.
 - An error is one case on every page where it happens, when it has the same type and the same message, and comes from the same side: a browser or your server. Its title names the page where it happened most. Its brief does not count the sessions that visited a page.
 
 On 3 November 2026, Sequential joined the open cases that are now one problem. One case of each group kept its number, its history, its hand-off, its links and its verifications: a case whose page has no language part, or a case that opened after the change, then an open case with a fix link or a verification, then an open case that was handed off, then the case with the lowest number. Sequential dismissed each other open case of the group. Its history gives the reason, for example "Sequential's detection changed: it now counts an error with the same type and message as one case, on every page where it happens. This case is now part of F-12. Sequential closed this case." Later on 3 November 2026, Sequential also joined the open cases of one control or of one pair of pages. Their reason is "Sequential's detection changed: it now counts this problem as one case on every language and version of the same step, also when the text that people clicked differs. This case is now part of F-7. Sequential closed this case." If you reopen such a case after the merge, Sequential does not dismiss it again for the same change.
@@ -765,8 +834,8 @@ On 3 November 2026, Sequential joined the open cases that are now one problem. O
 - A case that Sequential already shows never disappears because its count fell below 2. It stays, and the row shows its true count.
 - The counts are exact. Sequential counts sessions. It does not estimate.
 - Sequential looks for new cases every 15 minutes, by default.
-- Judgments never create a case. When sessions with the problem are judged, the case says how many of them gave up after it: Gave up, for example "about 4 of 9 judged (±2)".
-- Sequential switches case detection on per project. The app has no setting for it. On a project where detection is off, it is paused. The Cases page still lists the stored cases, under the line "Detection is paused for this project: no new case opens, and the cases below are not updated." With no stored case, the line reads "Detection is paused for this project, so no case opens." From 15 October 2026, an agent's `list_findings` then answers `enabled: false` and still lists the stored cases: no new case opens, and the stored cases are not updated. `get_overview` counts them too.
+- Judgments never create a case. When sessions with the problem are judged, the case says how many of them gave up after it: Gave up, for example "about 4 of 9 judged (±2)". From 23 December 2026, it can also say "Not known": the sessions were judged, but the judge's Outcome question was off or lacked an answer that this number needs.
+- Sequential switches case detection on per project. The app has no setting for it. On a project where detection is off, it is paused. Problems › Cases still lists the stored cases, under the line "Detection is paused for this project: no new case opens, and the cases below are not updated." With no stored case, the line reads "Detection is paused for this project, so no case opens." From 15 October 2026, an agent's `list_findings` then answers `enabled: false` and still lists the stored cases: no new case opens, and the stored cases are not updated. `get_overview` counts them too.
 
 ## The stages
 
@@ -775,7 +844,7 @@ Under the title, a rail shows how far the case got, in five steps: New, Handed o
 | Stage | What it means |
 |---|---|
 | New | Nothing has happened to the case yet. |
-| Handed off | Someone copied the fix brief or opened a GitHub issue from it. Or a token read the case or its brief: GET `/api/findings/:n` counts too. From 12 November 2026, a token's read of a dismissed case does not count. The history shows when. See [What counts as a handoff](#what-counts-as-a-handoff). |
+| Handed off | Someone copied the fix brief or opened a GitHub issue from it. Or a token that holds `findings:link` got the fix brief with the `get_fix_brief` tool. From 7 December 2026, a token's GET of the case or its brief does not count. A token's fix brief of a dismissed case does not count either. The history shows when. See [What counts as a handoff](#what-counts-as-a-handoff). |
 | Waiting on you | An agent asked to take the case. An owner or admin approves or declines it. See [Hand to an agent](#hand-to-an-agent). |
 | Fix linked | A pull request, commit or issue link is on the case. |
 | Shipped | A release marker names the case. The first measurement has not run yet. |
@@ -790,23 +859,23 @@ Under the title, a rail shows how far the case got, in five steps: New, Handed o
 - New, Worse and Regressed are red. A New case that has gone quiet is not red.
 - The list never shows Shipped. Until Sequential measures a new release, the list shows the last result that it stored for the case. This result can be for an older release. With no stored result, the list shows Fix linked, Handed off or New. Open the case to see the stage for the newest release.
 
-What happened to this case lists who did what: the detector opened the case, the brief left Sequential, an agent asked to take the case, someone linked a fix, a release named the case, Sequential confirmed the fix or saw it again, and the last verdict with its reason. Each line says how long ago. Hover over the time to see the date. From 13 November 2026, when a dismissal ends an agent's waiting request, the line says who ended it: "Sequential ended the agent’s request to take the case: it closed the case" after Sequential's own check, or "An agent ended the request to take the case: it dismissed the case" after an agent's verdict. The agent that dismissed the case can be another connection than the one that asked. When a person ended the request, the line still says "A person saw the agent’s request lapse: the case changed".
+From 23 November 2026, the Fix timeline in the Case file lists what happened, the oldest first: the problem was first seen, the brief left Sequential, an agent asked to take the case, someone linked a fix, a pull request merged, a change was linked, each release that named the case, the result, a mute rule muted the case or let it go ("Mute rule"), and the verdicts with their reasons. Each entry says who and when, except First seen, which says what was first seen and when. Before, this was What happened to this case. From 16 December 2026, the first entry reads, for example, "First seen: an error on /checkout". Before, it read "Detector opened the case" at that same time, which can be earlier than the day the case opened. Hover over the time to see the date. From 13 November 2026, when a dismissal ends an agent's waiting request, the line says who ended it: "Sequential ended the agent’s request to take the case: it closed the case" after Sequential's own check, or "An agent ended the request to take the case: it dismissed the case" after an agent's verdict. The agent that dismissed the case can be another connection than the one that asked. When a person ended the request, the line still says "A person saw the agent’s request lapse: the case changed".
 
-## Changes card
+## Changes on a case
 
-A case page has a Changes card under Fix. It shows the changes that are linked to the case, and for each one whether Sequential saw the case again after it. It never says that a change fixed the case: "Seen or not seen is a fact about this case, not proof that a change worked." See [Link a change to a case](/docs/changes#link-a-change-to-a-case).
+From 23 November 2026, the changes that are linked to a case are entries of its Fix timeline. Each one shows its title, its kind, where it applies, and whether Sequential saw the case again after it. To link a change, click More ▾, then Link a change. To unlink one, click Unlink on its entry: Sequential asks "Unlink this change?" Click Unlink, or Keep it. Before, the changes were the Changes card under Fix, and Unlink acted at once. It never says that a change fixed the case: "Seen or not seen is a fact about this case, not proof that a change worked." See [Link a change to a case](/docs/changes#link-a-change-to-a-case).
 
 ## Troubleshooting
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| "No release names F-12 yet." | See [Before the first measurement](#read-the-result). | — |
+| "No release names F-12 yet." | Before 22 November 2026, Did the fix work? said this until a release named the case. From 22 November 2026, the measurement does not show until then. See [Before the first measurement](#read-the-result). | — |
 | Not measured | Sequential could not compare. It never shows this as 0. | Read the sentence. See [Why a result is Not measured](#why-a-result-is-not-measured). |
-| A note under the bars, such as "Release fe@3 also shipped on 12 Oct." | Something else changed at the same time. The result stays, but read it with care. | See [Notes under the rates](#notes-under-the-rates). |
+| A note with the result in NOW, such as "Release fe@3 also shipped on 12 Oct." | Something else changed at the same time. The result stays, but read it with care. | See [Notes under the rates](#notes-under-the-rates). |
 | Measuring for a long time | Not enough sessions reached the page. | Wait. After 28 days, the result becomes Not measured. |
 | An agent gets `{"withheld": "needs findings:verify"}` | Its token does not have `findings:verify`. | Make a token with "checks fixes" (`findings:verify`) under Settings › Agents & tokens. |
 | "The last measurement failed; it retries on its own." | The last run failed. It keeps the last good result. | Wait for the next run. |
-| "Sequential could not check the releases just now." | See [Messages on Did the fix work?](#read-the-result). | Reload the page. |
+| "Sequential could not check the releases just now." | See [Messages about the result](#read-the-result). | Reload the page. |
 | Link says "kind: required (could not be inferred from the url)" | With Auto, Sequential could not tell the kind from the path of the address. | In the list next to the address, choose Pull request, Commit or Issue. Then click Link again. With the API or the `link_fix` tool, send `kind`. |
 
 ## For agents and the API
@@ -821,23 +890,26 @@ From 12 November 2026, an agent gets no fix brief for a dismissed case. `get_fix
 
 ### Agents that review cases
 
-From 5 November 2026, an agent connection can review cases, and the judge's readings of sessions. When you connect an agent, the consent page has the box "Also: it can review cases and readings". From 6 November 2026, the instructions that an agent gets say that `get_calibration` tells how far to trust the readings, question by question, and that an agent's checks are counted apart from people's. A connection that was made without the box lists `review_finding` and `review_session` as "(not enabled)". A call to one does nothing and says how to turn it on.
+From 5 November 2026, an agent connection can review cases, and the judge's readings of sessions. When you connect an agent, the consent page has the box "Review cases and readings". From 20 November 2026, the same box also lets the agent make and remove [mute rules](#mute-cases). Before 21 November 2026, the box said "Also: it can review cases and readings". A connection that ticked it then can make and remove mute rules too. You do not need to connect it again. From 6 November 2026, the instructions that an agent gets say that `get_calibration` tells how far to trust the readings, question by question, and that an agent's checks are counted apart from people's. A connection that was made without the box lists `review_finding` and `review_session` as "(not enabled)". A call to one does nothing and says how to turn it on.
 
 - With `review_finding`, the agent gives a verdict on a case: "real" (the problem is real), "noise", "not a problem", or a "duplicate" of another case of the project. It names the sessions of the case that it checked, up to 20, and gives a reason in its own words, 10 to 500 characters.
 - "real" confirms the case at once. On a case that a mute rule holds, "real" is a suggestion: Accept confirms the case and takes it out of Muted, and Keep muted leaves it there.
-- "noise", "not a problem" and "duplicate" are suggestions. The case shows them under Agent says, with the name of the connection, how many sessions the agent checked, and the reason under In the agent’s words. An owner, an admin or a member clicks Accept, which dismisses the case, or Keep open. In the list, the case has a pill, for example "Agent says: noise".
-- An owner or an admin can turn on Let agents dismiss cases under Settings › Agents & tokens › What agents may do. It is off by default. While it is on, an agent's "not a problem" dismisses the case at once, and a person can reopen the case. "noise" and "duplicate" stay suggestions. A "not a problem" still waits for a person on a case that is past New, that someone is fixing, that a release names (from 8 November 2026, in any environment), that a person confirmed, or that has a hand-off waiting, when the agent checked no session, and after 25 dismissals a day in the project (5 for one connection).
+- "noise", "not a problem" and "duplicate" are suggestions. The case shows them under Agent says, with the connection, the sessions that the agent checked, and the reason under In the agent’s words. From 12 December 2026, only owners and admins see the name of an agent connection on a case. Everyone else sees "Connection 1", "Connection 2" and so on. An owner, an admin or a member clicks Accept, which dismisses the case, or Keep open. In the list, the case has a pill, for example "Agent says: noise". From 22 November 2026, the card names the people of the sessions that the agent checked, as the sample sessions do, for example "It checked Ana Novak. · 1 more session". A session that Sequential could not read is "1 more session". Until the people are read, or when none has a name, the card gives the count, for example "Checked 3 sessions". From 23 November 2026, next to "noise", "not a problem" or "duplicate", the card also says what the judge read in the samples: how many of the read samples are in the largest group that reads alike, and what the judge found in them, for example "The judge read 3 of 5 as: …".
+- An owner or an admin can turn on Let agents dismiss cases under Settings › Agents & tokens › What agents may do. It is off by default. While it is on, an agent's "not a problem" dismisses the case at once, and a person can reopen the case. "noise" and "duplicate" stay suggestions. A "not a problem" still waits for a person on a case that is past New, that someone is fixing, that a release names (from 8 November 2026, in any environment), that a person confirmed, or that has a hand-off waiting, when the agent checked no session, and after 250 dismissals a day in the project (50 for one connection).
 - An agent cannot change a case that a person decided, a dismissed case or a case that is now part of another case.
 - Sequential checks the text of each reason. It refuses a reason with an address, a link or an instruction.
 - With `review_session`, the agent says whether the judge's reading of a session was right or wrong. Sequential counts this apart from people's checks. It never changes how often people find the judge right. From 9 November 2026, the agent can also check a signal that is unclear, and whether a moment happened. A moment that happened at another event is still right, and the agent names that event in its reason.
-- Each project can have 100 case reviews and 500 session checks from agents in a UTC day, and one connection 25 and 100 of them.
+- Each project can have 1,000 case reviews and 500 session checks from agents in a UTC day, and one connection 250 and 200 of them.
 - A verdict is the agent's own judgment from the sessions it checked.
 
 ### Tokens and agents
 
 - From 3 November 2026, `list_findings` gives `total`, the number of cases that match `status`, with `offset`, `truncated` and `next_offset`. It takes `offset` from 0 to 10000, and `limit` up to 100, with 50 as the default. When `truncated` is true, pass `next_offset` as `offset` to read the next page. `next_offset` is `null` on the last page. From 4 November 2026, `limit` and `offset` also take a number as text, such as `"50"`, or `null`. Pages are not a snapshot: `total` and the order can change between calls when a detection sweep runs, so a case can repeat or be skipped. Compare cases by number. Sequential checks up to 120 different texts in one call. When the rows of a page hold more different texts than that, some rows can come back with `{"withheld": …}` text. Read the page again, or pass a smaller `limit`.
 - From 4 November 2026, `list_findings` and `get_finding` also give `dismissed_by_kind`: who dismissed a dismissed case, `person`, `agent` or `detector`. `detector` is a case that Sequential dismissed when its detection changed. It is `null` for a case that is not dismissed.
-- Agents see the mute rules too. `list_findings` with `status` `open` leaves out the muted cases. Its argument `muted` is `exclude`, `include` or `only`; with any other status, the default is `include`. Its answer gives `muted_count`. `get_finding`, `get_verification`, `list_finding_sessions` and each case in `list_findings` give `muted`: `null`, or the rule that holds the case, with `since`, `covers` (`kind`, `page` or `pages_under`) and `returns`. `get_overview` gives `findings.muted`, and its `open` and `top` leave the muted cases out. GET `/api/findings` takes `muted` too. An agent cannot make, change or remove a rule.
+- Agents see the mute rules too. `list_findings` with `status` `open` leaves out the muted cases. Its argument `muted` is `exclude`, `include` or `only`; with any other status, the default is `include`. Its answer gives `muted_count`. `get_finding`, `get_verification`, `list_finding_sessions` and each case in `list_findings` give `muted`: `null`, or the rule that holds the case, with `since`, `covers` (`kind`, `page` or `pages_under`) and `returns`. `get_overview` gives `findings.muted`, and its `open` and `top` leave the muted cases out. GET `/api/findings` takes `muted` too.
+- From 20 November 2026, an agent can read the project's rules with `list_mute_rules` (scope `findings:verify`). With the box "Review cases and readings" (scope `findings:review`), it can also make a rule with `create_mute_rule` and remove one with `remove_mute_rule`. It cannot change a rule. From 21 November 2026, Settings › Case rules says who made a rule that an agent made, for example "Made from F-12 by an agent (Claude Code) · 20 Nov". When the connection was deleted, it says "Made by an agent". A person who changes the rule later does not become its maker. A rule covers one kind of case on every page, one page, or every page under a path, as a rule in the app does.
+- An agent's rule applies at once, like a person's: the cases stay open and still count, they leave Open, and a case that someone acted on is never muted. An owner, an admin or a member can remove the rule in Settings › Case rules. `remove_mute_rule` can remove only rules that agents made and no person has changed since. For any other rule it is refused: "This rule was made or changed by a person. A person removes it in Settings › Case rules; tell them which rule." The [audit log](/docs/audit-log) records each rule that an agent makes or removes, with the connection.
+- Agents can make or remove 20 rules a UTC day in a project, and 10 for one connection. See [Limits › Cases and fixes](/docs/limits#cases-and-fixes).
 - `findings:verify` is not on every token. Under Settings › Agents & tokens, a new token starts with the preset Read cases, and it includes `findings:verify`. The token that the app makes for an agent connection includes it too. An existing token does not get the new scope. In the app it reads "checks fixes".
 - GET `/api/findings/:n/verification` and the `get_verification` tool need `findings:verify`. Without it, the route answers 403 `insufficient_scope`. A signed-in person does not need a scope.
 - The findings list and one finding also carry the stage. For a token without `findings:verify`, the stage is one of `new`, `handed_off`, `fix_linked` or `dismissed`. `measuring` and every result come back as `{"withheld": "needs findings:verify"}`. (`fix_released` is also allowed, but the list and one finding never show it.) The `handed_off_at` time always shows.
@@ -855,12 +927,14 @@ From 5 November 2026, an agent connection can review cases, and the judge's read
 - In the answers of `link_fix` and `get_verification`, link addresses, release names, environments and commit SHAs are screened like visitor text. They come as `{"observed": …}` or a `withheld` form. See [Privacy at a glance](/docs/privacy-overview).
 - The app, with a signed-in person, gets these values as stored.
 - `released_elsewhere` lists up to 5 markers for other environments that name the finding, newest first. It shows only when no marker for the project's environment names the finding. Sequential does not measure these markers.
-- `release_check: "unavailable"` means that Sequential could not read the release markers. Then a missing `released` or `released_elsewhere` means "not checked", not "no release".
+- In `get_verification`, `release_check: "unavailable"` means a release lookup failed. If Sequential could not read the release markers in the project's environment, `verification` can be `null` or show a stored result for another release, often an earlier one: `verification.release` names it, and `verification.credited` is `false`. If it found no matching release there and could not check other environments, `verification` is `null`. A missing `released` or `released_elsewhere` alone cannot tell you that no release exists.
+- When `verification` has a result, use `verification.release` in that answer to identify the release the check covers. If `verification.credited` is `false`, Sequential shows the result but does not count it; `credit_reason` says why. The candidate in `release_path.release` can differ. `verification.observed_through` gives the end of continuous coverage and is `null` when unknown. A `null` value for `verification.watch_end` means no end was recorded.
+- `confirmed_fixed` is the initial result. For that result, `complete` in `verification.watch_end` means the checks covered all 30 days after confirmation and Sequential saw no recurrence in the data it checked. The checks can miss events that arrive late. `release_path.next_action` can be `none` even when follow-up is incomplete.
 - In a verification answer, a `null` count means that Sequential never read that window. It is not a zero. A failed run shows only `measurement_failed`, never the error text.
 
 ## Next steps
 
-- [Evidence: the sessions worth a look](/docs/watch): find the sessions worth a look.
+- [Problems › Judged sessions: the sessions worth a look](/docs/watch): find the sessions worth a look.
 - [Roles and permissions](/docs/roles-and-permissions): see who can triage, link and hand off a case.
 - [Audit log](/docs/audit-log): see who changed a rule or handed off a case.
 - [Privacy at a glance](/docs/privacy-overview): read what Sequential removes from what agents get.

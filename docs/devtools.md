@@ -1,6 +1,6 @@
 # DevTools in session replays
 
-> DevTools shows the console, network requests, errors and page performance behind a session replay. Use it to find broken sessions on Workbench › Sessions.
+> DevTools shows the console, network requests, errors and page performance behind a session replay. Use it to find broken sessions in Analyse › Sessions.
 
 > **At a glance**
 >
@@ -9,7 +9,7 @@
 > - **Before you start:** [Mobile apps](/docs/mobile): a PostHog iOS or Android SDK that sends to Sequential.
 > - **Who can:** Owners and admins change the capture settings.
 > - **Default:** On websites, JavaScript errors, Console output, Network requests and Performance timings are on. Console message text is off.
-> - **You get:** On Workbench › Sessions, a Problems column and three filters that find broken sessions anywhere in the window.
+> - **You get:** In Analyse › Sessions, a Problems column and three filters that find broken sessions anywhere in the window.
 > - **Know this:** A blank Problems cell does not prove a clean session. Sequential may not have counted it.
 
 > **In short**
@@ -19,9 +19,9 @@
 
 ## Open DevTools in a replay
 
-1. Open a session from **Evidence** or from **Workbench › Sessions**.
+1. Open a session from **Problems › Judged sessions** or from **Analyse › Sessions**.
 
-   Result: Under the player, a panel has the tabs What they did, Console, Network, Errors and Performance.
+   Result: Under the player, a panel has the tabs Steps, Console, Network, Errors and Performance.
 
 2. Click a tab.
 
@@ -33,7 +33,7 @@ Marks on the player's timeline show each JavaScript error ("Error:" and the mess
 
 The tabs show their counts. For example, Errors shows the number of errors, and Network shows the number of requests and "1 failed".
 
-The panel opens on Errors when the session had errors, on Network when requests failed, and else on What they did. For what each tab shows, see [Each tab in detail](#each-tab-in-detail).
+The panel opens on Errors when the session had errors, on Network when requests failed, and else on Steps. For what each tab shows, see [Each tab in detail](#each-tab-in-detail).
 
 ### Each tab in detail
 
@@ -43,6 +43,7 @@ Console:
 - A message that repeats in a row is one row, marked ×N.
 - Click an error row to show Ask your agent under it. An error row is an exception, or a console line of the level error. A row that reads "Text withheld" has no Ask your agent. Warnings and recorder notices have none.
 - If an error reads only `Script error.`, the browser hid its details, because the script comes from another origin. To see the details, add `crossorigin="anonymous"` to the script tag. Then serve the script with CORS headers.
+- From 8 December 2026, Search messages keeps the rows whose message has every word that you type, in any order. Upper and lower case do not matter. It does not find a row that reads "Text withheld", and it does not search the file that logged a message.
 
 Network:
 
@@ -51,6 +52,7 @@ Network:
 - Failed shows only the failed requests. Fetch / XHR, Document and Assets show one type.
 - Parts of an address shown as █ were masked by the project's [masking settings](/docs/masking-and-redaction).
 - The detail never shows headers or bodies: "Headers and bodies are never recorded, and nor are a request's phases (DNS, connecting, waiting): the recorder keeps the method, address, status, start, duration and size."
+- From 8 December 2026, Search addresses keeps the requests whose address has every word that you type, in any order, also when a filter such as Failed is on. Upper and lower case do not matter. It cannot find the parts of an address shown as █.
 
 Errors:
 
@@ -60,13 +62,15 @@ Errors:
 Performance:
 
 - The tab shows one card per full page load. It does not measure navigations inside a single-page app separately.
-- Each card shows the Core Web Vitals LCP, INP, CLS, FCP and TTFB. Each is rated good, needs improvement or poor, with its cut-offs. For example: "The largest content appeared after 2.4 s: good (good up to 2.5 s, poor above 4 s)."
+- Each card shows the Core Web Vitals LCP, INP, CLS, FCP and TTFB. Each is rated good, needs improvement or poor, with its cut-offs. For example: "The largest content appeared after 2.4 s: good (good up to 2.5 s, poor above 4 s)." On a page where `sequential.optIn()` ran before the recorder started, a card has no CLS, TTFB or load timing, and it has FCP only if the page first drew something after the recorder started: see [Privacy overview](/docs/privacy-overview#consent).
 - To see the full name of a vital, hover over it.
 - Below the vitals, sentences give the load's timing: DNS, connecting, the server's answer, and when the page was interactive and fully loaded.
 
 Info:
 
 - On the session page, the last tab is Info. Info lists the facts of the session and the properties of the person. See [Find and replay sessions](/docs/sessions-and-replay).
+
+Console and Network each keep their search when you go to another tab and come back. In a list of more than 200 rows, the page shows only the rows that are in view, so your browser's find in page does not find the others. Use the search boxes and the Steps search instead.
 
 #### Messages in the tabs
 
@@ -84,7 +88,7 @@ Info:
 
 ## Find the sessions that broke
 
-1. Go to **Workbench › Sessions**.
+1. Go to **Analyse › Sessions**.
 
    Result: The Problems column names the problems of each session. For example: "2 requests failed, 1 error".
 
@@ -127,16 +131,18 @@ Not measured:
 
 Why Sequential does not show zero: a zero reads as "nothing went wrong". The filter "The recording measured an error" would silently drop every older broken session if Sequential gave zero to the sessions that it did not count. The list would then call those sessions clean.
 
-The AI judge behind [Evidence](/docs/watch) and [Ask](/docs/ask) reads these counts too. Sequential never tells the judge zero for something it did not count. If Sequential counted only part of a session and N is above zero, it tells the judge "at least N".
+The AI judge behind [Problems › Judged sessions](/docs/watch) and [Ask](/docs/ask) reads these counts too. Sequential never tells the judge zero for something it did not count. If Sequential counted only part of a session and N is above zero, it tells the judge "at least N".
 
 ### What the problems and filters count
 
 What the counts include:
 
 - JS errors are uncaught exceptions and unhandled promise rejections that Sequential's recorder caught. They also include errors reported through the Smartlook compatibility script. See [Moving from Smartlook](/docs/smartlook).
+- From 17 December 2026, JS errors can also include the ones a page throws before Sequential's recorder has loaded, for example while the page loads. For this, the tag in your page must contain `__sq_err`. The Sequential SDK tag from Settings › Setup contains it if you copied it on or after 8 December 2026, also in its Google Tag Manager (Custom HTML tag) version. The recorder records at most the first 10, each at the time it happened. Errors from while the visitor is opted out are never sent, also after a later `optIn()`. With any other install, an error from before the recorder loaded is not recorded. Examples are the npm package, the WordPress plugin, the Google Tag Manager template from the gallery, and a tag without `__sq_err`.
 - `console.error` calls are not in this count. The Console tab shows them.
 - A failed request is a fetch or XHR call that returned HTTP 400 or above. On websites, a call that ended in a network error or a timeout has also failed, also when the tab was in the background.
 - Aborted requests, requests that the browser cancelled because the person left the page, prefetches, and failed assets, such as images and scripts, do not count as failed requests. A prefetch is a request that the page sends before the person needs it. For a cancel when the person left the page and for a prefetch, this applies to sessions recorded from 13 October 2026. Before that day, the recorder could not tell a cancel when the person left the page from a network error.
+- A background request that Next.js sends after a page change to refresh a page in its cache is not a failed request either: a `HEAD` request of a page's data file, `/_next/data/<build id>/….json`. Next.js ignores its answer. A `GET` of the same address still counts. The session list and its filters leave it out of sessions recorded from 1 December 2026. The player leaves it out of every session.
 - Some browsers, for example Safari on iPhone, give no sign before the person leaves the page. From 18 October 2026, in these browsers, a GET request that ends with a network error at most 1 second before the person leaves the page is also a cancel, not a failed request. A request of another method, for example POST, stays a failed request.
 - Without DevTools counts, for example in a session with no recording, the Problems column counts the session's error events and the problems stored from its recording, in your window.
 
@@ -235,7 +241,7 @@ Sequential asks an app for logs only when Console output has a level selected an
 | iOS | Needs `captureLogs: true` | From URLSession by default |
 | Android | Logcat by default | Needs `PostHogOkHttpInterceptor` |
 | React Native | `captureLog` is on by default | On iOS only |
-| Flutter | None | None |
+| Flutter | None | From `posthog_flutter` 6.5.0, with a network adapter or `Posthog().captureNetworkRequest()`. Not yet tested with Sequential |
 
 - An empty tab is ambiguous. Either the SDK sent nothing, or the capture was off.
 - Mobile sessions never match the filter "The recording measured an error".
@@ -281,7 +287,7 @@ Whatever the settings, Sequential replaces these values with `[redacted]` in Dev
 
 - JWTs, and Bearer and Basic credentials
 - email addresses
-- card numbers that pass a Luhn check
+- card numbers of 15 or 16 digits that pass a Luhn check
 - values logged under key names such as token, password or secret
 
 On websites, Sequential does this before anything leaves the browser, and again on the server. See [Masking and redaction](/docs/masking-and-redaction).
@@ -306,4 +312,4 @@ Each limit shows as a recorder notice in the Console tab. The line at the top of
 - [Find and replay sessions](/docs/sessions-and-replay): Info and Ask your agent.
 - [Recording settings](/docs/recording-settings): the other recording settings.
 - [Mobile apps](/docs/mobile): set up the PostHog SDKs.
-- [Evidence](/docs/watch) and [Ask](/docs/ask): the judge behind them reads these counts too.
+- [Problems › Judged sessions](/docs/watch) and [Ask](/docs/ask): the judge behind them reads these counts too.
