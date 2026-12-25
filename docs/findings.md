@@ -109,7 +109,7 @@ From 23 November 2026, a case's page reads from the top: the header, the stage q
 | Header | The id, the kind and the page · the title · the stage rail |
 | Stage question | One question for the stage, for example "Is it real, and who fixes it?" |
 | How often | The count of the case, once: its occurrences and people in the last 30 or 7 days, and a chart of each UTC day |
-| NOW, on the left | What answers the question now: the summary, and the facts that the stage needs |
+| NOW, on the left. This is the name in this help: the page has no such heading | What answers the question now: the summary, and the facts that the stage needs |
 | Decision box, on the right | The stage pill, what the case needs, the buttons for your role, More ▾ and Preview the brief |
 | Case file | One line for each part: The problem · Evidence · Who it reaches · Fix timeline · What the agent receives. Click a line to open it. |
 
@@ -597,7 +597,7 @@ One repository, several projects. A case number belongs to one project: `F-12` c
 
 ## Read the result
 
-From 23 November 2026, NOW shows the measurement for the newest release that names the case, under the stage question. Before, it was the Did the fix work? card.
+The case's page shows the measurement for the newest release that names the case. It is below **How often**, in the part that this help calls NOW. The question at the top is then, for example, "Did the fix work?", "What the fix did" or "The fix did not hold. What next?".
 
 A release’s page counts what happened to the cases it named, such as fixed (held, still watched, incomplete watch or came back), improved, no change, worse, still measuring and not measured. A result that Sequential shows but does not count, for example one measured before Sequential tracked builds, is listed apart as not counted. A fix held when no new occurrence came in the 30 days after Sequential measured it as fixed. When Sequential could not read all of the 30 days after a fix, or changed how it counts the problem during them, its watch is incomplete, and the release’s page does not call it held. Agents read the same counts in list_changes and get_change, as release.fix_outcomes.
 

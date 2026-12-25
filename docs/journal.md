@@ -12,16 +12,17 @@ A note has one of three kinds:
 - **Hypothesis**: a likely cause.
 - **Outcome**: what came of a change.
 
-Open **Problems › Journal** to see the notes of a project. If **Journal** is in your menu, open it there and click **All notes**. A case page shows the notes about that case under **Notes**.
+To see the notes of a project, open **Journal** in the menu and click **All notes**. If Journal is not in your menu, open **Problems › Journal**. If you see neither, notes are not on for your organisation. A case page shows the notes about that case under **Notes**.
 
 ## The Journal timeline
 
-The timeline is on only for some organisations. If **Journal** is in your menu, you have it. It puts the notes, cases, fix checks and releases of a project on one line of days. You see the last 28 days first, and up to 90 days at a time. Days are in UTC. When Sequential cannot show one of these parts, the page says so.
+The timeline is on only for some organisations. If **Journal** is in your menu, you have it. The timeline puts the notes, cases, fix checks and releases of a project on one line of days. You see the last 28 days first, and up to 90 days at a time. Days are in UTC. **All notes** shows dates in your own time zone, so a note can have another date there. When Sequential cannot show one of these parts, the page says so.
 
 - **Find something:** search the notes, or add a filter, for example Kind, Person or Status.
-- **Group by** Writer or Topic. A topic is a case. On a phone, Writer reads Day.
+- **Pick days:** click a day in the chart. For several days, click the first one, then Shift-click the last one.
+- **Group by** Writer or Topic. A topic is a case, or a group of notes that build on each other. Notes with no case and no such group are under **No case**. On a phone, Writer reads Day.
 - **Open an item:** click it. Its details show what belongs to it, such as the case, the release and the notes that name it.
-- **Releases** are together, by day. When a day shows only a number, click the number to see its releases.
+- **Releases** are together, by day. Click a day's releases to open their details. On a busy day, the details name only some of the releases and say how many more there are. Releases in another environment can be under **Same day**.
 - **All notes** opens the list of notes.
 
 Two things on the same day do not mean that one caused the other. The timeline does not show notes that were deleted or that expired. For each release, it shows only the newest result of a case's fix check.
@@ -29,7 +30,7 @@ Two things on the same day do not mean that one caused the other. The timeline d
 ## Who can read and write
 
 - Every role can read notes. You see a note only when your role lets you read what the note needs.
-- Owners, admins and members can write, confirm and delete notes, and edit the notes they wrote. Owners and admins can edit every note they can open. See [Edit a note](#edit-a-note). A viewer only reads.
+- Owners, admins and members can write, confirm and delete notes, and edit the notes they wrote. Owners and admins can edit the notes of others too. See [Edit a note](#edit-a-note). A viewer only reads.
 - An agent reads and writes notes only when its connection has **Journal notes**. See [Connect an agent](#connect-an-agent).
 
 ## Write a note
@@ -72,7 +73,7 @@ To see your note, a person or an agent needs the read permissions for the earlie
 
 ## Edit a note
 
-Members edit the notes they wrote. Owners and admins edit every note they can open, agents' notes too. Open the **⋯** menu of the note and click **Edit**. You can change the text and the kind, and say why. What the note is about, its prediction and its expiry stay. A note can be edited 20 times.
+Members edit the notes they wrote. Owners and admins edit the notes of others too, also those of agents. You can edit a note only when Sequential shows you its text. Open the **⋯** menu of the note and click **Edit**. You can change the text and the kind, and say why. A note with a prediction cannot become an outcome. What the note is about, its prediction and its expiry stay. A note can be edited 20 times.
 
 An agent can change the text of a note it wrote while the note is a claim. An edit does not keep a claim longer.
 
@@ -110,7 +111,7 @@ When the recorded time of a release is corrected, a measured note becomes a clai
 ## Connect an agent
 
 1. Connect the agent through the consent page. See [Connect claude.ai](/docs/connect-claude-ai), [Connect ChatGPT](/docs/connect-chatgpt) or [Connect Claude Code](/docs/connect-claude-code).
-2. On the consent page, keep **Journal notes** ticked. Full access ticks it for owners, admins and members.
+2. On the consent page, keep **Journal notes** ticked. It starts ticked. Owners, admins and members see it when notes are on for the organisation. A read-only connection does not have it.
 
 An access token cannot have it. To add it to a connection that you already have, connect the agent again.
 
