@@ -313,6 +313,18 @@ From 27 October 2026, a delete of a project or an organisation needs a recent pr
 - If you do not use two-factor authentication, the page says, for example: "Sign in again, then delete this project: this needs a sign-in from the last 10 minutes." Click **Sign in again**. This signs you out on this device. After you sign in, delete the project or the organisation again.
 - If Sequential cannot do the check, the page says "Sequential could not check your sign-in just now. Try again in a minute." Sequential deletes nothing.
 
+**If a deletion fails**
+
+From 25 December 2026, these messages say what is certain. For a project:
+
+- "The project was not deleted. It is still there, with all its data. Try once more. If it fails again, write to support@usesequential.com."
+- "Sequential lost its connection during the deletion and cannot tell whether the project was deleted. Wait a minute, then reload the page. If the project is still there, nothing was deleted, and you can try again."
+
+For an organisation:
+
+- "The deletion did not finish. Wait a minute, then reload the page. If the organisation is still there, nothing was deleted: try again. If it fails again, write to support@usesequential.com."
+- "The deletion did not finish, but the billing was already cancelled: the subscription has ended. Wait a minute, then reload the page. If the organisation is still there, its projects and data are still there too: try the delete again, or subscribe again from Billing to keep a paid pack. If it fails again, write to support@usesequential.com."
+
 ### What else deleting a project or an organisation does
 
 **Project**

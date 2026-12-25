@@ -357,7 +357,7 @@ If a provider is your only way to sign in, the row has no Disconnect…. The pag
 | "GitHub was not connected. That GitHub account is already connected to another Sequential account, or you have another GitHub account connected." | Disconnect the other connection first. |
 | "GitHub was not connected. GitHub did not confirm a verified email address for that account." | Verify the address at the provider, then try again. |
 | "GitHub was not connected. You cancelled at GitHub." | Try again, and allow the access at the provider. |
-| "GitHub was not connected. Sign in again with your password or an email code, then connect GitHub in the next 5 minutes." | Sign in again, then connect GitHub within 5 minutes. |
+| "GitHub was not connected, because Sequential could not confirm your sign-in. Connect GitHub again. If you have to sign in or enter a code first, this page tells you." | Click **Connect GitHub** again. If the page asks you to sign in or to enter a code, do that first. |
 | "GitHub was not connected. Enter your two-factor code, then connect it again." | Enter your code, then click Connect again. |
 | "GitHub was not connected. Try again." | Try again. |
 | "This is your last way to sign in. Set a password first, then disconnect it." | Set a password, then disconnect. |
