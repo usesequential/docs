@@ -160,7 +160,7 @@ The number next to Needs you counts the same items as the Brief in the rail: eac
 Under Needs you, three tiles show the last 7 days: Problems, People and Changes. Each tile has a link to its place: Open Problems, Open People or Open Changes.
 
 - Problems shows the cases that are new this week and the cases that are open, for example "3 new this week · 12 cases open". The first number is the same as the New this week pill. A number with + is a minimum.
-- People shows Visits, 7 days: the number of sessions in the last 7 days. It is not a count of people. When the 7 days before had sessions and Sequential keeps all of them, it also compares the two weeks, for example "+12% vs the week before".
+- People shows Visits, 7 days: the number of sessions in the last 7 days. It is not a count of people. When the 7 days before had sessions and Sequential keeps all of them, it also compares the two weeks, for example "+12% vs the week before". From 26 December 2026, when Sequential holds events only from your server, or only recordings, the tile shows no number. It says "No visits counted. Sequential has no events from a browser or a mobile app for this project." In the first two hours of a new project, the tile does not say this yet.
 - Changes shows Recorded this week: the number of changes on the timeline in the last 7 days. When the 7 days before had changes, it also compares the two weeks.
 - People and Changes each have a line with one point for each day. The days are UTC days. To read one day, put the pointer on the line. With the keyboard, focus the line and use the left and right arrow keys, Home and End.
 - When Sequential cannot read a number, the tile shows its words and its link, without the number.

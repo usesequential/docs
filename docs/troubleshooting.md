@@ -287,7 +287,7 @@ Other causes of no recording:
 | An app with PostHog's mobile SDK records nothing | The app's PostHog setup has session replay off. | Set `sessionReplay = true`, or `enableSessionReplay: true` in React Native. See [Mobile apps](/docs/mobile). |
 | The Sequential SDK or Smartlook records nothing | The project has no live Session replay key. | An owner or admin chooses Session replay in New key for on Settings › Keys, and clicks Create key. |
 | Only some sessions are recorded, on a staging or development project | A staging or development project made before 1 November 2026 started with Share of sessions recorded at 10 %. | Raise Share of sessions recorded to record every session. |
-| Short page loads have no recording | Shortest session kept, default 2 seconds, applies to each page load. | Lower it. 0 turns the rule off. |
+| Very short visits have no recording | The visit was shorter than Shortest session kept, default 2 seconds. | Lower it. 0 turns the rule off. |
 | No recordings, and the browser console shows `[sequential] replay: masking_selector_invalid` | A saved Masked text or Blocked elements selector is not valid CSS in that browser. Sequential records nothing rather than record unmasked content. If your browser also refuses it, the top of Settings › Recording & data starts with "Web recording is off". | Fix the selector under Privacy and masking, then click Save changes. See [Masking and redaction](/docs/masking-and-redaction). |
 | No recording from some page loads, and the browser console shows a warning followed by `[sequential] replay: recorder_start_failed` | The recorder could not start on that page in that browser. Nothing from that page load was recorded or sent, not even DevTools data. The warning just before the line names the cause. | If it happens only for some people, such as in an old browser or one with an extension that changes how pages work, there is nothing to fix on your site. If it happens on every load of a page, a script on that page usually replaces a built-in browser feature that the recorder needs: check that page's other scripts. |
 | Some pages are never recorded | Record only these pages and Never record these pages match only the page path. | Use path patterns, for example `/checkout/**`. |
@@ -302,7 +302,7 @@ Settings:
 - PostHog mobile: PostHog's mobile recorder sends app recordings to Sequential. Sequential's own recorder is for websites.
 - Session replay key: Sequential SDK and Smartlook installs get the key from Sequential. The project must have a live replay key. Then Settings › Setup says "Session replay is included in this tag." Without one, Settings › Setup says that session replay needs a live replay key, with a link to Keys.
 - Sampling: check Share of sessions recorded. A staging or development project made before 1 November 2026 started at 10 %. Each session gets its decision once, when it starts. Sessions that already have a decision keep it.
-- Short page loads: if a person leaves a page before Shortest session kept, that page sends nothing.
+- Short visits: a visit in one tab that ends before Shortest session kept sends nothing. From 9 December 2026, the time counts across the pages of the visit in that tab.
 - `recorder_start_failed`: a reload does not help. The same browser on the same page fails the same way.
 - Pages: `/checkout/**` works. A pattern with `https://` or `?` never matches. If Record only these pages has entries, only matching pages are recorded. In a single-page app, recording stops at a denied path until the next full page load.
 

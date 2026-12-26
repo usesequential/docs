@@ -441,7 +441,7 @@ Why a session has no recording:
 - Recording is off, or recording for that platform is off.
 - Sampling left the session out.
 - The page is excluded.
-- The person left each page before the minimum duration. The default is 2 s.
+- The visit was shorter than Shortest session kept. The default is 2 seconds.
 
 Limits on long sessions:
 

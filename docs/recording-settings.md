@@ -163,10 +163,11 @@ Shortest session kept (default 2 seconds) leaves out very short visits, such as 
 
 - Enter seconds, for example 1.5. Sequential stores milliseconds.
 - A value of 0 turns it off.
-- On websites, the clock restarts at each page load. So a page that a person leaves sooner sends nothing, even in the middle of a session.
-- If people move quickly between pages, keep this value low.
+- From 9 December 2026, on websites the clock starts at the first recorded page of the visit in that tab, not at each page. If a person leaves a page sooner, the recorder holds that page and sends it from the next page of the same tab, when the visit is long enough.
+- If no next page follows in that tab, nothing is recorded. The recorder does not hold a very large page.
+- After 30 minutes away, the clock starts again.
 
-Longest recording (default 60 minutes) stops a tab left open all day from recording all day. On websites, it also counts from each page load. So it limits each page, not the whole session.
+Longest recording (default 60 minutes) stops a tab left open all day from recording all day. On websites, it counts from each page load. So it limits each page, not the whole session.
 
 Largest recording (default 25 MB) stops one runaway session from growing without limit:
 

@@ -146,7 +146,7 @@ Per session:
 
 - Largest recording: Sequential refuses more uploads for the session, from websites and mobile apps. On websites, the recorder stops. If Sequential's counter is unavailable, it does not apply the limit. The count starts again when a session sends nothing for 2 hours.
 - Longest recording: because it counts from each page load, it limits each page, not the whole session.
-- Shortest session kept: on websites it counts from each page load. If a visitor leaves a page sooner, the recorder sends nothing for that page, and Sequential records nothing for that page.
+- Shortest session kept: from 9 December 2026, on websites it counts from the first recorded page of the visit in that tab. If the visitor leaves a page sooner, the recorder holds that page. It sends it from the next page of the same tab, when the visit is long enough. The recorder does not hold a very large page. If no next page follows, Sequential records nothing. After 30 minutes away, the count starts again. Before, it counted from each page load.
 - How long you can play a replay: Settings › Recording & data shows it under How long data is kept › Recordings, for example "30 days". The organisation sets it for all its projects. Only Sequential support can change it. A shorter period deletes nothing: stored recordings keep their old period. Through the settings API, a change of `replay_retention_days` gets 409 `retention_set_by_organisation` and saves nothing. See [Retention and deletion](/docs/retention-and-deletion).
 
 DevTools:

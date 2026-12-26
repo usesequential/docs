@@ -174,7 +174,7 @@ Done when: your source reads "receiving" on the Sources card. If you are stuck, 
 ### How the Sources card checks
 
 - The Sequential line changes from "no events yet" to "receiving". The line of another SDK, such as PostHog, shows only from its first event, as "receiving". Session replay, if you installed it, also changes to "receiving", but it can take longer.
-- The Session replay line changes after a page visit longer than the minimum recording length. The default is 2 s.
+- The Session replay line changes after a visit longer than the minimum recording length. The default is 2 s.
 - The Sources card checks again every few seconds for 5 minutes. To keep checking, reload the page.
 - Session replay can take up to about 7 minutes to show "receiving". The card checks for 5 minutes, so reload the page if it has not changed.
 - A first event can take up to about a minute to appear. When one line shows "receiving", the other lines can take up to about two minutes to update.

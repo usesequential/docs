@@ -375,7 +375,7 @@ Sequential sends these emails about your account. Look up an email by its subjec
 | "Two-factor authentication was turned on" | Email | From 20 October 2026, Sequential sends it when you turn 2FA on. The email has no link. | If you did not make the change, reset your password, as the email tells you. |
 | "Two-factor authentication was turned off" | Email | From 20 October 2026, Sequential sends it when you turn 2FA off. The email has no link. | If you did not make the change, reset your password, as the email tells you. |
 | "New sign-in to your Sequential account" | Email | From 23 October 2026, a sign-in from a browser that has not signed in to your account before is complete. | If it was not you, reset your password, then on Security sign out of every other device. |
-| "Your password was used on a new device" | Email | Someone entered your password in a browser that has not signed in to your account before, and did not finish two-factor authentication within 10 minutes. Your second factor stopped them. | If it was not you, change your password. |
+| "Your password was used on a new device" | Email | Someone entered your password in a browser that has not signed in to your account before, and did not finish two-factor authentication within 10 minutes. Your second factor stopped this sign-in. | If it was not you, change your password. |
 | "A password was added to your Sequential account" | Email | A password was set on Security. See [Add a password](#add-a-password). | — |
 | "A GitHub account was connected to your Sequential account" | Email | From 11 November 2026, Sequential sends it each time a provider is connected to your account: when someone clicks Connect, and when a Google or Microsoft sign-in connects an account with your own address. For GitHub, the email names the GitHub login. Single sign-on and a new sign-up send no such email. | If this was not you, remove it in Settings › Security › Sign-in methods and change your password. Then contact support. |
 | "Reset your Sequential password" | Email | The link to choose a new password. The link is valid for one hour. | See [Reset your password](#reset-your-password). |
@@ -387,7 +387,7 @@ From 20 October 2026, Sequential sends you an email when you turn 2FA on or off.
 
 From 23 October 2026, when a sign-in from a browser that has not signed in to your account before is complete, Sequential emails your account's own address: "New sign-in to your Sequential account". It says when (UTC), the browser and the operating system, and an approximate country. If it was not you, reset your password, then on Security sign out of every other device.
 
-If someone enters your password in such a browser and does not finish two-factor authentication within 10 minutes, Sequential emails "Your password was used on a new device". Your second factor stopped them. If it was not you, change your password.
+If someone enters your password in such a browser and does not finish two-factor authentication within 10 minutes, Sequential emails "Your password was used on a new device". Your second factor stopped this sign-in. If it was not you, change your password.
 
 - Sequential sends at most 3 of these emails an hour for an account: "New sign-in to your Sequential account" and "Your password was used on a new device".
 - Until 23 November 2026, Sequential records an account's first browser without an email. It also records the first browser of an account that is less than 10 minutes old without an email.
