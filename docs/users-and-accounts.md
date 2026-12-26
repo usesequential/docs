@@ -40,15 +40,11 @@ If the search finds nobody, it says "Nobody matching" and your text, then "was h
 
 1. Click **People** in the sidebar.
 
-2. Click **Filter**, or press F.
+2. Click **Add a filter** over the list.
 
-   Result: The filter panel opens under the row of buttons. With conditions, the button says how many, for example **Filter · 2**.
+3. Choose a field, an operator and a value, for example **Event** **is** `checkout_started`.
 
-3. Click **Add a filter**.
-
-4. Choose a field, an operator and a value, for example **Event** **is** `checkout_started`.
-
-5. Press Enter, or click outside the condition.
+4. Press Enter, or click outside the condition.
 
 Result: The list shows only the people who had a matching event in the window.
 
@@ -56,13 +52,11 @@ A row counts all of the person's sessions in the window, not only the sessions w
 
 ### How filters on People work in detail
 
-From 9 December 2026, one row holds Everyone, Identified, Came back and Hit a problem, the search box, **Filter**, Order and Hide our team. Window is at the end of the People and Accounts tabs. Filter opens the panel with Add a filter (with conditions: the conditions and Add), Saved filters with their count, Save… and Past filters. On a phone, Window, Order and Hide our team are behind one button, for example 7 days · Latest. Press / to go to the search box, and F to open or close the filter.
+One row holds Everyone, Identified, Came back and Hit a problem, the search box, Order and Hide our team. Window is at the end of the People and Accounts tabs. From 26 December 2026, the filter bar is always under that row. Its last line has Saved filters with their count, Save… and Past filters. Before, the button Filter opened a panel with them. On a phone, Window, Order and Hide our team are behind one button, for example 7 days · Latest. Press / to go to the search box, and F to go to the filter.
 
-Before 9 December 2026, under the chips and the box, People had one bar for the filter, the window and the order. On a wide screen, it held Add a filter, Saved filters with their count, Save…, Past filters, Window, Order and Hide our team. On a phone, Window, Order, Past filters and Hide our team were behind one button.
-
-- With a condition, the page shows the filter as a sentence, with Clear. Without a condition, it shows neither. Each top-level condition can match a different event.
-- An All of or Any of group needs one event that matches the whole group. See [Groups](/docs/filters-and-saved-views#groups).
-- A top-level negative condition finds the people who have no such event.
+- With a condition, the page shows the filter as a sentence, with Clear. Without a condition, it shows neither. Each condition can match a different event.
+- A group marked "in one event" needs one event that matches the whole group. See [Groups](/docs/filters-and-saved-views#groups).
+- A negative condition finds the people who have no such event, except in a group marked "in one event".
 - Past filters lists your own last filters on People. See [Past filters](/docs/filters-and-saved-views#past-filters).
 - Saved filters in the bar opens a menu of the filters that the project keeps for everyone. With a filter, Save… opens the menu at the name of the new saved filter. Viewers do not see Save…. Analyse › Sessions and Events list the same saved filters. Opening one sets what they did. The window, the order and the team stay as they are. See [Save and open views](/docs/filters-and-saved-views#save-and-open-views).
 - With a filter, the scope line under the headline starts with "With this filter". The sentence behind How counted ▾ starts with "With this filter:". The headline and the sentence then count only the people who match.
@@ -76,8 +70,9 @@ People of one account: for example, `/people?account_id=acme` adds the condition
 
 | Message | Where | What it means | What to do |
 |---|---|---|---|
-| "A person matches when they had such an event in the window." | With a condition | The page shows the filter as a sentence, with Clear, and this line. | — |
-| "A top-level “Is not” finds the people without one." | With a top-level negative condition | A top-level negative condition finds the people who have no such event. | — |
+| "Each condition can match on a different event of the person in the window." | With a condition | The page shows the filter as a sentence, with Clear, and this line. | — |
+| "“is not” finds the people without such an event." | With a condition | A negative condition finds the people who have no such event. | — |
+| "In a group marked “in one event”, all conditions, also “is not”, are about the same event." | With a group marked "in one event" | One event must match the whole group. A negative condition in it tests that same event. | — |
 | "Nobody in the last 7 days matches this filter." | The list | If nobody matches, the list says, for example, this message. It also says "Change or remove a condition to see more people." | — |
 | "This filter could not run, so no people are shown. The bar says why." | The list | Sequential refused the filter. The reason shows under the bar. | — |
 | "The search finds a person by name, email or account; the filter, window and order apply to the list." | While you search | The box does not use the filter, the window or the order. | — |
@@ -467,7 +462,7 @@ A button also does not show when that person has no earlier or later recording. 
 
 A filter picks whole rows. Under Accounts that did something, each row counts all of the account's events in the range, not only the matching events. On People, each row counts all of the person's visits in the window, not only the visits with a matching event. For example, with the filter Event is `checkout`, an account with a page view, a checkout and a sign-up shows 3 events.
 
-- With All of, each condition is checked on its own. An account is listed when it has an event that matches each condition. On People, a person is listed in the same way, with events in the window.
+- Each condition is checked on its own, except in a group marked "in one event". With "and", an account is listed when it has an event that matches each condition. On People, a person is listed in the same way, with events in the window.
 - The line about sessions without an account counts only the sessions that did what the filter says. From 24 December 2026, it shows only when one event alone decides the filter.
 - An agent's `list_users` and `list_entities` with a filter count in the same way: all of each row's events.
 
@@ -514,7 +509,7 @@ Whether you have properties depends on the source.
 - Search finds a name set earlier. The box on People and [Search or jump to](/docs/search-or-jump-to) also find a person by a name or an email set more than 7 days ago. The person must be seen in the last 7 days.
 - Search results count whole weeks. The box on People always searches the last 7 days. Window, Order and the filter do not change it. In its results, the column reads "Visits since" and a Monday, for example "Visits since 19 Oct". It counts the sessions from that Monday (UTC) up to now. The Monday starts the week of the day 7 days ago.
 - People's window ends now. The People list covers the last 7 days, or the 14, 30 or 90 days that you choose in Window, as far back as Sequential keeps data. It counts them to the hour, up to now. People › Accounts counts whole UTC days, today included.
-- A filter on People: 5 conditions. Sequential checks at most 5 conditions on what people did together. An All of or Any of group counts as one. For the other groups, see [Limits](/docs/filters-and-saved-views#limits). Over 5, the bar says, for example, "Sequential checks at most 5 conditions on what people did together (this filter has 6)." The page says "The list waits until the filter fits." The list stays as it is until the filter has 5 conditions or fewer.
+- A filter on People: 5 conditions. Sequential checks at most 5 conditions on what people did together. A group marked "in one event" counts as one. For the other groups, see [Limits](/docs/filters-and-saved-views#limits). Over 5, the bar says, for example, "Sequential checks at most 5 conditions on what people did together (this filter has 6)." The page says "The list waits until the filter fits." The list stays as it is until the filter has 5 conditions or fewer.
 - Accounts keeps its view in the address. The range, the plan, the health, the search and What they did are in its link. An account's page keeps its range in its link. People keeps only a `?days=` window, and the `?account_id=` that it opens with. Its filter, its order and its segment are not in its link.
 - Accounts: 50 at a time, up to 10,000. A project with more accounts shows its 10,000 most recently active accounts, and the scope line says "Only the 10,000 most recently active accounts are counted".
 

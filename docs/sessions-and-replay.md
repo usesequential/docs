@@ -66,11 +66,11 @@ From 8 November 2026, these filters use the words of the project. In a project w
 
 How conditions match:
 
-Sequential tests each top-level condition on its own. A session is in the list when, for each condition, it has an event that matches that condition. Two conditions can match two different events of the session. With Any of in place of All of, one condition is enough. A top-level condition with is not lists the sessions that have no event that matches it.
+Sequential tests each condition on its own. With "and" between the conditions, a session is in the list when, for each condition, it has an event that matches that condition. Two conditions can match two different events of the session. With "or", one condition is enough. A condition with is not lists the sessions that have no event with that value.
 
-An All of or Any of group needs one event that matches the whole group. In such a group, is not tests that same event. None of lists the sessions that have no event for any of its conditions. Not all of lists the sessions that have no event for at least one of its conditions. See [Groups](/docs/filters-and-saved-views#groups).
+From 26 December 2026, a group can be marked "in one event". Then one event must match the whole group, and is not tests that same event. See [Groups](/docs/filters-and-saved-views#groups).
 
-The page says: "A session matches when it has such an event. A top-level “Is not” finds the sessions without one." A search takes at most 5 such conditions. An All of or Any of group counts as one.
+The page says: "Each condition can match on a different event of the session. “is not” finds the sessions without such an event." A search takes at most 5 such conditions. A group marked "in one event" counts as one. For the other groups, see [Limits](/docs/filters-and-saved-views#limits).
 
 - A condition matches single events. A row's Duration and Pages count all the events of the session in your window, also when you filter. The filter decides which sessions are listed.
 - With the Sequential SDK, PostHog or Mixpanel, a Person id condition also finds the person's sessions from before `identify`. See [Users and identity](/docs/users-and-identity).
@@ -365,7 +365,7 @@ The prompt about a day or an hour of the Events chart has these lines:
 3. In a block marked `observed (user data)`: the event type, the pages with the largest change (3 at most, as routes), and the newest release in the comparison, such as "release: 2.8.0, out at 10:12 UTC that day".
 4. The request to the agent: "Use the Sequential tools (get_histogram, get_breakdown, list_errors, list_findings) to find what changed, and tell me what you would check in this repository."
 
-The event type is in the prompt only when the filter has one Event type is condition, with a type that Sequential knows, such as `pageview`. With two or more conditions, the filter must be All of. In all other cases, the prompt says "all events". The prompt about a point holds no id of a person, a session or an account.
+The event type is in the prompt only when the filter has one Event type is condition, with a type that Sequential knows, such as `pageview`. With two or more conditions, the word between them must be "and". In all other cases, the prompt says "all events". The prompt about a point holds no id of a person, a session or an account.
 
 The prompt about a page of Analyse or about People says what the page shows, in fixed English:
 

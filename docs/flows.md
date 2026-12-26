@@ -45,7 +45,7 @@
 | Change the conditions of a step | Click the step. Its filter bar opens. |
 | Remove a step | Click the × next to it. |
 | Move a step one place | Click its Move earlier or Move later arrow. The flow then runs again with the new order. |
-| Let one step catch any of several events | Set its selector to Any of. The default is All of. |
+| Let one step catch any of several events | Click the word "and" between its conditions. It changes to "or". |
 
 ### Use a saved filter as a step
 
@@ -69,7 +69,7 @@
 
 - The diagram shows the page or event name of a step. For a step with other conditions, it shows the conditions in words.
 - To pick a value from the stored values, click the value box.
-- By default, a step matches only if all its conditions match. With two or more conditions, the selector at the start of the bar reads All of. Two Event conditions with is and different values then match nothing.
+- By default, a step matches only if all its conditions match. The word between two conditions is then "and". Click it to switch to "or". With "and", two Event conditions with is and different values then match nothing.
 - Sequential ignores a condition with no value.
 - A flow has at most 12 steps. The first step has no Move earlier. The last step has no Move later.
 - A step with no conditions, or only unfinished ones, shows Any event. It matches every event.

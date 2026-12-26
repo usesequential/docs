@@ -64,7 +64,7 @@ Autocaptured events give broad steps. For example, Event type is `click` matches
 
 ### Conditions and an example funnel
 
-With two or more conditions in a step, a button at the start of the step's bar says All of or Any of. Click it to switch.
+In a step, the word "and" or "or" is between two conditions. Click the word to switch it.
 
 This is a trial funnel built on custom events:
 
@@ -177,7 +177,7 @@ A new result closes the panel. Press Close or Esc to close the panel.
 - A funnel follows people across their visits. The session list looks at one session at a time.
 - Sessions that reached this step lists every session with this step, also when the steps before it did not happen.
 - Sessions that stopped here lists the sessions where the step happened and the next step did not. A person who went on in a later visit still shows here.
-- Sessions that stopped here shows only when the session list can say "not" of the next step. For example, it does not show for a next step with two conditions joined by All of.
+- Sessions that stopped here shows only when the session list can say "not" of the next step. For example, it does not show for a next step with two conditions with "and" between them, when neither step has two or more groups.
 - From 24 December 2026, Sessions that stopped here does not show when the funnel does not list people. See [List people in funnels](#list-people-in-funnels).
 - Hover over a link to read what it looks at.
 

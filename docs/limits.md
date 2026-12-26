@@ -263,7 +263,7 @@ At a list limit, narrow the dates or add a condition.
 - Analyse › Sessions: each page holds 50 sessions. Two filters apply before Sequential splits the list into pages, so they search the whole window: The recording measured an error and The recording measured a failed request.
 - People and Accounts: see [Users and accounts](/docs/users-and-accounts).
 - A funnel's people in People: the list stays only in the tab that opened it, for one hour at most. A sign-out removes it.
-- The filter on People: at most 5 conditions on what people did together. An All of or Any of group counts as one. Over 5, the page sends nothing and says why, and the list waits until the filter fits. The server also refuses a filter with more than 5. The filter has the limits of the other filter bars too. See [Property conditions](/docs/filters-and-saved-views#property-conditions).
+- The filter on People: at most 5 conditions on what people did together. A group marked "in one event" counts as one. Over 5, the page sends nothing and says why, and the list waits until the filter fits. The server also refuses a filter with more than 5. The filter has the limits of the other filter bars too. See [Property conditions](/docs/filters-and-saved-views#property-conditions).
 - Past filters in Analyse › Sessions and Events, and on People: the last 10 different filters that you applied on that page, in that project. Sequential removes older entries.
 - Blank ids: Analyse › Events, People, People › Accounts and Analyse › Sessions never count a blank id as a user, an account or a session. Analyse › Funnels, Flows and Retention never count an event without a user id as a user.
 

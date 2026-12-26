@@ -47,13 +47,14 @@ Result: The view counts again with the new filter. A condition without a value c
 | Analyse › Flows | Click a step to show its bar |
 | Analyse › Retention | Start has a bar. Return has a bar after you choose A specific event |
 
-On People, from 9 December 2026, **Filter** opens the panel with the filter, Saved filters and Past filters; Order and Hide our team are beside it, and Window is at the end of the tabs. From 2 November to 9 December 2026, the bar was one line under the chips and the search box, with Saved filters, the window, the order and Hide our team. See [Find the people who did something](/docs/users-and-accounts#find-the-people-who-did-something).
+On People, from 26 December 2026, the filter bar is always on the page, over the list. Its last line has Saved filters, Save… and Past filters. Before, the button **Filter** opened a panel with them. See [Find the people who did something](/docs/users-and-accounts#find-the-people-who-did-something).
 
-- With two or more conditions or groups, a button at the start of the bar says "All of" or "Any of". Click it to switch. This button combines the conditions and groups at the top.
+- From 26 December 2026, the word "and" or "or" is between two conditions. Click the word to switch it. Before, a button at the start of the bar said "All of" or "Any of".
+- To combine "and" with "or", use [groups](#groups).
 - To remove a condition, click its ×.
 - Clear removes every condition and group. It shows only when the bar has a condition or a group.
 
-To clear a filter that has a group:
+To clear a filter with two or more groups:
 
 1. Click **Clear**.
 
@@ -80,9 +81,9 @@ A filter is a set of conditions. Each condition is one field, an operator and a 
 | Page | What the filter does |
 |---|---|
 | Analyse › Events | The page counts, charts and lists only the matching events |
-| Analyse › Sessions | Each top-level condition is tested on its own. A session appears when, for each condition, at least one of its events matches that condition. Two conditions can match different events. A top-level negative condition keeps the sessions that have no event where the positive condition holds: "A top-level “Is not” finds the sessions without one." An All of or Any of group needs one event that matches the whole group. In such a group, a negative condition tests that same event. None of keeps the sessions that have no event for any of its conditions. Not all of keeps the sessions that have no event for at least one of its conditions. From 9 October 2026, a session's counts and times cover all of its events in the range |
-| People › Accounts | From 24 December 2026, What they did works as the filter on People does: each top-level condition can match a different event of the account in the range, and an All of or Any of group needs one event. Before, one event had to match the whole filter. An Accounts link from before that day keeps its meaning: two or more conditions, or one negative condition, open as one group |
-| People | Each top-level condition is tested on its own. A person appears when, for each condition, at least one of their events in the window matches that condition. A top-level negative condition keeps the people who have no event where the positive condition holds: "A top-level “Is not” finds the people without one." An All of or Any of group needs one event that matches the whole group. None of and Not all of work as on Sessions. A person's row counts all of their events in the window |
+| Analyse › Sessions | Each condition is tested on its own, also in a group. With "and", a session appears when, for each condition, at least one of its events matches that condition. Two conditions can match different events. With "or", one condition is enough. A negative condition keeps the sessions that have no event where the positive condition holds. In a group marked "in one event", one event must match the whole group, and a negative condition tests that same event. From 9 October 2026, a session's counts and times cover all of its events in the range |
+| People › Accounts | From 24 December 2026, What they did works as the filter on People does: each condition can match a different event of the account in the range. A group marked "in one event" needs one event that matches the whole group. Before, one event had to match the whole filter. An Accounts link from before that day keeps its meaning: two or more conditions, or one negative condition, open as one group marked "in one event" |
+| People | The conditions work as on Sessions, with the events of the person in the window. A negative condition keeps the people who have no event where the positive condition holds. A person's row counts all of their events in the window |
 | Analyse › Funnels, Flows | Each step has its own filter |
 | Analyse › Retention | Start and Return each have their own conditions. With no Start condition, a cohort starts with a person's first event. With Any event, any event counts as a return |
 
@@ -140,34 +141,35 @@ From 12 October 2026, Operating system ignores upper and lower case: `Android` a
 
 ## Groups
 
-In Analyse › Sessions and Events, and on People, a filter can have groups. A group combines its own conditions and groups. On Funnels, Flows, Retention and Accounts, you cannot add the first group. From 24 December 2026, a filter with groups that comes from a link or a saved item keeps them there, and you can change them and add more.
+A group holds conditions with one word between them: "and" or "or". Another "and" or "or" is between the groups. So you can ask for (Country is CZ and Browser is Chrome) or Country is DE.
+
+From 26 December 2026, groups work the same in every filter bar. Before, you could not add the first group on Funnels, Flows, Retention and Accounts.
 
 1. Add a first condition.
 
-   Result: The buttons All of group, Any of group and None of group show under the bar.
+   Result: It is in the first group.
 
-2. Click one of them.
+2. Click **Add group**, and choose a field.
 
-   Result: An empty group shows under the bar.
+   Result: A new group shows with that condition. Between the first two groups, the word is "or".
 
-3. In the group, click **Condition**.
+3. Set the operator and the value.
 
-4. Set the condition as in the bar.
+4. To add another condition to a group, click **Add** in that group.
 
-5. In the menu at the top of the group, choose how the group combines its items.
+5. To switch "and" and "or", click the word.
 
-| Menu | What the group does |
+| In the bar | What it does |
 |---|---|
-| All of | Every item must match |
-| Any of | One item is enough |
-| None of | Leaves out what matches any of its items: NOT (a OR b) |
-| Not all of | Leaves out only what matches all of its items together: NOT (a AND b). With one item, None of and Not all of are the same |
+| "and" or "or" in a group | With "and", every condition of the group must match. With "or", one is enough. One click switches every word in the group |
+| "and" or "or" between the groups | With "and", every group must match. With "or", one is enough. One click switches every word between the groups |
+| "in one event" | One event must match the whole group. Only on Sessions, People and Accounts, and only when it can change the result. Click it to turn it on or off. See [What the filter does on each page](#what-the-filter-does-on-each-page) |
+| "not" before a group | Leaves out what matches the group. You cannot add it in the bar. Filters from before 26 December 2026 can have it, and so can the filter that [Sessions that stopped here](/docs/funnels) opens. To remove it, click it |
 
-In Analyse › Sessions and on People, see [What the filter does on each page](#what-the-filter-does-on-each-page).
-
-- A group can have its own groups, at most 4 levels deep. A filter has at most 20 groups. At a limit, the buttons that add a group do not show.
-- The sentence under the bar shows each group in brackets, for example "(a or b)". From 24 December 2026, None of reads "not (a or b)", and Not all of reads "not (a and b)".
-- To move, fold or remove a group, see [How do I move, fold or remove a group?](#how-do-i-move-fold-or-remove-a-group).
+- With two or more groups, the sentence under the bar shows a group of two or more conditions in brackets, for example "Events where (country is Czechia and browser is Chrome) or country is Germany."
+- Filters from before 26 December 2026 keep their meaning. None of reads "not (a or b)", and Not all of reads "not (a and b)". A None of group with one condition reads as its opposite, for example "is not".
+- A filter from before that day, or from a link, can have groups inside a group. They stay, and you can change their conditions. You cannot add a new group inside a group.
+- To move a condition or remove a group, see [How do I move a condition or remove a group?](#how-do-i-move-a-condition-or-remove-a-group).
 
 ## Past filters
 
@@ -298,7 +300,7 @@ To delete a saved view:
 What opens on each page:
 
 - On Events, the filter and Break down by open. If the view has no group-by, the page keeps its own. If Analyse cannot group by the field of the view, the filter opens without a group-by, and the card says so.
-- On Sessions, the filter opens in What happened in the session. Each top-level condition can then match a different event of the session. The other filters of the page are cleared. The window, the order and Hide our team stay. The card says "A saved filter keeps what happened in the session. Opening one clears the other filters (country, person, problems and the rest)."
+- On Sessions, the filter opens in What happened in the session. Each condition can then match a different event of the session, except in a group marked "in one event". The other filters of the page are cleared. The window, the order and Hide our team stay. The card says "A saved filter keeps what happened in the session. Opening one clears the other filters (country, person, problems and the rest)."
 - On Funnels, the steps, the conversion window, the breakdown and Your team open. The dates stay as they are on the page.
 - On Flows, the steps open. The columns, the paths and the window open too when the view keeps them.
 - On Retention, the start and return events, the days, the cohort and the grouping open. The window opens too when the view keeps it.
@@ -381,6 +383,8 @@ To share a filter, flow, funnel, retention view or sessions search with everyone
 
 Agents can use the same property conditions in the filters of the analytics tools, except the entry and exit page of a session. Agents also have one condition that the app does not have: the first touch of a person. See [Measure a campaign](/docs/measure-a-campaign#agents). They cannot use an identity property, such as `email`. On an element-text property, such as `$el_text`, they can use only "is set" and "is not set".
 
+Agents read a saved filter as Analyse › Events does: one event must match the whole filter.
+
 ## FAQ
 
 ### What questions can a filter answer?
@@ -393,10 +397,12 @@ Use the window and the filter bar for questions like these:
 
 Event type is `click` AND URL is your pricing page does not mean people who clicked something and also viewed pricing.
 
-### How do I move, fold or remove a group?
+### How do I move a condition or remove a group?
 
-- The arrows move a group, or a condition in a group, up or down. The button with the tooltip Move out of the group moves a condition to the level above. The × with the tooltip Remove the group removes the group with all that it holds.
-- To fold a group, click its Hide button, such as Hide (3 filters). The button then says Show (3 filters).
+- Drag the dots at the start of a condition to another group, or to "Drop here for a new group". You can also drag it to another place in its group.
+- Or click the dots, and choose Move up, Move down or Move to a new group. Move up and Move down put the condition at the end of the group above or below.
+- The dots show only when the condition has another place to go.
+- A group goes away when you remove or move its last condition. No button removes a whole group at once.
 
 ### How does a filter get into Past filters?
 
@@ -412,7 +418,7 @@ Event type is `click` AND URL is your pricing page does not mean people who clic
 - To leave out either of two values, use one "is none of" condition with both values.
 - Account id "is not" … drops every event without an account id. Only Pendo and `sequential.account()` set one.
 - Event type, Session id, Person id and property conditions do not have this behaviour.
-- In Analyse › Sessions, a top-level negative condition leaves out sessions, not events. It lists the sessions that have no event where the positive condition holds. On People, it lists the people who have no event in the window where the positive condition holds. In an All of or Any of group, a negative condition tests the same event as the rest of the group.
+- In Analyse › Sessions, a negative condition leaves out sessions, not events. It lists the sessions that have no event where the positive condition holds. On People and Accounts, it lists the people or accounts that have no such event in the window. In a group marked "in one event", a negative condition tests the same event as the rest of the group.
 
 ### How does a Person id condition match?
 
@@ -458,11 +464,11 @@ Times on screen are not always UTC.
 
 ## Limits
 
-- A filter can have at most 25 property conditions. Only one of them can use the operator "matches regex", with a pattern of at most 256 bytes.
+- A filter can have at most 25 property conditions. Only one of them can use the operator "matches regex", with a pattern of at most 256 bytes. On Retention, "Start event" and "Only people who match a filter" together have these two limits.
 - The operator "is one of" takes at most 1,000 values. A property name has at most 128 bytes. The operator "is in the last" takes 1 to 3,650 days. Sequential refuses a filter over a limit and runs nothing.
 - In Analyse › Sessions, Sequential checks at most 5 conditions on what happened, the entry or exit page, the ad click and rage at an element together. On People, Sequential checks at most 5 conditions on what people did together. From 24 December 2026, the same limit applies to What they did on Accounts. Over 5, the list waits until the filter fits. See [People and accounts](/docs/users-and-accounts#find-the-people-who-did-something).
-- On Sessions, People and Accounts, an All of or Any of group counts as one. The conditions of a Not all of group count one by one. From 24 December 2026, the conditions of a None of group that are not negative count as one together. Each negative condition in it, such as "is not", counts as one. The same is true for the top-level conditions when the bar reads Any of.
-- A filter has at most 20 groups, up to 4 levels deep.
+- On Sessions, People and Accounts, a group marked "in one event" counts as one. In other groups, each condition counts as one. But conditions with "or" between them in the same group that are not negative count as one together.
+- A filter has at most 100 conditions and 20 groups, up to 4 levels deep. A group with two or more conditions can count as two groups. If a change passes one of these limits, the bar says "That change would make the filter too large. Nothing was changed."
 
 For the limits of a saved item, see [Limits › Saved views](/docs/limits#saved-views).
 

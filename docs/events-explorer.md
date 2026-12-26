@@ -73,9 +73,9 @@ Each condition has a field, an operator and a value. For a property, it also has
 - Platform takes is, is not, is one of and is none of, with `web`, `ios`, `android` or `other`.
 - A Text property also takes matches regex. A Number property takes is more than, is at least, is less than, is at most and is between. A True or false property takes is true and is false. A Date property takes is in the last, is after, is on or after, is before, is on or before and is between.
 
-With two or more conditions or groups, a button at the start says All of or Any of. Click it to switch. Clear removes every condition and group. When the filter has a group, it first asks "Clear every condition and group?".
+From 26 December 2026, the word "and" or "or" is between two conditions. Click the word to switch it. Clear removes every condition and group. When the filter has two or more groups, it first asks "Clear every condition and group?".
 
-After the first condition, All of group, Any of group and None of group show under the bar. Each adds a group. A group can also be Not all of. See [Groups](/docs/filters-and-saved-views#groups).
+After the first condition, Add group adds another group, with "and" or "or" between the groups. See [Groups](/docs/filters-and-saved-views#groups).
 
 Past filters lists up to 10 of your own filters on this page, newest first. Click one to use it again. Nobody else in the project sees the list. See [Past filters](/docs/filters-and-saved-views#past-filters).
 
@@ -188,7 +188,7 @@ In the breakdown table, some rows do not show a plain value:
 | Direct or internal | Traffic source: the visits with no referrer, or from a page of the same site. |
 | (no website visit) | A first touch: the people (or accounts) with no website visit before the conversion. |
 
-Only this adds the value of the row to the filter as is. Then the grouping moves down one level: Then by becomes Break down by. Without Then by, Break down by goes back to Nothing. In a row of the second level, Only this adds the values of both levels, and Break down by goes back to Nothing. Traffic source rows and (no id) rows have no Only this, because the filter cannot say them. When the filter is Any of with two or more conditions or groups, Only this cannot add the value. A message tells you to switch the filter to All of first.
+Only this adds the value of the row to the filter as is. Then the grouping moves down one level: Then by becomes Break down by. Without Then by, Break down by goes back to Nothing. In a row of the second level, Only this adds the values of both levels, and Break down by goes back to Nothing. Traffic source rows and (no id) rows have no Only this, because the filter cannot say them. When "or" stands between the groups of the filter, Only this cannot add the value. A message tells you to switch that "or" to "and" first.
 
 Then by:
 
@@ -382,7 +382,7 @@ Watch the sessions of a point:
 - Watch 312 sessions on /invoices opens Analyse › Sessions on the day of the point. It keeps the filter of the chart, with its groups, and adds Page is that page.
 - The link uses the page with the largest change that has a URL. The number counts the sessions of the point with events on that page.
 - For an hour, the link says, for example, "Watch sessions on /invoices, all of Tue 14 Oct". The finder counts whole days, so it shows the whole UTC day.
-- There is no link when the filter is Any of with two or more conditions or groups. There is also no link when that page has no session in the point.
+- There is no link when "or" stands between the groups of the filter, or between the conditions of its only group. There is also no link when that page has no session in the point.
 
 By page in a comparison shows 5 pages and All other pages. Sequential reads at most 1,000 pages of the point. Evidence shows at most 5 cases from the newest 100, at most 10 releases from 24 hours before the point to its end, and at most 10 recorded changes.
 
@@ -476,8 +476,8 @@ Under the fields are the groups Properties, Visitor properties and Account prope
 Filter and copy:
 
 - Filter adds the condition that the filter bar makes for that value: the field, is and the value. The details close, and the page counts again.
-- If the filter is Any of with two or more conditions or groups, Sequential adds nothing. It says "The filter matches any of its conditions, so a value cannot narrow it. Switch it to “All of” first."
-- If the filter has the condition already, Sequential says "The filter already has this condition."
+- If "or" stands between the groups of the filter, Sequential adds nothing. It says "The filter matches any of its conditions or groups, so a value cannot narrow it. Switch the “or” between them to “and” first."
+- "The filter already has this condition." means that the condition already narrows the filter. Then Sequential adds nothing. A condition that stands only in a group with "or" can still be added.
 - After Copy, a message names what you copied, never the value. Examples are "Visitor ID copied.", "Value copied." for a property and "Raw event data copied.".
 - If the browser does not let Sequential copy, Sequential selects the text. The message says "The browser did not let Sequential copy. The text is selected: copy it yourself."
 - The details close when you press Esc, click outside them, click Close or click Filter. The focus then goes back to the row or to its Details button.
@@ -606,15 +606,15 @@ These links open Analyse › Sessions with the same days:
 
 How the finder reads the filter:
 
-- A filter with a group goes to the finder as one group. The finder then looks for one event that matches the whole filter, as Events does.
+- A filter with two or more groups goes to the finder as one group, marked "in one event". The finder then looks for one event that matches the whole filter, as Events does.
 - If that group is over the finder's limits, the finder looks for each condition and each group at the top on its own event. Its hover text then says: "The finder looks for each condition and each group on its own event of the session, so these are the sessions where each one happened, not always on the same event."
-- In a filter without groups, a Country, Browser, Operating system, Platform or Person id condition with is goes to the finder's own controls.
+- In a filter with one group and "and" between its conditions, a Country, Browser, Operating system, Platform or Person id condition with is goes to the finder's own controls.
 - The finder looks for each other condition on its own event of the session. So these are the sessions where each one happened, not always on the same event.
 - A "not" condition finds the sessions that had no such event.
 - The finder counts whole days. Last 24 hours becomes today and yesterday, and an hour becomes its whole day.
 - In a row of the second level, Sessions opens the sessions with the values of both levels.
 - Each link uses the team rule of the counts. It leaves your team out only when the counts left it out.
-- The (not set), (empty) and (no id) rows, the Traffic source rows and the first-touch rows have no Sessions link. With an Any of filter of two or more conditions or groups, the rows have no Sessions link.
+- The (not set), (empty) and (no id) rows, the Traffic source rows and the first-touch rows have no Sessions link. The rows also have no Sessions link when "or" stands between the groups of the filter, or between the conditions of its only group.
 
 ### What does a saved filter or a link keep?
 
