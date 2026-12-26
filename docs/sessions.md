@@ -69,7 +69,7 @@ Another analytics tool can show fewer sessions for the same site and week. These
 
 - A session for each browser tab. With the Sequential SDK, each browser tab keeps its own session. A visitor who opens three products in new tabs has three sessions. A tool that joins the tabs of one visit counts one.
 - Sessions with one event count. For example, a visitor opens a page and closes it at once. The agent tool `get_overview` gives their number as `bounced_sessions`. The judge never reads them, because it needs at least 3 events that are not System events.
-- Sequential refuses only traffic that says that it is automated: a user agent of a bot, a crawler, a headless browser or a tool such as curl, a request from the crawler addresses of Facebook or Apple, and a request that is marked as a preview. Such a request gets 403 `Bot traffic not allowed`. A bot that looks like a normal browser is counted. Sequential has no other bot filter, no bot flag and no filter for sessions without interaction.
+- Sequential refuses only traffic that says that it is automated: a user agent of a bot, a crawler, a headless browser or a tool such as curl, a request from the crawler addresses of Apple, and a request that is marked as a preview. Such a request gets 403 `Bot traffic not allowed`. A bot that looks like a normal browser is counted. Sequential has no other bot filter, no bot flag and no filter for sessions without interaction.
 
 ### Sampling and early stops
 
