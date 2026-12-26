@@ -199,6 +199,7 @@ The window is the date range of a view. Each Analyse view has its own window of 
 
 - Days are UTC. There is no time-zone setting. Days, chart buckets and retention days run midnight to midnight UTC.
 - A window of days is the last days in UTC, today included. Last 24 hours on Events is the 24 hours up to now.
+- From 26 December 2026, a page that stays open past midnight UTC keeps its answer. For a window of days on Events, Flows, Funnels, Accounts and Heatmaps, it then shows the dates, for example "19 Dec to 25 Dec" instead of "last 7 days". The next answer that you ask for uses the new day.
 - When you open another Analyse view, it uses its own window.
 - The Matching events list in Analyse › Events and the table in Analyse › Sessions show local times. See [Why does a time on screen not match the UTC day?](#why-does-a-time-on-screen-not-match-the-utc-day).
 

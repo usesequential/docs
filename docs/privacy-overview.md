@@ -500,6 +500,7 @@ An agent gets `{"withheld": …}`, or a mark in the text, where Sequential does 
 | `{"withheld": "not screened"}` | Before an agent reads visitor text, Sequential checks the text for instructions to an agent. This check did not answer for this text in this call. One call checks a limited amount of text, and the daily budget of the check can run out. | Often, yes. The check keeps its answers for 7 days, so a later call can read the text. |
 | `{"withheld": "removed by screen"}` | The check found text that reads like instructions to an agent. | No. |
 | `{"withheld": "not checked"}` | The filter that removes the names, emails and phone numbers that your app sent was not available. Sequential does not send the text unchecked. | Usually, yes. |
+| `{"withheld": "too many or too long values to check"}` | From 24 December 2026. A person in the session of this text has too many or too long values for this check. Sequential does not send the text unchecked. | No. |
 | `{"withheld": "person"}`, or `[person]` or `[account]` in a text | The text was, or held, a name, email or phone number that your app sent to Sequential. | No. |
 | `[token]` in a link or a text | A part looked like a secret: a long random string, or the value of a parameter such as `token=` or `code=`. | No. |
 | `[click-id]` in a link or a text | The value of an ad click id, such as `gclid` or `fbclid`. From 3 December 2026, Sequential gives an agent this mark in place of the value. | No. |
