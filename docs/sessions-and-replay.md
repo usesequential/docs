@@ -199,6 +199,17 @@ The keys of the player on the session page:
 - When the tab AI reading or Around this session has the focus, press ← or → to open the other tab. Press Home or End to open the first or the last tab.
 - The ? list leaves out a key that you cannot use now, such as a key of a hidden part of the page.
 
+### Missing parts of a recording
+
+The web recorder sends a recording in small pieces. A piece can be lost, for example when the visitor's network fails for some time. From 23 December 2026, the player shows it:
+
+- A **dashed**, empty part of the timeline is missing. The player says how long it is, then goes on after it.
+- In a **hatched** part, the picture stands still, because the page could be drawn wrong. It goes on at the next full picture of the page.
+
+Clicks, console errors and failed requests that arrived stay in the lists. Console errors and failed requests from the missing part can be lost too. The visit's events are sent separately, so they can be complete.
+
+The mark comes about 15 minutes after the missing part, because a late piece can still arrive. A recording with no mark can also miss a part. Recordings made before 26 December 2026 have no marks, and a part lost at the end of a page is not seen. App recordings have no marks.
+
 ### Steps and Info
 
 Before 3 December 2026, the Steps tab was called What they did. Steps lists the events of the session in time order. Click a row to move the player to it.

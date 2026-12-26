@@ -253,6 +253,7 @@ Other causes are in [Session replay settings in detail](#session-replay-settings
 | A recording has gaps, with 429 responses | The project, or one IP address, reached the upload rate limit of 50 MB a minute. | Lower Share of sessions recorded on busy projects. |
 | A session does not play from Analyse › Sessions or Problems › Judged sessions | The Recording column, or the card in Problems › Judged sessions, says why. | Look up what it says in ["What the Recording column says"](#what-the-recording-column-says). |
 | A replay from a phone shows the page wider than the phone's screen | In a recording from before 24 December 2026, some browsers gave a larger width when something on the page was wider than the screen. | An older recording cannot be corrected. Newer recordings keep the width that the page had on the phone. |
+| A part of the timeline is dashed and empty, and the player says "A part of this recording is missing" | Some pieces of the recording did not arrive or were refused. | Usually nothing can bring the part back. See [Missing parts of a recording](/docs/sessions-and-replay#missing-parts-of-a-recording). |
 
 The messages of the player are in [Session replay settings in detail](#session-replay-settings-in-detail).
 
