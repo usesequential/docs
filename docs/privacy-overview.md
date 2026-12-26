@@ -595,7 +595,7 @@ By default, sequential.js stores ids on the device, so that it can recognise a v
 | `__sq_clm` | `localStorage` | After `identify()`: the visitor cookie's id that this host already linked to the identified person, so that it is linked once. No personal data | Until it is deleted. `reset()` and `optOut()` delete it |
 | `__sq_ctx` | A first-party cookie on your domain | The visitor id and the session id, for your own backend (see below) | 30 minutes, written again while the session continues |
 | `__sq_id_` and an 8-character code for your project | A first-party cookie on your site's own domain, shared by its subdomains | The anonymous visitor id | 13 months after the id was created (Safari: up to 7 days) |
-| `__sq_opt` | `localStorage` | Only the choice "opted out" (`1`). Written by `optOut()` | Until `optIn()` |
+| `__sq_opt` | `localStorage` | Only the choice "opted out" (`1`). From SDK version 1.2.6, it can be `2` for a moment, which means the same. Written by `optOut()` | Until `optIn()` |
 
 Tell your visitors that you use Sequential for analytics and session replay, for example in your privacy notice, and list these keys with your analytics cookies. On 22 December 2026, we added five keys of the recorder to this list: `__lx_replay_first`, `__lx_replay_full`, `__lx_replay_park`, `__lx_hu` and `sq_textfit_n:`. If you copied the list before, add them.
 
@@ -673,7 +673,13 @@ With `data-opt-out` or `optOut: true`, `identify()`, `account()` and `capture()`
 
 ### When a visitor withdraws consent
 
-Call `sequential.optOut()`. It stops events and the recording, deletes the ids that the SDK stored and the recorder’s keys, clears the context cookie and keeps only `__sq_opt`, so that the opt-out stays in force on the next pages. A tab that shows another site at that moment deletes its keys when it next loads the SDK, if the visitor is still opted out then. With the npm package, both are true only from version 1.2.3 on. With an earlier version, `optOut()` leaves some of the recorder’s keys, and such a tab can keep its keys until it closes. `optOut()` takes effect at once in every open tab of your site. `optIn()` takes effect in the tab where you call it, and in other tabs from their next page load. Properties set with `register()` before or during an opt-out stay in the page’s memory, and are sent with the events after an `optIn()` on the same page. Call `unregister()` or `reset()` to remove them. The data that the SDK sent before stays in Sequential until the end of its retention period. Sequential cannot delete one person's data from the app. For such a request, write to hello@usesequential.com.
+Call `sequential.optOut()`. It stops events and the recording, deletes the ids that the SDK stored and the recorder’s keys, clears the context cookie and keeps only `__sq_opt`, so that the opt-out stays in force on the next pages. A tab that shows another site at that moment deletes its keys when it next loads the SDK, if the visitor is still opted out then. With the npm package, both are true only from version 1.2.3 on. With an earlier version, `optOut()` leaves some of the recorder’s keys, and such a tab can keep its keys until it closes. `optOut()` takes effect at once in every open tab of your site. `optIn()` takes effect in the tab where you call it, and in other tabs from their next page load. If one tab calls `optOut()` and another calls `optIn()` within about 50 milliseconds, the opt-out usually wins.
+
+With the npm package, use version 1.2.6 or later. With an earlier version, an opt-out can get lost when another open tab has just called `optIn()`. With the script tag, your pages load the new version by themselves.
+
+If your own consent tool runs in several tabs and keeps the visitor's choice in the browser, let it write a new value each time, for example the choice with the time. In some browsers, a tab can still see an old choice for a moment, and writing the same value again then stores nothing.
+
+Properties set with `register()` before or during an opt-out stay in the page’s memory, and are sent with the events after an `optIn()` on the same page. Call `unregister()` or `reset()` to remove them. The data that the SDK sent before stays in Sequential until the end of its retention period. Sequential cannot delete one person's data from the app. For such a request, write to hello@usesequential.com.
 
 **If the SDK is not on the page.** For example, your consent banner removes the tag when the visitor withdraws consent. Then delete the ids yourself. Put this script on your page, and call `deleteSequentialIds()` when the visitor withdraws consent:
 
