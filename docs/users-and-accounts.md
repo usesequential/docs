@@ -70,9 +70,10 @@ People of one account: for example, `/people?account_id=acme` adds the condition
 
 | Message | Where | What it means | What to do |
 |---|---|---|---|
-| "Each condition can match on a different event of the person in the window." | With a condition | The page shows the filter as a sentence, with Clear, and this line. | — |
-| "“is not” finds the people without such an event." | With a condition | A negative condition finds the people who have no such event. | — |
-| "In a group marked “in one event”, all conditions, also “is not”, are about the same event." | With a group marked "in one event" | One event must match the whole group. A negative condition in it tests that same event. | — |
+| "Each condition can match on a different event of the person in the window." | With a condition, and no group marked "in one event" | The page shows the filter as a sentence, with Clear, and this line. | — |
+| "“is not” finds the people without such an event." | With a condition, and no group marked "in one event" | A negative condition finds the people who have no such event. | — |
+| "In a group marked “in one event”, one event of the person in the window must match the whole group, and “is not” means that this event does not have that value. Elsewhere, each condition can match on a different event, and “is not” finds the people without such an event." | With a group marked "in one event", and other conditions beside it | One event must match the whole marked group. A negative condition in it tests that same event. The other conditions count on their own. | — |
+| "In each group, one event of the person in the window must match the whole group. “is not” means that this event does not have that value. The person can still have another event that does." | With every condition in a group marked "in one event" | For each group, one event must match all of its conditions. | — |
 | "Nobody in the last 7 days matches this filter." | The list | If nobody matches, the list says, for example, this message. It also says "Change or remove a condition to see more people." | — |
 | "This filter could not run, so no people are shown. The bar says why." | The list | Sequential refused the filter. The reason shows under the bar. | — |
 | "The search finds a person by name, email or account; the filter, window and order apply to the list." | While you search | The box does not use the filter, the window or the order. | — |

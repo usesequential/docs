@@ -70,7 +70,7 @@ Sequential tests each condition on its own. With "and" between the conditions, a
 
 From 26 December 2026, a group can be marked "in one event". Then one event must match the whole group, and is not tests that same event. See [Groups](/docs/filters-and-saved-views#groups).
 
-The page says: "Each condition can match on a different event of the session. “is not” finds the sessions without such an event." A search takes at most 5 such conditions. A group marked "in one event" counts as one. For the other groups, see [Limits](/docs/filters-and-saved-views#limits).
+With no group marked "in one event", the page says: "Each condition can match on a different event of the session. “is not” finds the sessions without such an event." With a marked group, it says what one event must match. A search takes at most 5 such conditions. A group marked "in one event" counts as one. For the other groups, see [Limits](/docs/filters-and-saved-views#limits).
 
 - A condition matches single events. A row's Duration and Pages count all the events of the session in your window, also when you filter. The filter decides which sessions are listed.
 - With the Sequential SDK, PostHog or Mixpanel, a Person id condition also finds the person's sessions from before `identify`. See [Users and identity](/docs/users-and-identity).

@@ -22,6 +22,7 @@ The timeline is on only for some organisations. If **Journal** is in your menu, 
 - **Pick days:** click a day in the chart. For several days, click the first one, then Shift-click the last one.
 - **Group by** Writer or Topic. A topic is a case, or a group of notes that build on each other. Notes with no case and no such group are under **No case**. On a phone, Writer reads Day.
 - **Open an item:** click it. Its details show what belongs to it, such as the case, the release and the notes that name it.
+- **Fix checks:** a line above the chart says how the fix checks of the days you see went. It counts checks, not cases: a case with two releases can be in it twice. Click a number to see only those checks. When the page cannot count all of them, there is no line.
 - **Releases** are together, by day. Click a day's releases to open their details. With releases on many days, each day shows how many it has. When the days are too narrow for the numbers, each shows a bar: the higher the bar, the more releases. On a busy day, the details name only some of the releases and say how many more there are. Releases in another environment can be under **Same day**.
 - **All notes** opens the list of notes.
 
