@@ -105,7 +105,7 @@ Or delete the note: its earlier versions go with it.
 
 To keep an agent's note, open its **⋯** menu and click **Confirm**.
 
-When a case or a change that a note names is deleted, the note stays but its text is removed: "Text removed." Sequential can also delete a case some time after it was last seen, when the [events retention period](/docs/retention-and-deletion#the-events-retention-period) has passed. When you delete the project, its notes go with it.
+When a case or a change that a note names is deleted, the note keeps its text. It shows the number of the case, with no link. Sequential can also delete a case some time after it was last seen, when the [events retention period](/docs/retention-and-deletion#the-events-retention-period) has passed. Before 26 December 2026, the text of such a note was removed: the note shows "Text removed.", and the text does not come back. When you delete the project, its notes go with it.
 
 When the recorded time of a release is corrected, a measured note becomes a claim again. A refuted note is deleted, unless a person confirmed it. Then it stays as a confirmed note, without the result of the fix check, and no later check decides it.
 
