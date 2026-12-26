@@ -207,11 +207,12 @@ Problems › By page shows where people struggled in the sessions that the judge
 | Page, Device, OS, Browser or Country | The row's name. When it is a link, it opens the row's sessions in Analyse › Sessions: the sessions that struggled, or all its judged sessions when nobody struggled. |
 | Struggled | A bar of the share of its judged sessions that struggled, with the share at its end, for example 80 %. All rows use one scale, from 0 to 100 %. |
 | Struggled of judged | How many struggled, of how many the judge read, for example "4 of 5". |
-| What the judge saw | Up to 3 signals, for example "Went in circles 80 %", then Ended and up to 3 endings. Each share is of all the row's judged sessions, not only of the ones that struggled. |
+| What the judge saw | Up to 3 signals, for example "Went in circles 80 %", then Ended and up to 3 endings. Each share is of all the row's judged sessions, not only of the ones that struggled. With Page, a row can start with the errors on that page, for example "2 of 9 hit an error here · 1 of them ended blocked by something broken". |
 | Worst sessions | ▶ 1 and ▶ 2: the two sessions with the highest friction. Click one to open it beside the list. A row where nobody struggled has none. |
 
 - The rows with the largest share that struggled come first. A tie goes to the row where more struggled, then to the row with more judged sessions.
-- A row with fewer than 5 judged sessions is a small sample. Small samples come last, in their own list under "Small samples: under 5 judged sessions, so a share there is an anecdote". Their bar shows no share.
+- With Page, pages whose row says "hit an error here" come before the others. The page where the most of those sessions ended blocked comes first, then the page where the most sessions hit an error. After that, the order is the same as above.
+- A row with fewer than 5 judged sessions is a small sample. Small samples come last, in their own list under "Small samples: under 5 judged sessions, so a share there is an anecdote". Their bar shows no share. A page with fewer than 5 judged sessions whose row says "hit an error here" is not in that list: it stands among the other pages.
 - An ending that every listed row has is said once under the list, when two or more rows are not small samples and its shares on those rows are within 10 points of each other. For example: "Every page listed had sessions with the ending "Still going at the end"." Another ending stays on each row, with its share.
 - Press J and K to move between rows, and Enter to open the row's sessions.
 
