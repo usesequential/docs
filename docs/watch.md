@@ -216,10 +216,23 @@ Problems › By page shows where people struggled in the sessions that the judge
 - An ending that every listed row has is said once under the list, when two or more rows are not small samples and its shares on those rows are within 10 points of each other. For example: "Every page listed had sessions with the ending "Still going at the end"." Another ending stays on each row, with its share.
 - Press J and K to move between rows, and Enter to open the row's sessions.
 
+### When the page has the column "Errors on the page"
+
+Sequential changes the count of the Page list project by project, from 27 December 2026. If your list has the column **Errors on the page** in place of **What the judge saw**, it has the new count:
+
+- A session counts as struggling only on a page where it struggled or had an error. It still counts as judged on every page that it viewed.
+- A line over the list says how many sessions that struggled are not counted on any page, because Sequential could not tell where they struggled. ▶ opens up to two of them.
+- **Errors on the page** says how many sessions hit an error there, and how many of those ended blocked. The list shows no signals and no other endings, because they belong to a whole session.
+- The order is not the one above. The pages with the largest share that struggled come first. With equal shares, the page where more sessions struggled comes first, then the page where more sessions hit an error, then the page with more judged sessions.
+- Pages with fewer than 5 judged sessions always come last, in their own list, also when a session hit an error there. In that list, the pages where the most sessions that hit an error ended blocked come first, then the pages where the most sessions hit an error. After that, the order is the one of the point before.
+- A session that hit an error but did not struggle does not raise the share. Its error counts only under **Errors on the page**, for example "3 of 20 hit an error here", and for the order between equal shares.
+- A page's link opens the sessions that viewed the page and struggled, there or on another page. When the count of a page is 0, it opens all its judged sessions. So that list can differ from the count.
+- If the errors of some days are not counted, a note under the list says so.
+
 ### How Problems › By page counts
 
 - A session counts in a row when the judge read it and it started in the window.
-- With Page, a session counts on every page it viewed, so the pages overlap.
+- With Page, a session counts on every page it viewed, so the pages overlap. With the column **Errors on the page**, it counts as struggling only where it struggled or had an error.
 - The view reads the 20 rows with the most judged sessions. When there are more, a note says, for example, "These are the 20 most judged pages of 40."
 - When the window holds more judged sessions than Sequential reads at once, the counts are partial, and the page says so.
 - When Sequential holds the project's data for a shorter time than the window, a note gives the first day.
