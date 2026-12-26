@@ -28,7 +28,7 @@ Paste it once into your site's `<head>`. In a single-page app, add it once, to t
 <script>
 (function(w){if(w.sequential)return;var q=[],s=w.sequential={_q:q},
 x=w.__sq_err={e:[]},h=x.h=function(v){if(x.e.length<20&&!o())x.e.push([Date.now(),v])},
-o=function(){try{if(w.localStorage.getItem('__sq_opt')=='1')return 1}catch(e){}if(w.__lxReplayOptedOut)return 1;try{if(w.document.querySelector('script[data-opt-out]'))return 1}catch(e){}for(var i=q.length;i--;){if(q[i][0]=='optIn')return 0;if(q[i][0]=='optOut')return 1}return 0},
+o=function(){try{var c=w.localStorage.getItem('__sq_opt');if(c=='1'||c=='2')return 1}catch(e){}if(w.__lxReplayOptedOut)return 1;try{if(w.document.querySelector('script[data-opt-out]'))return 1}catch(e){}for(var i=q.length;i--;){if(q[i][0]=='optIn')return 0;if(q[i][0]=='optOut')return 1}return 0},
 m=['capture','identify','account','register','unregister','reset','optOut','optIn','captureException'];
 for(var i=0;i<m.length;i++)(function(n){s[n]=function(){q.push([n,arguments])}})(m[i]);
 if(w.addEventListener){w.addEventListener('error',h);w.addEventListener('unhandledrejection',h)}
@@ -130,7 +130,7 @@ Paste this code into the tag. It sets `window.sequentialConfig` with your key an
 window.sequentialConfig = { key: 'YOUR_SEQUENTIAL_INGEST_KEY', api: 'https://api.usesequential.com' };
 (function(w){if(w.sequential)return;var q=[],s=w.sequential={_q:q},
 x=w.__sq_err={e:[]},h=x.h=function(v){if(x.e.length<20&&!o())x.e.push([Date.now(),v])},
-o=function(){try{if(w.localStorage.getItem('__sq_opt')=='1')return 1}catch(e){}if(w.__lxReplayOptedOut)return 1;try{if(w.document.querySelector('script[data-opt-out]'))return 1}catch(e){}for(var i=q.length;i--;){if(q[i][0]=='optIn')return 0;if(q[i][0]=='optOut')return 1}return 0},
+o=function(){try{var c=w.localStorage.getItem('__sq_opt');if(c=='1'||c=='2')return 1}catch(e){}if(w.__lxReplayOptedOut)return 1;try{if(w.document.querySelector('script[data-opt-out]'))return 1}catch(e){}for(var i=q.length;i--;){if(q[i][0]=='optIn')return 0;if(q[i][0]=='optOut')return 1}return 0},
 m=['capture','identify','account','register','unregister','reset','optOut','optIn','captureException'];
 for(var i=0;i<m.length;i++)(function(n){s[n]=function(){q.push([n,arguments])}})(m[i]);
 if(w.addEventListener){w.addEventListener('error',h);w.addEventListener('unhandledrejection',h)}
