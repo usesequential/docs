@@ -71,7 +71,7 @@ Special groups:
 
 ### The cards, the lines above the groups and the conversion window
 
-The steps can be, for example, a page view, your sign-up event and your activation event. Click Add a step for more. In a new funnel, the breakdown also turns on Leave out people marked as your team when someone is marked as your team. See [Your team in the counts](#your-team-in-the-counts).
+The steps can be, for example, a page view, your sign-up event and your activation event. Click Add a step for more. In a new funnel, the breakdown also turns on Your team › Leave out your team when someone is marked as your team. See [Your team in the counts](#your-team-in-the-counts).
 
 The cards:
 
@@ -208,7 +208,7 @@ See [Analyse › Events](/docs/events-explorer) for how Sequential reads them, a
 
 ## Your team in the counts
 
-Analyse › Funnels › Your team has a switch: Leave out people marked as your team. It is off in a new funnel. In a new funnel, a breakdown turns it on, and choosing Nothing in Break down by turns it off again.
+Analyse › Funnels › Your team has a switch: Leave out your team. It is off in a new funnel. In a new funnel, a breakdown turns it on, and choosing Nothing in Break down by turns it off again.
 
 Analyse › Events has a box at the end of its controls: Leave out your team. With a first touch in Break down by, the box is selected by default. With another breakdown, or none, it is not.
 
@@ -227,8 +227,8 @@ Analyse › Events has a box at the end of its controls: Leave out your team. Wi
 | "Nobody marked as your team did step 1." | Funnels, under the switch, switch on | The counts leave out the people that your project marks as its team. | — |
 | "Includes 3 people marked as your team who did step 1." | Funnels, under the switch, switch off | The counts include them. | — |
 | "Your team is larger than Sequential checks at once, so some of its visits may still be counted." | Funnels, added to the line under the switch | Your team is larger than Sequential checks at once. | — |
-| "Nobody is marked as your team yet, so there is no one to leave out. Mark them in Settings." | Funnels, under the switch | No team is marked. You cannot turn on the switch. | In the line, Mark them in Settings opens Settings › Recording & data › Your team. There an owner or admin marks your team. |
-| "Sequential could not read who is marked as your team right now. Try again shortly, or include your team." | Funnels, switch on | Sequential cannot read who your team is. | Click Include your team. Or turn off Leave out people marked as your team, or try again shortly. |
+| "Nobody is marked yet. Mark them in Settings." | Funnels, under the switch | No team is marked. You cannot turn on the switch. | In the line, Mark them in Settings opens Settings › Recording & data › Your team. There an owner or admin marks your team. |
+| "Sequential could not read who is marked as your team right now. Try again shortly, or include your team." | Funnels, switch on | Sequential cannot read who your team is. | Click Include your team. Or turn off Your team › Leave out your team, or try again shortly. |
 | "Who is on your team could not be read for this answer." | Funnels, under the switch, switch off | Sequential cannot read who your team is. With the switch off, the answer includes your team. | — |
 
 ## Limits
@@ -257,7 +257,7 @@ An agent with the scope `analytics:read` can ask the same questions:
 - `funnel_analysis` takes `breakdown` with the `user:` fields, and `conversion_window_days` from 1 to 90.
 - The conversions are in the agent's window: at most the last 30 days, ending now. The first touch comes from all the data that Sequential keeps.
 - In the filters of these tools, an agent can also test a person's first touch: the first or the first-visit value of one of the same keys, with text operators only. The filters in the app cannot.
-- `exclude_internal: true` leaves out the people that the project marks as internal, as [Leave out people marked as your team](#your-team-in-the-counts) does in a funnel in the app.
+- `exclude_internal: true` leaves out the people that the project marks as internal, as [Your team › Leave out your team](#your-team-in-the-counts) does in a funnel in the app.
 - Agents cannot use the account fields, the traffic source, `$utm_term` or `$utm_content`. They cannot filter by a session value.
 
 ### Visits from ad clicks

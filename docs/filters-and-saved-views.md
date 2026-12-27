@@ -64,7 +64,7 @@ To clear a filter with two or more groups:
 
 ### The sentence under the bar
 
-Under the bar, the filter shows as one sentence, such as "Events from Germany where event is signup_viewed." If a condition is not finished, the sentence says that it is left out until finished. If Sequential refuses the filter, the reason shows under the bar.
+Under the bar, the filter shows as one sentence, such as "Events from Germany where event is signup_viewed." If a condition is not finished, the sentence says that it is left out until finished. In a funnel step without a finished condition, it says that the step needs one. If Sequential refuses the filter, the reason shows under the bar.
 
 ## How a filter matches
 

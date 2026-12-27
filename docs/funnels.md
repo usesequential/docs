@@ -198,7 +198,7 @@ See [Measure a campaign](/docs/measure-a-campaign#break-a-funnel-down-by-campaig
 
 ## Leave out your team, or compare around a change
 
-To leave out your team, select Your team › Leave out people marked as your team. It leaves out the people that your project marks as its team. While nobody is marked, you cannot select the box. The page then says "Nobody is marked as your team yet, so there is no one to leave out.", with Mark them in Settings. Mark them in Settings opens Your team in Settings › Recording & data.
+To leave out your team, select Your team › Leave out your team. It leaves out the people that your project marks as its team. While nobody is marked, you cannot select the box. The page then says "Nobody is marked yet.", with Mark them in Settings. Mark them in Settings opens Your team in Settings › Recording & data.
 
 In a new funnel, the box is clear. When you pick a breakdown in Break down by, Sequential selects the box. When you set Break down by back to Nothing, Sequential clears the box.
 
@@ -314,7 +314,7 @@ Under the people, the panel gives the retention periods of the project, for exam
 
 ### How do I use a saved filter as a step?
 
-Click Step from saved filter. It copies the conditions and the groups of the filter into a new step. To swap the conditions of a step for a saved filter, click Replace with saved filter under the header of the step.
+Click Step from saved filter. It copies the conditions and the groups of the filter into a new step. To swap the conditions of a step for a saved filter, click Replace with saved filter under the conditions of the step.
 
 The menu lists the saved filters of the project, newest first. Type to narrow it. A filter that cannot be a step is grey, with the reason:
 
