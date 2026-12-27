@@ -337,7 +337,7 @@ To rename or remove a saved sessions search, open Analyse › Saved. When you re
 - A funnel or retention card has Open in Ask and Ask again.
 - Each card in Analyse › Saved shows who changed the item last, and the day. Hover over it to see the whole line, for example "Saved 26 Oct by Ana, with the project."
 - Rename renames an item for everyone on the project. Remove removes it. Viewers cannot rename or remove the project's items. The message then says, for example, "Viewers can read the project’s saved answers but not remove them."
-- The order of the cards is yours. Sequential keeps it in this browser.
+- The order of the cards is yours. Sequential keeps it for you, in this browser.
 - Analyse › Saved reads the project's saved views when you first open it. To see the latest changes of your teammates, reload the page.
 - If the list does not load, Analyse › Saved says why. Click Try again.
 - When you remove an item that the project keeps, the message "Removed from the project, for everyone on it." shows with Undo. Click Undo to save the item again. The message stays for 7 seconds.

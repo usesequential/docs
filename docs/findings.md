@@ -304,7 +304,7 @@ From 23 November 2026, Copy brief is in the brief's drawer: click Preview the br
 |---|---|---|---|
 | "The brief is held back until its people check passes. It cannot be copied yet." | The case page | Sequential cannot check the brief for known people. Until then, Copy brief and Write a GitHub issue yourself do not work. The case and its evidence still show. | — |
 | "The clipboard is not available here." | When a copy fails | The copy failed. | — |
-| "Remembered in this browser only" | GitHub repository | Sequential remembers the repository in this browser only, for each project. | — |
+| "Remembered in this browser only" | GitHub repository | Sequential remembers the repository for you, in this browser only, for each project. | — |
 | "Type the repository as owner/name to open an issue." | The hint under GitHub repository | Write a GitHub issue yourself is off. The hint under the field says why. | — |
 | "The brief was copied: paste it as the issue body." | Write a GitHub issue yourself | The brief is too long for the link, so Sequential copied it. | — |
 | "The brief was too long for the link. Copy it from the brief and paste it as the issue body." | Write a GitHub issue yourself | The brief is too long for the link, and the copy failed. | — |
