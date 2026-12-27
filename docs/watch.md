@@ -274,6 +274,8 @@ The switch is Settings › Recording & data › Judging › Judge new sessions a
 
 Under the switch, the page says "The judge reads a text summary of a session and writes a reading for it." Then rows follow. Off: "New readings stop. The ones made stay." On again: "The judge goes on with sessions that ended in the last 7 days and have no reading, also those recorded while it was off." Cases: "The judge never opens one." Sent to: "Sequential’s AI provider, a sub-processor". The old help is under Read the full text ▾.
 
+On the same page, "Background judging" shows what applies now. From 27 December 2026, on a day when the allowance is used up, it says "Background judging is on, but its daily allowance is used up. It goes on after 00:00 UTC, with the newest sessions first. It does not read a session whose last event is more than 7 days old."
+
 When you turn it off, judgments that Sequential made before stay. When you turn it back on, Sequential also judges the unjudged sessions from the past 7 days.
 
 Sequential never judges a session automatically if its last event is more than 7 days old. This also applies when you turn judging on for a project.
@@ -300,7 +302,7 @@ The sentence under How counted ▾ counts the sessions of the last 7 days. For e
 |---|---|---|---|
 | "N visits were too short to judge (under 3 events that count)." | — | These sessions have fewer than 3 events that the judge can read (System events and unknown event types do not count). The judge does not read them. | — |
 | "N visits were too short to judge (under 3 events that count) or had an event in the last 30 minutes." | — | These sessions are too short, or their last event was less than 30 minutes ago. | — |
-| "N sessions are waiting to be read." | — | These sessions are ready for the judge. Sequential checks every 5 minutes. The judge usually reads a session about 30 minutes after its last event. When the daily allowance for judging is used up, the judge goes on after 00:00 UTC. | — |
+| "N sessions are waiting to be read." | — | These sessions are ready for the judge. Sequential checks every 5 minutes. From 27 December 2026, the line also says when the judge goes on, if Sequential knows it: "The judge usually reads a session about 30 minutes after its last event." Or, on a day when the allowance is used up: "The daily allowance for judging is used up. The judge goes on after 00:00 UTC, with the newest sessions first. It does not read a session whose last event is more than 7 days old." | — |
 | "The judge could not read N sessions. Sequential does not try them again." | — | The judge returned an error for these sessions. They stay in the lane Not judged yet. | — |
 | "Judging is off for this project, so new sessions are not judged." | — | See [When background judging is off](#when-background-judging-is-off). | — |
 | "N visits are not judged: too short (under 3 events that count), not read yet, or the judge could not read them." | — | Sequential could not count the reasons just now. | — |

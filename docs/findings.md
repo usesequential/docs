@@ -303,6 +303,7 @@ From 23 November 2026, Copy brief is in the brief's drawer: click Preview the br
 | Message | Where | What it means | What to do |
 |---|---|---|---|
 | "The brief is held back until its people check passes. It cannot be copied yet." | The case page | Sequential cannot check the brief for known people. Until then, Copy brief and Write a GitHub issue yourself do not work. The case and its evidence still show. | — |
+| "The fix brief is not shown, because this project has more names than Sequential can check at present. Trying again does not help. For help, write to support@usesequential.com." | The case page | Sequential checks a brief for known people before it shows it. Names here are people, accounts and property names. This project has more of them than the check can take at present, so Copy brief and Write a GitHub issue yourself do not work. The case and its evidence still show. | — |
 | "The clipboard is not available here." | When a copy fails | The copy failed. | — |
 | "Remembered in this browser only" | GitHub repository | Sequential remembers the repository for you, in this browser only, for each project. | — |
 | "Type the repository as owner/name to open an issue." | The hint under GitHub repository | Write a GitHub issue yourself is off. The hint under the field says why. | — |
