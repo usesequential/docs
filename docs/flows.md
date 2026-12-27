@@ -204,7 +204,7 @@ Flows shows the routes people actually take between a few events that you choose
 | A step with two Event conditions with is and different values matches nothing | By default, a step matches only if all its conditions match. Two Event conditions with is and different values then match nothing. | — |
 | Each browser or device shows as its own path | Without identify, each browser or device is a separate person. | Call identify as soon as you know who the person is. |
 | A person who signs up during the window shows as two paths | With Amplitude, Pendo or Smartlook, one path ends at signup and the other path starts there. | — |
-| The flow stops with "Sequential could not answer just now" | A flow that runs longer than the 30-second time limit stops this way. | Shorten the window or make the steps more specific. |
+| The flow stops with "Sequential could not finish this count within its limits" | A flow that runs longer than 30 seconds, or that needs too much memory, stops this way. | Shorten the window or make the steps more specific. |
 
 ### Which steps does Flows pick when you open it?
 
@@ -234,7 +234,7 @@ The address holds the steps, the columns, the paths, the followed step and the w
 |---|---|
 | At most 12 steps | The page says "At most 12 steps: more paths than that cannot be read." |
 | At most 8 columns | The diagram draws no more than 8 columns. |
-| 30-second time limit | A longer flow stops with "Sequential could not answer just now. Try again in a minute." Shorten the window or make the steps more specific. |
+| 30 seconds, and a memory limit | A flow that needs more stops with "Sequential could not finish this count within its limits. Choose fewer days, or try again later." Shorten the window or make the steps more specific. When the window is 1 day, the message says only "Try again later." |
 | No list of people | Flows does not list the people behind a path. |
 
 ## Next steps

@@ -236,6 +236,7 @@ Sequential changes the count of the Page list project by project, from 27 Decemb
 - The view reads the 20 rows with the most judged sessions. When there are more, a note says, for example, "These are the 20 most judged pages of 40."
 - When the window holds more judged sessions than Sequential reads at once, the counts are partial, and the page says so.
 - When Sequential holds the project's data for a shorter time than the window, a note gives the first day.
+- A count that needs too much time or memory stops, and the page shows no part of it. It says "Sequential could not finish this count within its limits. Choose fewer days, or try again later." The same count usually stops again, so choose 14 or 7 days. At 7 days, the message says only "Try again later."
 - A row's sessions in Analyse › Sessions use whole days, so that list can show a few sessions more.
 
 ## Improve the ranking

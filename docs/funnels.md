@@ -388,7 +388,7 @@ Before 9 October 2026, each event counted only toward the first step that it mat
 
 - A funnel has 2 to 10 steps, and a conversion window of 1 to 90 days. See [Build a funnel](#build-a-funnel).
 - Each step needs a finished condition. Until then, the funnel counts nothing.
-- If a run takes longer than 30 seconds, it stops. The page says "Sequential could not answer just now. Try again in a minute." Shorten the date range and try again.
+- A run that takes longer than 30 seconds, or that needs too much memory, stops. It shows no part of the count. The page says "Sequential could not finish this count within its limits. Choose fewer days, or try again later." The same funnel usually stops again, so choose a shorter date range, or a shorter period in a comparison. At the shortest one, the message says only "Try again later."
 - A breakdown shows the 20 largest groups by step-1 people. See [Break a funnel down by campaign](#break-a-funnel-down-by-campaign).
 - With more than 1,000 people who left, the lists in Who left here look at the latest 1,000 of them. See [Why can the panel and View them in People list different people?](#why-can-the-panel-and-view-them-in-people-list-different-people)
 - Events with no user id are not a user. They never enter a funnel, and no drop-off list shows them.
