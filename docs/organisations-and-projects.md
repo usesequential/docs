@@ -146,7 +146,7 @@ The check:
 - It allows a request with no `Origin` and no `Referer`, for example from a server, `curl` or a mobile SDK. So the list stops other websites from using your key in their visitors' browsers.
 - The check applies to every request that sends data from a browser or an app, not to the requests that read settings. It does not apply to the [backend SDK](/docs/backend-sdk).
 - The Sequential SDK stops sending after a 403 `origin_not_allowed`, for the rest of that page load, and writes one warning to the console. The next page load tries again.
-- If Sequential cannot read the list, it refuses the data with 503 `config_unavailable` and `Retry-After: 30`. It never treats an unreadable list as empty.
+- If Sequential cannot read the list and has no copy of it, it refuses the data with 503 `overloaded` and asks the sender to wait 30 to 60 seconds. If the stored list is not valid, the answer is 503 `config_unavailable` with `Retry-After: 30`. It never treats an unreadable list as empty.
 
 The list and its editor:
 

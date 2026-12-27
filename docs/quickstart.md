@@ -202,7 +202,7 @@ Click a step to open it. Only one step is open at a time. When Sequential knows 
 On a first run, the checklist has the title "Set up <project>". A first run is a project that has never received an event or a recording, and has no data for your dashboard. Under the checklist, a card says "<project> is ready. Nothing has arrived yet." The card says what appears, and when:
 
 - About a minute after a visit starts: events and recordings, once the Sequential tag is on your site.
-- About 35 minutes after a visit ends: the judge's verdict on that session. A session is judged once it has been quiet for 30 minutes.
+- Usually about 35 minutes after a visit ends: the AI reading of that session, if it has at least 3 events that count.
 - Every 15 minutes: cases, once your site or app sends events. An error in your own code, or a request that fails with a server error (5xx) or a network failure, opens one from its first session. Most other problems need at least 3 sessions from 2 people. When detection is paused for the project, this line says "Paused".
 
 Under the card, "What a judged session looks like" shows a sample verdict, with "Sample · not your data". It is from a fictional shop. The card and the sample go when your first event or recording arrives.

@@ -218,7 +218,7 @@ Some sessions have 3 or more events, but fewer than 3 that are not System events
 ### What do Ask and the judge's reading need?
 
 - Ask looks only at sessions with a session id and at least 3 events of any kind. Of those in the last 7 days, it takes the newest 2,000.
-- AI reading on the session page shows the judgment from background judging. It does not need a recording. For a session with fewer than 3 events, it says "The judge reads sessions with at least 3 events that count." Before the judge reads a session, it says "This one has no reading yet."
+- AI reading on the session page shows the judgment from background judging. It does not need a recording. For a session with fewer than 3 events, it says "The judge reads sessions with at least 3 events that count." Before the judge reads a session, it says "This one has no reading yet." From 27 December 2026, if the last event was more than 7 days ago, it says "In the background, the judge reads a session only in the 7 days after its last event. This one has no reading."
 
 More: [Judgments](/docs/judgments).
 

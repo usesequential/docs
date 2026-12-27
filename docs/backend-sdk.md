@@ -258,7 +258,7 @@ The SDK handles these answers. You see them in `onError` and `stats`.
 | 403 `trial_origin_locked` | The project is a trial project. |
 | 413 `too_many_events` | The request has more than 500 events. A request also cannot be more than 1 MB. |
 | 429 `rate_limited` | More than 50 requests a second with one key, or more than the project's event rate limit. The answer has `Retry-After`. |
-| 503 `overloaded` or `auth_unavailable` | Sequential cannot take the request now. The SDK tries again. |
+| 503 `overloaded` | Sequential cannot take the request now. The SDK tries again. |
 
 ## What you see in Sequential
 

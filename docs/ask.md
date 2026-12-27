@@ -117,7 +117,7 @@ The near-miss and too-short counts show only when they are above 0. So an empty 
 ### What a session card shows
 
 - Each card shows who it was, when the session started and how long it was.
-- The sentence on the card says what the background judgment of the session found. A session without one says "Not judged yet."
+- The sentence on the card says what the background judgment of the session found. A session without one says "Not judged yet." From 27 December 2026, it says "Not judged." if its last event was more than 7 days ago.
 - If you cannot play the recording now, the card says why in place of the moment: "Recording not ready yet", "Recording expired", "No playable recording" or "No recording".
 - "No playable recording" means that Sequential never received the full recording.
 - A click opens the session in the peek, at its moment. Under "Why you are seeing this", it can show your question.

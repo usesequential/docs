@@ -115,7 +115,7 @@ These look like faults, but they are not:
 | 403 `Bot traffic not allowed` | The request looked automated. | Test in a normal browser. |
 | 403 `origin_not_allowed` | The project has a list of allowed origins, and this site is not on it. | An owner or admin adds the site under Allowed sites, in Settings › Recording & data › Who may send data. |
 | 429 `rate_limited` | The project sent more than its event rate limit, 20,000 events a minute. | Send fewer events. |
-| 503 `overloaded` | The Sequential server had too much work. | Nothing to change. |
+| 503 `overloaded` | The Sequential server had too much work, or its database did not answer. | Nothing to change. |
 | Console shows `[sequential] the script tag has no data-key — no events will be sent.`, or says that `data-api` is missing | The tag misses an attribute, so the SDK does nothing. | Copy the snippet again from Settings › Setup. See [Sequential SDK](/docs/sequential). |
 | Requests blocked, no status | Your Content-Security-Policy. | Allow the hosts your SDK's install page lists. |
 | One browser sends nothing (Sequential SDK) | It remembers `sequential.optOut()`, in the `__sq_opt` key. | Call `sequential.optIn()`, for example from your consent banner. |
@@ -155,7 +155,7 @@ More about each status code:
 - 403 `origin_not_allowed`: a sandboxed iframe or a `data:` page sends `Origin: null`, which is also refused. The Sequential SDK then stops for the rest of the page load and writes "[sequential] Events refused: this website is not on the project's allowed websites (origin_not_allowed). This page sends no more events." See [Organisations and projects](/docs/organisations-and-projects).
 - 429 `rate_limited`, with `Retry-After`: the Sequential SDK waits, then sends again. Look for a capture call that runs in a loop, or on each scroll or mouse move. See [Limits](/docs/limits).
 - 503 `overloaded`, with `Retry-After`: the Sequential server had too much work, so it refused some uploads for a few seconds, or its database was briefly unavailable (then the wait is 30 to 60 seconds). This is not a limit of your project. The Sequential SDK and the recorder wait, then send again. If it continues, contact Sequential support. See [Limits](/docs/limits).
-- 503 `config_unavailable`, with `Retry-After: 30`: Sequential could not read the project's settings, so it could not check the allowed origins. Wait, then send again. If it does not stop, contact Sequential support.
+- 503 `config_unavailable`, with `Retry-After: 30`: the stored list of allowed origins is not valid, so Sequential could not check the origin. Contact Sequential support.
 
 What Sequential refused, and where to see it:
 
@@ -354,7 +354,7 @@ No judged sessions, Try on a session, and Did the fix work?
 
 Problems › Judged sessions ranks only the sessions that the judge read. The sessions that the judge did not read are in Not judged yet. Problems › Judged sessions always shows the last 7 days, as whole UTC days.
 
-Sequential judges a session about 30 minutes after its last event. It never judges sessions with fewer than 3 meaningful events.
+Sequential usually judges a session about 30 minutes after its last event. When the daily allowance for judging is used up, judging goes on after 00:00 UTC. It never judges sessions with fewer than 3 meaningful events.
 
 | Symptom | Likely cause | Fix |
 |---|---|---|

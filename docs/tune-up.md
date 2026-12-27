@@ -20,7 +20,7 @@ Each step makes the judge fit your product better, or shows how far you can trus
 
 | Step | Track | What you do | Done when | Who can do it |
 |---|---|---|---|---|
-| "The AI reads your sessions" | Your questions | Nothing. The judge reads each session after it ends | The judge has read at least one session of the project | Nobody: the judge does it |
+| "The AI reads your sessions" | Your questions | Nothing. The judge reads sessions after they end | The judge has read at least one session of the project | Nobody: the judge does it |
 | "Put one question in your words" | Your questions | Change the wording of one built-in question: "Change a question" | A built-in question that is on has your own wording | Owners and admins. A member can click "Propose a change" |
 | "Add a question only your product has" | Your questions | Add a question of your own: "Add a question". Owners and admins can also click "Add starter questions" | One of your own questions is on | Owners and admins. A member can click "Propose a question" |
 | "Check the AI reading on 5 sessions" | Calibration | Answer "Was the AI reading right?" on 5 sessions: "Check 5 sessions" | People's checks cover 5 or more different sessions in the last 90 days that Sequential keeps | Every role |
