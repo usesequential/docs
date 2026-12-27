@@ -151,7 +151,7 @@ The digest holds at most 255 events. In a longer session, Sequential leaves out 
 | Fix brief | The text about one case that you copy for a developer or an agent. | [Cases](/docs/findings) |
 | Fix link | A link from a case to the pull request, commit or issue for its fix. A case with a fix link is at the stage Fix linked. | [Cases](/docs/findings) |
 | Flow | The Flows view of Analyse: the order in which users move between a few events that you pick. | [Flows](/docs/flows) |
-| Forward-only | Sequential judges each session once, and its stored answers never change. | [Questions](/docs/rubric) |
+| Forward-only | Sequential judges a session only once in the background, and the stored answers never change. | [Questions](/docs/rubric) |
 | Funnel | The Funnels view of Analyse: how many users complete a series of steps in order. | [Funnels](/docs/funnels) |
 | Handed off | A case stage: someone copied the fix brief or opened a GitHub issue from it. | [Cases](/docs/findings) |
 | Heatmap data | Where sampled visitors click and how far they scroll on each page of a website, kept as counts with no text. On by default. | [Privacy at a glance](/docs/privacy-overview#heatmap-data) |

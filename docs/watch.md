@@ -250,7 +250,7 @@ Sequential changes the count of the Page list project by project, from 27 Decemb
 
 ## How background judging works
 
-The judge answers your project's questions about the events of each ended session ([Judgments](/docs/judgments)), and never watches the recording itself.
+The judge answers your project's questions about the events of each session that it judges ([Judgments](/docs/judgments)), and never watches the recording itself.
 
 ### When sessions appear
 
@@ -312,7 +312,7 @@ The sentence under How counted ▾ counts the sessions of the last 7 days. For e
 
 ### What are examples of sessions worth a look?
 
-Nobody watches every recording. Filters only find what you already know to look for. Problems › Judged sessions shows what people did in your product, with the judgment of each session laid over it. It puts the sessions that need a look first. It opens each session at the most useful moment. Problems › Judged sessions shows sessions like these:
+Nobody watches every recording. Filters only find what you already know to look for. Problems › Judged sessions shows what people did in your product, with the judge's answers laid over the sessions that it judged. It puts the sessions that need a look first. It opens each session at the most useful moment. Problems › Judged sessions shows sessions like these:
 
 - A trial user hit a failed request on the billing page and gave up.
 - A new admin moved between settings and the invite screen many times, but did not send an invite.
@@ -328,7 +328,7 @@ From 5 November 2026, Sequential does not try the waiting sessions again every h
 
 ### Does a judgment change later?
 
-No. Background judging judges each session once. It does not add later events to the judgment. Nothing in the app changes a stored judgment. Judge this recording now, on the full page, shows a new reading on that page only ([Which actions use an allowance?](#which-actions-use-an-allowance)).
+No. Background judging judges a session only once. It does not add later events to the judgment. Nothing in the app changes a stored judgment. Judge this recording now, on the full page, shows a new reading on that page only ([Which actions use an allowance?](#which-actions-use-an-allowance)).
 
 ### How do I see more sessions, or older ones?
 

@@ -1,10 +1,10 @@
 # How the judge works
 
-> Sequential asks every eligible session your project's questions and stores the answers as probabilities. A stored judgment does not change.
+> For each session that it judges, Sequential answers your project's questions and stores the answers as probabilities. A stored judgment does not change.
 
 > **Key facts**
 >
-> - The judge answers your project's questions about each session. [Problems › Judged sessions](/docs/watch) uses the answers to put the sessions that need a look first.
+> - The judge answers your project's questions about each session that it judges. [Problems › Judged sessions](/docs/watch) uses the answers to put the sessions that need a look first.
 > - The judge reads a text digest, never the recording or the user id field ([What the judge reads](#what-the-judge-reads)).
 > - Background judging is on by default for each project. Owners and admins turn it off or on under Settings › Recording & data › Judging.
 > - It judges an eligible session once, after 30 minutes with no new event. That judgment never changes.
@@ -12,7 +12,7 @@
 
 ## What it is for
 
-Judging asks each session the same questions, so you can compare and rank the answers. Nobody watches every recording, and filters find only what you already know to look for.
+The judge asks the same questions about each session that it judges, so you can compare and rank the answers. Nobody watches every recording, and filters find only what you already know to look for.
 
 The questions are on the [Questions](/docs/rubric) page of your project.
 
@@ -149,7 +149,7 @@ What each kept event becomes: "Digest lines and session facts".
 
 ## A judgment does not change
 
-Sequential judges each session once in the background. So each answer stays tied to the questions that produced it, and a wording edit does not start a paid re-judge of older sessions.
+Sequential judges a session only once in the background. So each answer stays tied to the questions that produced it, and a wording edit does not start a paid re-judge of older sessions.
 
 | Change | When it applies |
 |---|---|

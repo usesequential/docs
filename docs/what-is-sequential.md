@@ -1,6 +1,6 @@
 # What is Sequential
 
-> Sequential records and replays sessions. After each eligible session ends, an AI judge says what the person came to do and where they had trouble.
+> Sequential records and replays sessions. After a session ends, an AI judge can say what the person came to do and where they had trouble. Judging has a daily allowance.
 
 > **Key facts**
 >
@@ -40,7 +40,7 @@ Sequential is in preview. Anyone can create an account ([Sign-up and invitations
 
 Sequential is for teams who need to know what people do in their web or mobile product. This includes product managers, founders and designers. It also includes the engineers and support staff who investigate reports that something did not work.
 
-You do not have to watch recordings at random or guess which filter finds the problem sessions. Sequential reads each eligible session and asks the same questions every time: What did this person come to do? Did they get there? Where did they have trouble?
+You do not have to watch recordings at random or guess which filter finds the problem sessions. Sequential reads sessions for you, within a daily allowance, and asks the same questions every time: What did this person come to do? Did they get there? Where did they have trouble?
 
 ## Example questions and where to look
 
@@ -100,7 +100,7 @@ Sequential does not judge every session. A session is eligible only if:
 - it is from the past 7 days.
 - it has at least three meaningful events.
 
-Sequential judges each eligible session once. It pauses when the project's daily allowance for background judging runs out.
+Sequential judges an eligible session only once. It pauses when the project's daily allowance for background judging runs out.
 
 Background judging is on by default for each project. An owner or admin turns it off with the switch “Judge new sessions automatically” under Settings › Recording & data › Judging.
 

@@ -249,7 +249,7 @@ A change to Attention weight (optional) does change which sessions need a look i
 
 ### What are checks for?
 
-Sequential judges each session with enough activity against your project's questions: the list in Settings › Judge › Questions. Checks show if those judgments are right on your sessions, and which questions need new wording. They answer questions such as these:
+Sequential judges sessions with enough activity, within a daily allowance, against your project's questions: the list in Settings › Judge › Questions. Checks show if those judgments are right on your sessions, and which questions need new wording. They answer questions such as these:
 
 - "The judge said this session was worth watching. Was it?"
 - "How often does the team disagree with the judge's Worth watching reading?"

@@ -85,7 +85,7 @@ Judgments are about sessions, not people. The judge never gets the user id field
 
 ### What the judge learns about a person
 
-[Problems › Judged sessions](/docs/watch) does not use the user id to pick sessions. The one exception is Hide our team, which leaves out the sessions of the people marked as your team. The judge reads each session's events and a few facts about it. Sequential judges anonymous sessions like any other.
+[Problems › Judged sessions](/docs/watch) does not use the user id to pick sessions. The one exception is Hide our team, which leaves out the sessions of the people marked as your team. For each session that it judges, the judge reads the session's events and a few facts about it. Sequential judges anonymous sessions like any other.
 
 For Problems › Judged sessions and [Ask](/docs/ask), the judge never gets the user id field. In its place, it gets only whether the person identified during the session. An id can still be in what it reads when it is part of other text, for example a page path, the text of an element, an error message or an event property.
 

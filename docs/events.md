@@ -103,7 +103,7 @@ See [Analyse › Events](/docs/events-explorer).
 
 ### How the judge reads events
 
-- The judge reads a short digest of each session.
+- For each session that it judges, the judge reads a short digest.
 - In the judge's digest, the line for a page view is the path. For a click, it is the element text. For an error, it is the message. For a custom event, it is the name and a few properties.
 - The judge answers the default Intent and Outcome questions from the session's events. A custom event gives the judge a named milestone. Without one, the judge has mostly page paths and click text.
 - The judge reads at most 255 events per session. When a session has more than 255 events, the judge leaves out mobile gestures first, then plain clicks, then custom events. It keeps errors, rage clicks and dead clicks longest.

@@ -156,7 +156,7 @@ See [Mark a release](/docs/findings#mark-a-release).
 
 ## Limits
 
-- The judge reads each session once. It does not see events that arrive later.
+- In the background, the judge reads a session only once. It does not see events that arrive later.
 - A session needs at least 3 events that the judge can read. System events do not count.
 - Judging looks back 7 days. When background judging is turned on, Sequential does not judge sessions that ended before that.
 - The judge never reads events without a session id.
