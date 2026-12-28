@@ -273,7 +273,7 @@ When background judging is off, new sessions are not judged, so they show in the
 
 The switch is Settings › Recording & data › Judging › Judge new sessions automatically. Owners and admins change it. Other roles can read it, but cannot change it.
 
-Under the switch, the page says "The judge reads a text summary of a session and writes a reading for it." Then rows follow. Off: "New readings stop. The ones made stay." On again: "The judge goes on with sessions that ended in the last 7 days and have no reading, also those recorded while it was off." Cases: "The judge never opens one." Sent to: "Sequential’s AI provider, a sub-processor". The old help is under Read the full text ▾.
+Under the switch, the page says "The judge reads a text summary of a session and writes a reading for it." Then rows follow. Off: "New readings stop. The ones made stay." On again: "The judge goes on with recent sessions that have no reading, also those recorded while it was off." Cases: "The judge never opens one." Sent to: "Sequential’s AI provider, a sub-processor". The old help is under Read the full text ▾.
 
 On the same page, "Background judging" shows what applies now. From 27 December 2026, on a day when the allowance is used up, it says "Background judging is on, but its daily allowance is used up. It goes on after 00:00 UTC, with the newest sessions first. It does not read a session whose last event is more than 7 days old."
 
