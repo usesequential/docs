@@ -42,7 +42,7 @@ A recording can take up to about 7 minutes to show.
 | No recording of a short visit | Nothing is recorded for a visit shorter than the project’s minimum replay duration (2 s by default; the project’s own value is under Settings › Recording & data). |
 | A skipped session | A project’s sampling setting can skip a session on purpose. The default is 100 %. Staging and development projects made before 1 November 2026 started at 10 %. |
 | PostHog feature flags evaluate as off | Sequential does not serve flags. |
-| Automated end-to-end tests do not show up | Sequential rejects headless browsers as bots, and posthog-js itself drops events when it detects automation (`navigator.webdriver`, a HeadlessChrome brand), before anything is sent. |
+| Automated tests (Playwright, Cypress, Puppeteer, Selenium) do not show up | Sequential rejects a browser that names itself as automated in its user agent, for example `HeadlessChrome` or `Cypress`. To see a test visit, run the test in a browser that sends a normal user agent. Sequential then counts it like a visit of a person, so use a separate project for tests. posthog-js itself also drops events when it detects automation (`navigator.webdriver`, a HeadlessChrome brand), before anything is sent. |
 
 ## Where Sequential shows the first event
 
