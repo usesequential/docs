@@ -226,7 +226,7 @@ If you choose Strict or Balanced, the preset overwrites all six fields under Mas
 
 1. If you move to Balanced or Custom, first add `data-sq-mask` and `data-rr-block` to your pages. Deploy them.
 
-2. In **Settings › Recording & data**, under **Privacy and masking › Masking level**, choose Strict, Balanced or Custom.
+2. In **Settings › Recording & data**, under **Privacy and masking › Masking level in recordings**, choose Strict, Balanced or Custom.
 
 3. Click **Save changes**. If the app asks for the slug, type the project slug in the field and click **Save and record more**.
 

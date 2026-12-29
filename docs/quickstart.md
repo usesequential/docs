@@ -315,7 +315,7 @@ Balanced masks all inputs. It masks only the text you mark with `data-sq-mask` o
 To change to Balanced:
 
 1. Mark the sensitive elements in your app.
-2. Under **Masking level**, choose **Balanced**.
+2. Under **Masking level in recordings**, choose **Balanced**.
 3. Press **Save changes**.
 4. Under "This records more than before.", type the project slug.
 5. Press **Save and record more**.
