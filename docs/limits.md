@@ -18,7 +18,7 @@
 |---|---|---|
 | One upload from a website | 5 MB before compression. Server default | [Uploads](#uploads) |
 | Largest recording | 25 MB per session, counted before compression. Project default | [Per session](#per-session) |
-| How long you can play a replay | 30 days by default. A server-wide limit can make it shorter. Only Sequential support can change it, for all the projects of the organisation | [Per session](#per-session) |
+| How long you can play a replay | 30 days by default, and 7 days on the hosted preview. A server-wide limit can make it shorter. Only Sequential support can change it, for all the projects of the organisation | [Per session](#per-session) |
 | Events a project sends | 20,000 events a minute, for all SDKs and keys of the project together. Server default | [Events](#events) |
 | Background judging | 5,000,000 input tokens per project per UTC day. Server default | [Daily allowances](#daily-allowances) |
 | Ask in the app | 2,000,000 input tokens per project per UTC day. Server default | [Daily allowances](#daily-allowances) |
@@ -119,7 +119,7 @@ For a project access token (`sq_pat_…`) or an agent:
 | Largest recording | 25 MB per session, counted before compression. Allowed: 1–500. Project default | Sequential refuses more uploads for the session. Websites: the recorder stops. |
 | Longest recording | 60. Allowed: 1–1,440. Project default | Websites: the recorder stops. Counts from each page load. Not sent to mobile apps. |
 | Shortest session kept | 2 seconds. Allowed: 0–60 seconds. Project default | Sequential does not record shorter sessions. |
-| How long you can play a replay | The organisation's replay period: 30 days by default, counted from when the first part of the recording arrived. One of 7, 30, 90, 180 or 365 days. A server-wide limit can make it shorter: see [A server-wide limit](/docs/retention-and-deletion#a-server-wide-limit). Only Sequential support can change it, for all the projects of the organisation | You cannot play the replay. The player shows "This recording has expired." The storage deletes the recording files about 2 days later. |
+| How long you can play a replay | The organisation's replay period: 30 days by default, and 7 days on the hosted preview, counted from when the first part of the recording arrived. One of 7, 30, 90, 180 or 365 days. A server-wide limit can make it shorter: see [A server-wide limit](/docs/retention-and-deletion#a-server-wide-limit). Only Sequential support can change it, for all the projects of the organisation | You cannot play the replay. The player shows "This recording has expired." The storage deletes the recording files about 2 days later. |
 
 ### DevTools and the player
 
@@ -876,7 +876,7 @@ To control how much you record, use Share of sessions recorded, Longest recordin
 
 ### Events retention period
 
-`events_retention_days` is applied. Settings › Recording & data shows it under How long data is kept › Events. It is the organisation's events retention period: one of 7, 30, 90, 180 or 365 days. The default is 365. If the server sets a shorter limit, the page shows the limit, and the limit applies. See [A server-wide limit](/docs/retention-and-deletion#a-server-wide-limit). Sequential keeps each event for at least that period and up to about a week longer. Only Sequential support can change it, for all the projects of the organisation. A shorter period deletes nothing. Through the settings API, a change of `events_retention_days` gets 409 `retention_set_by_organisation` and saves nothing. See [Retention and deletion](/docs/retention-and-deletion).
+`events_retention_days` is applied. Settings › Recording & data shows it under How long data is kept › Events. It is the organisation's events retention period: one of 7, 30, 90, 180 or 365 days. The default is 365 days, and 7 days on the hosted preview. If the server sets a shorter limit, the page shows the limit, and the limit applies. See [A server-wide limit](/docs/retention-and-deletion#a-server-wide-limit). Sequential keeps each event for at least that period and up to about a week longer. Only Sequential support can change it, for all the projects of the organisation. A shorter period deletes nothing. Through the settings API, a change of `events_retention_days` gets 409 `retention_set_by_organisation` and saves nothing. See [Retention and deletion](/docs/retention-and-deletion).
 
 ## For self-hosted servers
 

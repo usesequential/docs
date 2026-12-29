@@ -168,7 +168,7 @@ Settings › Members also has What each role can do: a sentence for each role, a
 ### Saved views by role
 
 - Saved views belong to the project, not to the teammate who saved them. Owners, admins and members can rename and remove any of them.
-- Viewers see and open saved views. In Analyse › Saved, a viewer sees, for example, "Viewers can read the project’s saved answers but not remove them."
+- Viewers see and open saved views. In Analyse › Saved, a viewer can move the cards, but cannot rename or delete the project's items.
 - In Analyse › Events, Sessions, Funnels, Flows and Retention, a viewer sees no save, rename, delete or pin button. The card says, for example, "Viewers can open the project’s saved funnels but not save, rename or delete them." On Funnels, a viewer has no Save as a view button and no `s` key.
 - See [Filters, date ranges and saved views](/docs/filters-and-saved-views).
 

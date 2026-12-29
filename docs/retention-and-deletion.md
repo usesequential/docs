@@ -4,13 +4,13 @@
 
 > **In short**
 >
-> - Sequential keeps events for the organisation's events retention period: 7, 30, 90, 180 or 365 days. The default is 365 days. Sequential sets the period for all the projects of an organisation. A project has no retention setting of its own.
+> - Sequential keeps events for the organisation's events retention period: 7, 30, 90, 180 or 365 days. The default is 365 days, and 7 days on the hosted preview. Sequential sets the period for all the projects of an organisation. A project has no retention setting of its own.
 > - Identity links have no expiry. Under a [server-wide limit](#a-server-wide-limit), a daily run deletes them once they are older than the events period plus 8 days.
-> - Recordings stop playing after the organisation's replay period. The default is 30 days. The storage deletes the recording files about 2 days after the period ends.
+> - Recordings stop playing after the organisation's replay period. The default is 30 days, and 7 days on the hosted preview. The storage deletes the recording files about 2 days after the period ends.
 > - Heatmap data is shown for the replay period. It can stay stored up to about a week longer, but Sequential never shows it after the period.
 > - When you delete a project, its data becomes unavailable at once. Sequential permanently deletes it within 14 days with the default schedule. Deleting an organisation does the same for each of its projects.
 > - When you delete a project or an organisation, its recordings become unreadable at once, because Sequential deletes their encryption keys. The storage deletes the recording files later.
-> - Sequential cannot delete or export one person's data today. Owners and admins can export the events and sessions of a whole project. You can download the export files for 7 days after the export finishes. Then Sequential deletes them. See [Export your data](/docs/export-your-data).
+> - Sequential cannot delete or export one person's data from the app. For such a request, write to hello@usesequential.com. Owners and admins can export the events and sessions of a whole project. You can download the export files for 7 days after the export finishes. Then Sequential deletes them. See [Export your data](/docs/export-your-data).
 > - A shorter period applies only to events and recordings that arrive after the change. Older events and recordings stay, and you can still see them, until their own period ends. Under a server-wide limit, older judgments, feedback, identity links, Ask searches and cases go at the next daily run.
 > - A Sequential server can set one limit, shorter than these periods, for every project on it. Sequential's hosted service has a limit of 30 days, and each organisation keeps 7 days there unless support gives it more. See [A server-wide limit](#a-server-wide-limit).
 
@@ -94,7 +94,7 @@ An automatic expiry removes each row 400 days after the delivery. Sequential wri
 
 ## The events retention period
 
-Each organisation has an events retention period. It applies to all the projects of the organisation, also to the projects that you add later. It is one of 7, 30, 90, 180 or 365 days. The default is 365 days.
+Each organisation has an events retention period. It applies to all the projects of the organisation, also to the projects that you add later. It is one of 7, 30, 90, 180 or 365 days. The default is 365 days, and 7 days on the hosted preview.
 
 Only Sequential support can change it. Sequential support can set a period with an end date. After the end date, the default applies again. Your audit log records each change as `organization.limits_changed`. See [Audit log](/docs/audit-log). For a longer period, write to support@usesequential.com.
 
@@ -136,7 +136,7 @@ This is also true for a longer period, and for a change by Sequential support on
 
 ## The replay period
 
-Each organisation has a replay period, next to its events retention period. It applies to all the projects of the organisation. It is one of 7, 30, 90, 180 or 365 days. The default is 30 days.
+Each organisation has a replay period, next to its events retention period. It applies to all the projects of the organisation. It is one of 7, 30, 90, 180 or 365 days. The default is 30 days, and 7 days on the hosted preview.
 
 Only Sequential support can change it, also with an end date, as for the events period. To see the period that applies, open **Settings** › **Recording & data**. **How long data is kept** shows it as **Recordings**, for example "7 days". **The settings that apply, as JSON** shows it as `replay_retention_days`.
 
@@ -343,10 +343,10 @@ For an organisation:
 
 ## What is not possible yet
 
-- **No per-person deletion.** If someone asks you to delete their data, Sequential cannot delete one person's data for you today.
+- **No per-person deletion.** If someone asks you to delete their data, Sequential cannot delete one person's data from the app. For such a request, write to hello@usesequential.com.
 - **No immediate deletion of recording files.** After you delete a project or an organisation, its recordings are unreadable at once. But the storage deletes the files only about 2 days after the end of their replay period.
 - **No partial deletion.** To delete judgments, feedback, Ask searches or identity links, you must delete the project or the organisation.
-- **No per-person export.** You cannot export the data of one person.
+- **No per-person export.** You cannot export the data of one person from the app. For such a request, write to hello@usesequential.com.
 
 Base your privacy notice and your answers to data requests on the tables above. A person can ask you for a copy of their data. Then you can export the project and look for their user id in the files. See [Export your data](/docs/export-your-data).
 

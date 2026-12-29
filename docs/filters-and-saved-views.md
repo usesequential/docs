@@ -332,12 +332,12 @@ To rename or remove a saved sessions search, open Analyse › Saved. When you re
 
 ### How Analyse › Saved shows saved items
 
-- Analyse › Saved shows a saved funnel only when each step is one event or one page. It names the other saved views in one line, for example: "One saved view in this project uses filters Analyse › Saved cannot run yet: “Checkout”. It stays in the project, untouched."
-- A search card shows how many sessions match and the first 3 sessions. Open in Analyse opens the search in Analyse › Sessions. Run again runs it again.
-- A funnel or retention card has Open in Ask and Ask again.
-- Each card in Analyse › Saved shows who changed the item last, and the day. Hover over it to see the whole line, for example "Saved 26 Oct by Ana, with the project."
-- Rename renames an item for everyone on the project. Remove removes it. Viewers cannot rename or remove the project's items. The message then says, for example, "Viewers can read the project’s saved answers but not remove them."
-- The order of the cards is yours. Sequential keeps it for you, in this browser.
+- Analyse › Saved shows the numbers of a saved funnel only when each step is one event or one page. The other saved funnels, retention views and searches have a card with only their name. Its button, for example Open in Funnels, opens the item on its own page. If that page cannot open it, the card says why. To rename or delete a funnel or a retention view of this kind, use the list on its own page.
+- A search card shows how many sessions match and the first 3 sessions. Open in Sessions opens the search in Analyse › Sessions. Run again runs it again.
+- Open in Funnels and Open in Retention open the answer on its own page, over the same days as the numbers on the card. If Hide our team was on for the funnel card, it is on there too. Open in Ask opens it in Ask. Ask again counts it again.
+- If the project keeps the item, its card shows who changed it last, and the day. Else the card says This browser. Hover over it to see the whole line, for example "Saved 26 Oct by Ana, with the project."
+- The ⋯ button of a card with an answer has Rename, Move up, Move down, and Delete for everyone or Remove from Saved. If the project keeps the item, Rename and Delete for everyone change it for everyone on the project. Remove from Saved is for an answer that only this browser keeps. Viewers cannot rename or delete the project's items.
+- The order of the cards is yours. Sequential keeps it for you, in this browser. You can also drag a card.
 - Analyse › Saved reads the project's saved views when you first open it. To see the latest changes of your teammates, reload the page.
 - If the list does not load, Analyse › Saved says why. Click Try again.
 - When you remove an item that the project keeps, the message "Removed from the project, for everyone on it." shows with Undo. Click Undo to save the item again. The message stays for about 20 seconds, and longer while you point at it. When the message closes, you cannot undo the delete any more. It closes earlier if you click ×, or if newer messages take its place.

@@ -257,8 +257,8 @@ A judgment stores one probability for each of these:
 | Release basis | A way to measure a case after a release, when your events report the release. The sessions that carry the fix release count. | [Cases](/docs/findings) |
 | Release marker | A record that you shipped a version, and which cases it is for. | [Cases](/docs/findings) |
 | Replay key | The ingest key of the project's Session replay source. Keep at least one replay key active. | [Organisations and projects](/docs/organisations-and-projects) |
-| Replay period | How long a recording stays viewable: 30 days by default. | [Retention and deletion](/docs/retention-and-deletion) |
-| Retention (data) | How long Sequential keeps what it collects. Events stay for the organisation's events retention period, 365 days by default. | [Retention and deletion](/docs/retention-and-deletion) |
+| Replay period | How long a recording stays viewable: 30 days by default. On the hosted preview, this is 7 days, unless Sequential support gives a longer period. | [Retention and deletion](/docs/retention-and-deletion) |
+| Retention (data) | How long Sequential keeps what it collects. Events stay for the organisation's events retention period, 365 days by default. On the hosted preview, this is 7 days, unless Sequential support gives a longer period. | [Retention and deletion](/docs/retention-and-deletion) |
 | Retention (report) | Analyse › Retention: the share of people who did a return event exactly N days after their first start event. | [Retention](/docs/retention) |
 | Role (organisation) | A member's permission level: owner, admin, member or viewer. | [Roles and permissions](/docs/roles-and-permissions) |
 | Role (question) | A tag that connects one of your questions to a place in the product. | [Questions](/docs/rubric) |

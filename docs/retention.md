@@ -163,7 +163,7 @@ Analyse › Retention keeps the question in its address: the start and return ev
 
 A saved view that keeps only some people (a segment) opens with its filter under Only people who match a filter. If Analyse cannot read that filter, it says "The segment of this view uses a filter Analyse cannot read yet." See [Save and open views](/docs/filters-and-saved-views#save-and-open-views).
 
-Analyse › Saved shows the project's saved retention questions that it can run. It names the others in one line. See [Filters, date ranges and saved views](/docs/filters-and-saved-views).
+Analyse › Saved shows the project's saved retention questions that it can run. The others have a card with a button that opens them in Analyse › Retention, or with the reason why they cannot open. See [Filters, date ranges and saved views](/docs/filters-and-saved-views).
 
 ## How Sequential counts people
 
