@@ -9,7 +9,7 @@
 > - **Takes effect:** What the judge reads: only for sessions judged after you save. Weights and order: at once.
 > - **Before you start:** Custom events named for your moments, such as `invite_sent` ([What it needs](#what-it-needs)).
 > - **You get:** Answers on each session page. Answers with a weight give an attention score: 0.35 or more needs a look.
-> - **Know this:** The judge asks every question that is on. It reads a text digest of each session, not the recording.
+> - **Know this:** The judge asks every question that is on. It reads a text digest of the session, not the recording.
 > - **Know this:** Ask only what the session can answer: one thing per question, about what happened.
 
 ## Edit the questions

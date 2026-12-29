@@ -90,7 +90,7 @@ Read this before you describe Sequential in a privacy notice or security questio
 - The event properties you send include event, user and account properties.
 - The IP address is the address that Sequential's load balancer sees the request come from. Sequential does not use an address that the client writes in a forwarding header. Sequential uses this address to find the country.
 - Your project's masking settings mask recordings on the web. Your app's SDK masks them on mobile.
-- The judge's answers are about each session. Sequential does not keep the session digest that the judge read.
+- The judge's answers are about one session at a time. Sequential does not keep the session digest that the judge read.
 - Sequential keeps **Ask** searches with who ran each one. For a search from an agent, this is the id of its token.
 - Verdict feedback is **Right** and **Wrong** on each reading of a session, and on each session of an **Ask** answer. For an **Ask** answer, it holds the first 200 characters of the search.
 - **Audit log** entries hold the IP address and browser of the person who made each change.
