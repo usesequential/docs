@@ -474,13 +474,12 @@ Register the new key under Pendo API key. When every source has a live key, Sett
 ### What happens to an action when I switch project?
 
 - If you choose another project while Sequential sends your answer to a decision on the Brief, it sends nothing more for that decision, to either project. Dismiss all like this… on a case also stops. See [Cases and fixes](/docs/findings).
-- Undo puts nothing back after you choose another project: in Analyse › Saved after you remove an item.
+- A message with Undo closes when you choose another project. Then you cannot undo that action from the message.
 - Sequential sends some changes in more than one request, for example a save to Analyse › Saved, or a save of a funnel or saved view that tries the name again as "Name (2)". If, while it sends one, you choose another project, you sign out or someone else signs in, or you switch between the demo and your own data, Sequential does not send the rest.
 
 | Message | Where | What it means | What to do |
 |---|---|---|---|
 | "This decision belongs to the project you left. Nothing more was sent for it." | A decision on the Brief | Sequential sent nothing more for that decision, to either project. | — |
-| "The open project changed, so nothing was put back." | Undo in Analyse › Saved | Undo put nothing back. | — |
 | "The open project or account changed before this was sent, so it was not sent." | A change that Sequential sends in more than one request | Sequential did not send the rest. | — |
 
 ### Can I change an organisation's slug?

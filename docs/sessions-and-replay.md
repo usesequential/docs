@@ -298,6 +298,7 @@ Result: The bar says how often the judge was right on the readings that you chec
 A link can name its project with `project=` in its address. This works on every signed-in page that has the rail. Sequential selects the project before the page loads, as if you selected it yourself. Then it removes `project=` from the address, except on a case page, where it stays. The project stays selected after that.
 
 - The address of a session page does not have `project=`. Add it yourself.
+- Copy link on Events, Sessions, Funnels, Retention and Flows in Analyse adds `project=` for you.
 - The address of a case page names its project with `project=`. Copy it from the address bar, and the link opens the same case for a teammate who can open the project.
 - An older case link without `project=` opens in the project that you have open. When you have more than one project, the case page then says so and offers the same case number in up to 5 of your other projects.
 - A link that you share opens the same project for your teammate. They must be a member of its organisation, and the project must not be archived.

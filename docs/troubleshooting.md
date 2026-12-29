@@ -16,7 +16,7 @@ Most missing data comes from the wrong project, the wrong window or a source tha
 
    **If you share or open a view's link**
 
-   Each view of Analyse opens on the window in its address, or else on its own default, such as the last 7 days. Each view keeps its window in its address. To share your window, copy the address, or click Copy link.
+   Each view of Analyse opens on the window in its address, or else on its own default, such as the last 7 days. Each view keeps its window in its address. To share your window, click Copy link: the link also names your project.
 
 3. Go to **Settings › Setup**.
 

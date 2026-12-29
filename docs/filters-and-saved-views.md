@@ -9,7 +9,7 @@
 > - **Before you start:** A filter can match only the data that your SDK sends. See [What it needs](#what-it-needs).
 > - **Default:** Each view has its own window, with its own default. Saved funnels and saved filters do not keep the dates.
 > - **Know this:** Days run midnight to midnight UTC. A window of days includes today. Every view includes the whole last day of its window.
-> - **Know this:** The link of an Analyse view holds its settings, not the project. Add `project=`, or ask the reader to select it.
+> - **Know this:** Copy link adds your project to the link. An address that you copy yourself usually does not name it.
 
 > **In short**
 >
@@ -294,7 +294,7 @@ To delete a saved view:
 
 2. To save the view again in its project, click **Undo**.
 
-   Result: If the project has that name again, the view comes back as "Checkout (2)". The message stays for 7 seconds.
+   Result: If the project has that name again, the view comes back as "Checkout (2)". The message stays for about 20 seconds, and longer while you point at it. When the message closes, you cannot undo the delete any more. It closes earlier if you click ×, or if newer messages take its place.
 
 ### What opens on each page, and how to change or pin a saved funnel
 
@@ -340,15 +340,15 @@ To rename or remove a saved sessions search, open Analyse › Saved. When you re
 - The order of the cards is yours. Sequential keeps it for you, in this browser.
 - Analyse › Saved reads the project's saved views when you first open it. To see the latest changes of your teammates, reload the page.
 - If the list does not load, Analyse › Saved says why. Click Try again.
-- When you remove an item that the project keeps, the message "Removed from the project, for everyone on it." shows with Undo. Click Undo to save the item again. The message stays for 7 seconds.
-- If you open another project before you click Undo, Sequential puts nothing back. It says "The open project changed, so nothing was put back."
+- When you remove an item that the project keeps, the message "Removed from the project, for everyone on it." shows with Undo. Click Undo to save the item again. The message stays for about 20 seconds, and longer while you point at it. When the message closes, you cannot undo the delete any more. It closes earlier if you click ×, or if newer messages take its place.
+- If you open another project before you click Undo, the message closes and Sequential puts nothing back.
 
 ## Share a view by link
 
-To show someone a view without saving it, send the page address (URL). Every Analyse view takes its whole view from it.
+To show someone a view without saving it, send its link. Events, Sessions, Funnels, Retention and Flows have Copy link. On other pages, copy the page address (URL). Every Analyse view takes its whole view from its link.
 
 - The address holds the whole view. The filter, the window and the other settings are in the `q=` part of the address. Copy link copies it.
-- Pages do not add the project to a link. Ask the reader to select the same project first. Or add `project=` and the project id to the address. The reader must be able to open that project. See [Links that open a project](/docs/sessions-and-replay#links-that-open-a-project).
+- Copy link adds the project. An address that you copy yourself usually does not name it: add `project=` and the project id, or ask the reader to select the same project first. The reader must be able to open that project. See [Links that open a project](/docs/sessions-and-replay#links-that-open-a-project).
 - People › Accounts and Analyse › Heatmaps cannot save a view. To keep one, bookmark its address.
 - The address of People does not keep the filter. Save it under Saved filters to keep it.
 
