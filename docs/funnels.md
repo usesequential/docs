@@ -23,11 +23,13 @@ Use a funnel when you know the path that people must take, and you want to see w
 5. Pick an event, or type its name and press Enter.
 6. Set Step 2 in the same way.
 
-There is no Run button. The funnel counts again a short time after each change to a step, the dates or a setting. The page opens on 30 days, unless its address holds other dates.
+There is no Run button. The funnel counts again a short time after each change to a step, the dates or a setting. The page opens on 7 days, unless its address holds other dates.
 
 A new funnel has two steps. A funnel has 2 to 10 steps. Each new step starts with the condition Event is. Between two steps, the page says, for example, "then, within 7 days of step 1".
 
 Under the steps, two settings show: Conversion window and Break down by. Conversion window sets the time limit: a later step counts only when the person does it within this number of days after step 1, from 1 to 90. The default is 7. Who left here uses the same window.
+
+All the steps must also be in the dates. When the conversion window is as long as the dates or longer, a line under the result says that the shares of the later steps can be lower than over a longer period.
 
 All the conditions in a step test one event. So a step cannot combine an Event from one event with a URL from another event.
 
@@ -217,7 +219,7 @@ Owners, admins and members can rename and delete a funnel in Saved funnels. To s
 Owners, admins and members can also pin one saved funnel to Brief, for everyone in the project, with the pin button, Pin to Brief for everyone. Everyone sees On Brief for everyone with the pinned funnel. See [Pins](/docs/what-is-sequential#pins).
 
 - Each project has its own saved funnels.
-- A saved funnel keeps its steps but not its dates. From 23 November 2026, it also keeps the names of its steps, if it was saved with names. Analyse shows the name of a step in place of its event, and saving the funnel again keeps the names. It uses the dates on the page.
+- A saved funnel keeps its steps but not its dates. From 23 November 2026, it also keeps the names of its steps, if it was saved with names. Analyse shows the name of a step in place of its event, and saving the funnel again keeps the names. It uses the dates on the page. While the page is on 7 days, a saved funnel opens on 30 days.
 
 ## List people in funnels
 

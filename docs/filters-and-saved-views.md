@@ -193,7 +193,7 @@ The window is the date range of a view. Each Analyse view has its own window of 
 |---|---|---|
 | Events | Window: Last 24 hours, Last 7 days, Last 14 days, Last 30 days, Last 90 days, Pick days… | Last 7 days |
 | Sessions, Flows, Retention | Window: 7 days, 14 days, 30 days, 90 days, Custom | Sessions 7 days, Flows 14 days, Retention 30 days |
-| Funnels | Dates: 7 days, 14 days, 30 days, 90 days, Custom | 30 days |
+| Funnels | Dates: 7 days, 14 days, 30 days, 90 days, Custom | 7 days |
 | Accounts | 7 days, 30 days, 90 days | 7 days |
 | Heatmaps | 7 days, 14 days, 30 days | 7 days |
 
@@ -268,7 +268,7 @@ The cards are Saved filters, Saved funnels, Saved flows and Saved retention view
 | A sessions search | Save in Analyse › Sessions | The search and its window |
 | A funnel or retention answer from Ask | Save under the answer | The answer. See [Ask](/docs/ask) |
 
-Saved funnels and saved filters use the dates on the page.
+Saved funnels and saved filters use the dates on the page. While the page is on 7 days, a saved funnel opens on 30 days.
 
 ### Open, rename or delete a saved view
 
