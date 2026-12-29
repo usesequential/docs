@@ -292,7 +292,7 @@ On Settings › Recording & data, check:
 
 - Record sessions: on.
 - Share of sessions recorded: the share you expect.
-- Masking level: Strict is the default. It masks all text, inputs and most attribute values, so replays show only the page layout.
+- Masking level: Strict is the default. It masks all text, inputs and most attribute values, so replays show only the page layout. It covers replays only: a click event can still carry the text of what was clicked.
 - Console message text: keep it off in production until you know what your app logs.
 - Mobile apps: you set masking in the app's PostHog SDK.
 

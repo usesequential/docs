@@ -215,15 +215,15 @@ Owners and admins can archive or delete a project.
 | Ingest keys | Refused until you unarchive | Removed |
 | Recording | Off | Off, because the keys are gone |
 | The project in the app | Hidden from the project switcher. **Archived projects**, under **Settings** › **Recording & data**, lists it. So does **Archived** on **All projects** | Gone from the organisation, with its recording settings and questions |
-| Reading its data | Sequential keeps its sessions, cases and settings, and the members of the organisation can still read them through the API. The app does not open an archived project: the switcher leaves it out, and a link to it is refused. Its access tokens and agent connections pause. Background judging and the checks for new cases skip it | Nobody |
-| Events, and the user, session and account records | Kept. They come back when you unarchive, except data whose period ended while the project was archived | Unavailable at once. Permanently deleted within 14 days with the default schedule |
-| Judgments, feedback, Ask searches, identity links, release markers and the other stored data | Kept | Unavailable at once. Permanently deleted with the events |
+| Reading its data | The members of the organisation can still read its settings, and the sessions and cases that are not deleted yet, through the API. The app does not open an archived project: the switcher leaves it out, and a link to it is refused. Its access tokens and agent connections pause. Background judging and the checks for new cases skip it | Nobody |
+| Events, and the user, session and account records | Deleted when their period ends, as in a live project. When you unarchive, you see what is left | Unavailable at once. Permanently deleted within 14 days with the default schedule |
+| Judgments, feedback, Ask searches, identity links, release markers and the other stored data | Each kept as long as in a live project. See [How long Sequential keeps data](#how-long-sequential-keeps-data) | Unavailable at once. Permanently deleted with the events |
 | Usage counts: events, sessions and recordings per day, and a record of each AI call | Kept | Kept. They hold no user, session or event identifiers |
-| Recording files | Kept | Unreadable at once, because Sequential deletes their encryption keys. The storage deletes the files later. After you delete a project, the app shows the date by which they are removed |
+| Recording files | Deleted about 2 days after their replay period ends, as in a live project | Unreadable at once, because Sequential deletes their encryption keys. The storage deletes the files later. After you delete a project, the app shows the date by which they are removed |
 | Export files | Kept. They still go 7 days after the export finishes | Deleted at once. If Sequential cannot delete them, it tries again about every hour |
 | Undo | **Unarchive and take data again**, or **Unarchive** | None |
 
-To stop collecting and keep the history, archive the project. Do not delete it. To stop only recordings, turn off **Record sessions**.
+To stop collecting without deleting the project, archive it. Archiving does not keep the history: Sequential still deletes old events, recordings and cases on the same schedule as in a live project. To keep a copy of the events, [export them](/docs/export-your-data) before you archive. To stop only recordings, turn off **Record sessions**.
 
 ### Archive a project
 

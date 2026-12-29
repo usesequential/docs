@@ -269,15 +269,15 @@ The Pendo tab of the install snippet on Settings › Setup has the same form. Se
 
 ## Archive or delete
 
-If you can, archive the project instead of deleting it.
+If you can, archive the project instead of deleting it. Archiving does not keep old data for longer: see [Data retention and deletion](/docs/retention-and-deletion#archive-or-delete-a-project).
 
 | | Archive | Delete |
 |---|---|---|
 | Undo | Unarchive. The same keys work again. | None |
 | Keys | Refused | Removed |
-| Events, and the user, session and account records | Kept. Browse them again after you unarchive the project. | Unavailable at once. Permanently deleted within 14 days with the default schedule |
-| Other stored data, such as judgments and identity links | Kept | Unavailable at once. Permanently deleted with the events |
-| Recording files | Kept | Unreadable at once, because Sequential deletes their encryption keys. The storage deletes them later |
+| Events, and the user, session and account records | Deleted when their retention period ends, as in a live project. After you unarchive the project, you can browse what is left. | Unavailable at once. Permanently deleted within 14 days with the default schedule |
+| Other stored data, such as judgments and identity links | Kept as long as in a live project | Unavailable at once. Permanently deleted with the events |
+| Recording files | Deleted about 2 days after their replay period ends, as in a live project | Unreadable at once, because Sequential deletes their encryption keys. The storage deletes them later |
 | Recording settings and questions | Kept | Removed |
 | Export files | Kept until they expire, 7 days after the export finished | Deleted at once. If that fails, Sequential tries again about every hour |
 

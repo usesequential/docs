@@ -6,7 +6,7 @@
 >
 > - Strict is the default. Replays look like wireframes: you see the layout and where people clicked, not the text.
 > - Strict and Balanced both mask what people type. Balanced records all page text that you do not mark.
-> - The recorder masks in the browser. Sequential's servers mask input values, attribute values and addresses (DevTools addresses included) again.
+> - The recorder masks in the browser. Sequential's servers mask input values and attribute values again, and clean the addresses (DevTools addresses included).
 > - Mark elements and deploy them before you loosen masking. No change is retroactive.
 > - Masking presets apply to replays only. Sequential SDK autocapture clicks carry element text. `data-sq-mask` or `data-sq-private` keeps it out.
 
@@ -14,13 +14,14 @@
 
 Page text masking depends on the recorder only: the servers do not re-mask page text.
 
-Redaction replaces recognisable secrets in DevTools data with `[redacted]`. It catches shapes, not meaning. Redaction is not the main protection. Three fixed rules keep secrets out:
+Redaction replaces recognisable secrets in DevTools data with `[redacted]`. It catches shapes, not meaning. Redaction is not the main protection. Two rules keep secrets out:
 
 - Console message text is off unless you turn it on.
-- Network query values are redacted unless you list them. List only parameters that identify nothing, such as `page` or `sort`.
 - Sequential never stores request headers or bodies.
 
-Even Strict leaves some things readable, such as classes, some element ids, domain names and parts of routes ([What masking does not cover](#what-masking-does-not-cover)).
+Query values in addresses stay readable, unless the project turns on **Remove query values**. Email addresses, card numbers, credentials and secrets in them are replaced, when Sequential recognises them. With Remove query values on, you can still keep some values of network requests: list under **Query values kept** only parameters that identify nothing, such as `page` or `sort`.
+
+Even Strict leaves some things readable, such as classes, some element ids, domain names and the paths of addresses ([What masking does not cover](#what-masking-does-not-cover)).
 
 ### How masking and redaction work in detail
 
@@ -33,7 +34,7 @@ Session replay records your product as people use it. On a website, the recordin
 - An API call carries a password-reset token in its query string. Does the token reach the replay's network tab?
 - Should your team turn on console message text in production?
 
-Masking covers the page itself: text, form inputs, images and media. Under Strict, it also covers attribute values, addresses, the page address and the addresses in DevTools data.
+Masking covers the page itself: text, form inputs, images and media. Under Strict, it also covers attribute values. Addresses follow one rule under every preset. See [URL policy](/docs/url-policy).
 
 Redaction covers DevTools data: JavaScript errors, console entries and network requests.
 
@@ -43,8 +44,9 @@ Masking runs in two scrubs:
 |---|---|
 | Page text and blocked elements | In the visitor's browser only. |
 | Input values | In the visitor's browser. Then again on Sequential's servers when the recording arrives, under the project's current Mask every input setting. The servers mask what people type, and the values of hidden fields and file inputs. |
-| Attribute values, addresses and the page address | In the visitor's browser. Then again on Sequential's servers when the recording arrives, under the project's current Attribute values setting. |
-| DevTools addresses: network requests, code locations, and addresses in error and console text | In the visitor's browser. Then again on Sequential's servers when the recording arrives, under the project's current Attribute values setting. |
+| Attribute values | In the visitor's browser. Then again on Sequential's servers when the recording arrives, under the project's current Attribute values setting. |
+| Ids after a `/` in the error and console text of DevTools | In the visitor's browser. Then again on Sequential's servers when the recording arrives, under the project's current Attribute values setting. |
+| Addresses, the page address and DevTools addresses | Masking does not hide them. The visitor's browser cleans them, and Sequential's servers clean them again when the recording arrives, under the project's current **Remove query values** setting. |
 
 The browser and the servers use the same rules file. So the second scrub also covers a recorder that a browser cached before a change, and any other client that sends recordings to your project.
 
@@ -351,16 +353,14 @@ Under Balanced, Sequential also records these as they are:
 
 - All attribute values except the values of hidden fields and file inputs. Examples: `title`, `aria-label`, `placeholder`, `alt` and `data-*` values; the labels of `<input type="submit">` and `type="button"` buttons; and the `value` of checkboxes, radio buttons and drop-down options in the page's HTML. Under Strict, Sequential masks all of these. From 18 November 2026, addresses are not on this list. They follow one rule under every preset. See [URL policy](/docs/url-policy).
 - Inline styles, including CSS background images such as avatars.
-- The page's full address, with its query string and its `#fragment`.
-- The paths of network requests and code locations in DevTools, and the addresses in error and console text.
 
 Under both presets, a blocked element keeps none of its attributes except `class`.
 
 Both presets mask the name of a file that a person picks to upload, such as `passport_jane_doe.pdf`. Only a Custom set-up with Mask every input off records it.
 
-Some sign-in flows put an access token in the `#fragment`. Sequential drops the fragment from network request URLs. Under Strict, the replay's page address has no fragment and no query. Under Balanced, the replay's page address keeps them.
+Some sign-in flows put an access token in the `#fragment`. Sequential drops the fragment from network request URLs. From 18 November 2026, the replay's page address follows one rule under both presets: its query values follow **Remove query values**, and its fragment stays only when it is an element id or a hash route.
 
-Strict masks the replay's page address only. Your analytics events keep their own page URL, cleaned as [Page URLs](/docs/url-policy) describes.
+Masking covers the replay only. Your analytics events keep their own page URL, cleaned as [Page URLs](/docs/url-policy) describes.
 
 ## Clicks and analytics events
 

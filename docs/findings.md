@@ -763,7 +763,7 @@ A note never changes the result. Sequential does not say what moved the rate.
 - While a project is archived, Sequential does not look for cases in it and does not measure its cases.
 - Its tokens stop working.
 - The app opens only live projects, so you cannot open the cases of an archived project.
-- Sequential keeps the stored results. A final result does not change. After the project is restored, measuring starts again for the other cases. If a window has aged out of [retention](/docs/retention-and-deletion) in the meantime, the result is Not measured.
+- Sequential still deletes old cases, with their results, on the same schedule as in a live project. See [A server-wide limit](/docs/retention-and-deletion#a-server-wide-limit). Until then, a final result does not change. After the project is restored, measuring starts again for the other cases. If a window has aged out of [retention](/docs/retention-and-deletion) in the meantime, the result is Not measured.
 - The 30-day regression watch of a Fixed result keeps counting while the project is archived. Sequential does not look at the sessions of that time.
 
 ## Where cases come from

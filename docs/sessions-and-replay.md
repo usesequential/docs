@@ -412,7 +412,7 @@ In a replay:
 - Masked text and inputs show as solid blocks (█). Blocked elements show as empty boxes.
 - Canvas and WebGL are not recorded unless your project turns on Record canvas. Sequential never records the inside of cross-origin iframes.
 - Masking changes apply from the next page load. Existing recordings keep the masking they were recorded with.
-- Under Strict, attribute values and addresses are masked. See [Masking and redaction](/docs/masking-and-redaction).
+- Under Strict, most attribute values are masked. Most addresses keep their full path. See [Masking and redaction](/docs/masking-and-redaction).
 
 Recordings:
 
@@ -425,7 +425,7 @@ Recordings:
 
 What the replay shows instead:
 
-The recorder masks content on the person's device during recording. So a replay cannot show masked content. Sequential's servers mask attribute values, addresses, input values and DevTools addresses again when a recording arrives.
+The recorder masks content on the person's device during recording. So a replay cannot show masked content. Sequential's servers mask attribute values and input values again when a recording arrives, and clean the addresses.
 
 - Blocked elements show as empty boxes of the same size.
 - Canvas and WebGL are not recorded unless your project turns on Record canvas. From 10 October 2026, the replay then shows snapshots of each canvas, 2 a second by default, not smooth motion. See [Recording settings](/docs/recording-settings).
