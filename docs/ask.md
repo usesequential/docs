@@ -35,9 +35,10 @@ Ask reads your line this way when you ask in Ask or jump (⌘K), or from an Ask 
 ### Funnel, retention and person lines
 
 - If fewer than 20 people reached the first step in the last 7 days, Ask also reads the last 30 days that Sequential keeps. It shows those days when they have more people at the first step.
+- A funnel in Ask has no time limit between the steps. A later step counts at any time up to now. So people who reached the first step late had less time for the next ones, and the shares of the later steps can be lower than over a longer period.
 - If your app sent no event with the name of a step, the answer says "Your app sent no event called …". It can also ask "Did you mean …?" with the closest name.
 - Person: people search reads names, emails and accounts. If it finds nobody, click Ask the judge about “…” instead to send the line to the judge.
-- Open in Analyse opens a funnel or a retention answer in Analyse. A funnel opens with the days of the answer. When the answer left your team out, Your team › Leave out your team is on there too. Open these sessions in Analyse lists the sessions where every step of a funnel happened, in any order.
+- Open in Analyse opens a funnel or a retention answer in Analyse. A funnel opens with the days of the answer, and with a conversion window of the same number of days. When the answer left your team out, Your team › Leave out your team is on there too. Open these sessions in Analyse lists the sessions where every step of a funnel happened, in any order.
 - When Hide our team is on, in Problems › Judged sessions or People, a description and a funnel leave your team's sessions out. A funnel answer then says how many people it left out, with the same line as Analyse › Funnels, for example "Leaves out 3 people marked as your team who did step 1."
 
 ## Your question goes to a third party
