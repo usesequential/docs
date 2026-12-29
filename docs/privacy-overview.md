@@ -95,7 +95,7 @@ Read this before you describe Sequential in a privacy notice or security questio
 - Verdict feedback is **Right** and **Wrong** on each reading of a session, and on each session of an **Ask** answer. For an **Ask** answer, it holds the first 200 characters of the search.
 - **Audit log** entries hold the IP address and browser of the person who made each change.
 - The **Audit log** entry of each save, rename or delete of a saved filter, funnel or flow holds a copy of its conditions or steps. The copy stays after the item is deleted, as long as the entry stays.
-- **Past filters** are private. Nobody else in the project can read them, admins included. Our support can see them only during a read-only "view as" of that person's account. The list in the app says "Nobody else in the project sees this list." Only a filter that the person builds goes into the list. A filter that opens from a link is not added. Applying a filter makes no **Audit log** entry. See [Past filters](/docs/filters-and-saved-views#past-filters).
+- **Past filters** are private. Nobody else in the project can read them, admins included. In the app, our support can see them only during a read-only "view as" of that person's account. The list in the app says "Nobody else in the project sees this list." Only a filter that the person builds goes into the list. A filter that opens from a link is not added. Applying a filter makes no **Audit log** entry. See [Past filters](/docs/filters-and-saved-views#past-filters).
 - Pages with more detail: [Events](/docs/events), [Find and replay sessions](/docs/sessions-and-replay), [DevTools in replays](/docs/devtools), [Judgments](/docs/judgments) and [Audit log](/docs/audit-log).
 
 ### What DevTools data holds
@@ -251,7 +251,7 @@ Until 13 October 2026, the preview tested payments with a payment provider, in i
 |---|---|
 | See events, users, sessions, replays and DevTools data, and use **Ask** | Every role |
 | See the project's saved filters, funnels and flows, with the values in them | Every role |
-| See your own **Past filters** | You, in every role. Nobody else in the project can read them, admins included. Our support can see them only during a read-only "view as" of your account |
+| See your own **Past filters** | You, in every role. Nobody else in the project can read them, admins included. In the app, our support can see them only during a read-only "view as" of your account |
 | See ingest keys (**Settings** › **Keys**) | Owner, admin and member |
 | Create, rotate or revoke ingest keys, change the settings in **Settings** › **Recording & data** (heatmaps included), archive or delete a project, and see the **Audit log** | Owner and admin |
 | See, create and revoke access tokens | Owner and admin |

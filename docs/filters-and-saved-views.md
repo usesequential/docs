@@ -181,7 +181,7 @@ In Analyse › Sessions and Events, and on People, Past filters lists your own l
 
    Result: It replaces the filter in the bar.
 
-- The list is yours. Nobody else in the project can read it, admins included. Our support can see it only during a read-only "view as" of your account. Viewers keep their own list too. The list says "Nobody else in the project sees this list."
+- The list is yours. Nobody else in the project can read it, admins included. In the app, our support can see it only during a read-only "view as" of your account. Viewers keep their own list too. The list says "Nobody else in the project sees this list."
 - Sequential keeps the list on its server, for each person and project. When you switch projects, the list of that project shows. See [Privacy overview](/docs/privacy-overview).
 - How a filter gets into the list: see [How does a filter get into Past filters?](#how-does-a-filter-get-into-past-filters).
 
