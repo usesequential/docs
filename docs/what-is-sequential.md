@@ -171,8 +171,8 @@ On the first run of a project, the setup checklist is at the top of the Brief. S
 
 Brief › Pinned shows two kinds of pin. Each pin is a card that opens its saved view. The Brief does not run it.
 
-- **For everyone in the project:** one saved funnel. An owner, an admin or a member pins it with Pin to Brief for everyone, on a saved funnel in Analyse › Funnels, or through the API. Every role sees it on the Brief. A new pin replaces the old one, with no question. Unpin from Brief for everyone takes it off. Each change is in the [audit log](/docs/audit-log).
-- **On this browser:** up to 3 saved views of this project, of any kind. Anyone can pin one with Pin to Brief on this browser, on a saved view in Analyse › Saved or on an Ask answer. Sequential keeps these pins for you, in this browser only. Other people and your other browsers do not see them, and they are not in the audit log. With 3 pins, unpin one before you pin another.
+- **For everyone in the project:** one saved funnel. An owner, an admin or a member pins it with Pin to Brief for everyone, on a saved funnel in Analyse › Funnels, or through the API. Every role sees it on the Brief. A new pin replaces the old one, with no question. The pinned funnel has a tick at that item in its menu. Choose it again to take the funnel off the Brief. Each change is in the [audit log](/docs/audit-log).
+- **On this browser:** up to 3 saved views of this project, of any kind. Anyone can pin one with Pin to Brief on this browser, in the ⋯ menu of a saved view in its list, for example Saved funnels, or on an Ask answer. Sequential keeps these pins for you, in this browser only. Other people and your other browsers do not see them, and they are not in the audit log. With 3 pins, unpin one before you pin another.
 
 A pin whose saved view was deleted does not show.
 

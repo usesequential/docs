@@ -290,7 +290,7 @@ Saved views
 | `project.saved_view_updated` | Someone renames a saved view or saves it. A save that changes nothing also writes an entry, marked unchanged |"changed the saved funnel “Sign-ups” in the project Checkout" |
 | `project.saved_view_deleted` | Someone deletes a saved view | "deleted the saved funnel “Sign-ups” from the project Checkout" |
 | `project.saved_view_pinned_simple` | Someone pins a saved funnel to Brief for everyone in the project, with Pin to Brief for everyone in Analyse › Funnels, or through the API. See [Pins](/docs/what-is-sequential#pins). | "pinned the saved funnel “Sign-ups” to Brief for everyone in the project Checkout" |
-| `project.saved_view_unpinned_simple` | Someone unpins a saved funnel with Unpin from Brief for everyone in Analyse › Funnels, or through the API. See [Pins](/docs/what-is-sequential#pins). | "unpinned the saved funnel “Sign-ups” from Brief for everyone in the project Checkout" |
+| `project.saved_view_unpinned_simple` | Someone unpins a saved funnel in Analyse › Funnels, with the ticked Pin to Brief for everyone in its menu, or through the API. See [Pins](/docs/what-is-sequential#pins). | "unpinned the saved funnel “Sign-ups” from Brief for everyone in the project Checkout" |
 
 Changes timeline
 

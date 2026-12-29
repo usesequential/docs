@@ -276,7 +276,7 @@ To open a saved view, click its name in the card. The page says `Opened “Check
 
 To rename a saved view:
 
-1. Click the pencil button beside its name.
+1. Click the ⋯ button beside its name, then **Rename**.
 
 2. Type the new name.
 
@@ -288,13 +288,13 @@ To stop, click Cancel or press Escape.
 
 To delete a saved view:
 
-1. Click the × beside its name.
+1. Click the ⋯ button beside its name, then **Delete for everyone**.
 
-   Result: Sequential deletes it at once, for everyone in the project. The page says `Deleted “Checkout”.` with Undo.
+   Result: The view leaves your list at once. The page says `Deleted “Checkout”.` with Undo. When the message closes, Sequential deletes the view for everyone in the project.
 
-2. To save the view again in its project, click **Undo**.
+2. To keep the view, click **Undo**.
 
-   Result: If the project has that name again, the view comes back as "Checkout (2)". The message stays for about 20 seconds, and longer while you point at it. When the message closes, you cannot undo the delete any more. It closes earlier if you click ×, or if newer messages take its place.
+   Result: The same view is back, with its links and its pins. The message stays for about 20 seconds, and longer while you point at it. When the message closes, you cannot undo the delete any more. It closes earlier if you click ×, if newer messages take its place, if you save a view under the same name, if you open another project or the demo, or if you sign out or close the page.
 
 ### What opens on each page, and how to change or pin a saved funnel
 
@@ -312,9 +312,9 @@ Change a saved funnel: open it and change it. The button at the top then says Sa
 
 On Funnels, one save runs at a time. A save that runs while you go to another funnel, open another saved funnel or delete the open one still completes. The card lists the new item, but the page does not open it. A save that runs while you change project still completes in the first project. The page then shows no message about it.
 
-Pin: on Saved funnels, owners, admins and members can also pin one funnel to Brief, for everyone in the project. Click the pin button beside its name. Its tooltip says Pin to Brief for everyone. The page says "Pinned: Brief shows this funnel to everyone." Everyone sees On Brief for everyone with the pinned funnel. A pin unpins the funnel that was pinned before. It does not change the saved funnel. Click the button again to unpin it. See [Pins](/docs/what-is-sequential#pins).
+Pin: on Saved funnels, owners, admins and members can also pin one funnel to Brief, for everyone in the project. Click the ⋯ button beside its name, then Pin to Brief for everyone. The page says "Pinned: Brief shows this funnel to everyone." Everyone sees On Brief for everyone with the pinned funnel. A pin unpins the funnel that was pinned before. It does not change the saved funnel. A pinned funnel has a tick in the menu. Choose the same item again to unpin it. See [Pins](/docs/what-is-sequential#pins).
 
-Viewers see the cards and open the views. They have no save, rename, delete or pin button. The card says, for example, "Viewers can open the project’s saved filters but not save, rename or delete them." On Funnels, viewers have no Save as a view button and no `s` key. These buttons show only after Sequential has read your role.
+Viewers see the cards and open the views. They cannot save, rename, delete or pin a view for everyone. The card says, for example, "Viewers can open the project’s saved filters but not save, rename or delete them." On Funnels, viewers have no Save as a view button and no `s` key. These buttons show only after Sequential has read your role.
 
 ## Analyse › Saved
 
@@ -328,7 +328,7 @@ To save a sessions search to Analyse › Saved:
 
 Result: The page says, for example, `Saved to Analyse › Saved as “Sessions in the last 7 days where they had an event (event is checkout_started)”. Everyone on the project sees it there.` The name is the search in words. If the project has that name already, Sequential adds a number: "(2)".
 
-To rename or remove a saved sessions search, open Analyse › Saved. When you remove an item that the project keeps, Sequential deletes it for everyone in the project.
+To rename or delete a saved sessions search, open Analyse › Saved. When you delete an item that the project keeps, Sequential deletes it for everyone in the project.
 
 ### How Analyse › Saved shows saved items
 
@@ -340,8 +340,8 @@ To rename or remove a saved sessions search, open Analyse › Saved. When you re
 - The order of the cards is yours. Sequential keeps it for you, in this browser. You can also drag a card.
 - Analyse › Saved reads the project's saved views when you first open it. To see the latest changes of your teammates, reload the page.
 - If the list does not load, Analyse › Saved says why. Click Try again.
-- When you remove an item that the project keeps, the message "Removed from the project, for everyone on it." shows with Undo. Click Undo to save the item again. The message stays for about 20 seconds, and longer while you point at it. When the message closes, you cannot undo the delete any more. It closes earlier if you click ×, or if newer messages take its place.
-- If you open another project before you click Undo, the message closes and Sequential puts nothing back.
+- When you delete an item that the project keeps, the message `Deleted “Checkout”.` shows with Undo. Click Undo to keep the same item, with its links. When the message closes, Sequential deletes the item for everyone in the project. The message stays for about 20 seconds, and longer while you point at it. It closes earlier if you click ×, or if newer messages take its place.
+- If you open another project before you click Undo, the message closes and Sequential deletes the item.
 
 ## Share a view by link
 
@@ -461,7 +461,7 @@ Times on screen are not always UTC.
 - If someone deleted the item, the message says "That view is no longer in this project." when you save changes on Funnels, "This filter is no longer in the project." in a card of saved views, or "It is no longer in this project. Analyse › Saved is loaded again." in Analyse › Saved.
 - Sequential refuses a name that the project already has for that kind: "A saved funnel with that name is already in this project. Pick another name."
 - A delete does not check for changes. It deletes the item, also when someone renamed it after you loaded the page.
-- Undo saves the deleted item again as a new item. Its card then names you as the person who changed it last.
+- Undo keeps the same item, and the person who changed it last stays the same.
 
 ## Limits
 

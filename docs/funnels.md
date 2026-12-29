@@ -216,7 +216,7 @@ Saved funnels belong to the project. Everyone in the project sees them. You find
 
 Owners, admins and members can rename and delete a funnel in Saved funnels. To save, open, change, rename or delete a saved funnel, see [Save and open views](/docs/filters-and-saved-views#save-and-open-views).
 
-Owners, admins and members can also pin one saved funnel to Brief, for everyone in the project, with the pin button, Pin to Brief for everyone. Everyone sees On Brief for everyone with the pinned funnel. See [Pins](/docs/what-is-sequential#pins).
+Owners, admins and members can also pin one saved funnel to Brief, for everyone in the project, with Pin to Brief for everyone in its ⋯ menu. Everyone sees On Brief for everyone with the pinned funnel. See [Pins](/docs/what-is-sequential#pins).
 
 - Each project has its own saved funnels.
 - A saved funnel keeps its steps but not its dates. From 23 November 2026, it also keeps the names of its steps, if it was saved with names. Analyse shows the name of a step in place of its event, and saving the funnel again keeps the names. It uses the dates on the page. While the page is on 7 days, a saved funnel opens on 30 days.
