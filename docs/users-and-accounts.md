@@ -52,7 +52,7 @@ A row counts all of the person's sessions in the window, not only the sessions w
 
 ### How filters on People work in detail
 
-One row holds Everyone, Identified, Came back and Hit a problem, the search box, Order and Hide our team. Window is at the end of the People and Accounts tabs. From 26 December 2026, the filter bar is always under that row. Its last line has Saved filters with their count, Save… and Past filters. Before, the button Filter opened a panel with them. On a phone, Window, Order and Hide our team are behind one button, for example 7 days · Latest. Press / to go to the search box, and F to go to the filter.
+One row holds Everyone, Identified, Came back and Errors or failed requests, the search box, Order and Hide our team. Window is at the end of the People and Accounts tabs. From 26 December 2026, the filter bar is always under that row. Its last line has Saved filters with their count, Save… and Past filters. Before, the button Filter opened a panel with them. On a phone, Window, Order and Hide our team are behind one button, for example 7 days · Latest. Press / to go to the search box, and F to go to the filter.
 
 - With a condition, the page shows the filter as a sentence, with Clear. Without a condition, it shows neither. Each condition can match a different event.
 - A group marked "in one event" needs one event that matches the whole group. See [Groups](/docs/filters-and-saved-views#groups).
@@ -107,16 +107,16 @@ The People page groups the events of the window by the id, after that link, for 
 
 From 8 November 2026, the top of People has a headline and a scope line:
 
-- The headline counts the people that the list shows, for example "33 of 147 people hit a problem." When none of them hit a problem, it says "Nobody hit a problem." When nobody used the product in the window, it says "Nobody used the product." When the list hides everyone as one-page visitors, it says "Everyone viewed one page and left." When Sequential cannot count the people in time, it says "Who used the product in the last 7 days.", and a line under it says why the totals are missing. See How the People and Accounts limits work in detail, under Limits.
+- The headline counts the people that the list shows, for example "33 of 147 people hit an error or a failed request." When none of them did, it says "Nobody hit an error or a failed request." When nobody used the product in the window, it says "Nobody used the product." When the list hides everyone as one-page visitors, it says "Everyone viewed one page and left." When Sequential cannot count the people in time, it says "Who used the product in the last 7 days.", and a line under it says why the totals are missing. See How the People and Accounts limits work in detail, under Limits.
 - The scope line gives the window, for example "Last 7 days, rolling". With a filter, it starts with "With this filter". When Hide our team leaves out people, it adds, for example, "Your team’s 12 left out". Then comes "How counted ▾".
-- "How counted ▾" shows the sentence that the page showed before, word for word. It counts all the people of the window, for example "120 people visited in the last 7 days; 40 of them are identified, 31 came back, 12 hit a problem." With a filter, it counts only the people who match, and it starts with "With this filter:". While the one-page visitors are hidden, it adds, for example, "The headline and the counts above the list count the 147 people the list shows." When the sentence only repeats the headline, it does not show.
+- "How counted ▾" shows a longer sentence. It counts all the people of the window, for example "120 people visited in the last 7 days; 40 of them are identified, 31 came back, 12 hit an error or a failed request." With a filter, it counts only the people who match, and it starts with "With this filter:". While the one-page visitors are hidden, it adds, for example, "The headline and the counts above the list count the 147 people the list shows." When the sentence only repeats the headline, it does not show.
 
-Everyone, Identified, Came back and Hit a problem above the list are its segments. From 8 November 2026, each segment shows the number of people that it lists. While the search box shows its results, the segments show no number:
+Everyone, Identified, Came back and Errors or failed requests above the list are its segments. From 8 November 2026, each segment shows the number of people that it lists. While the search box shows its results, the segments show no number:
 
 - Everyone.
 - Identified: the people of the list's days who are identified by the rule in Identified uses all the data.
 - Came back: 2 or more sessions in the window.
-- Hit a problem: a session with a JS error or a failed request in the window.
+- Errors or failed requests: a session with an error or a failed request in the window. A struggle alone, or a case about something else, does not count here.
 
 Click a segment to show it in the list. With a segment that has nobody, the list says so, for example "Nobody came back in the last 7 days."
 
@@ -272,7 +272,7 @@ Identified uses all the data. Under the name, a row of People shows the email wh
 
 2. Click **Accounts**.
 
-Result: The list shows every account of the project, at most 10,000, the ones with problems first.
+Result: The list shows every account of the project, at most 10,000, the ones with errors or failed requests first.
 
 Pendo fills accounts from the `account.id` you pass to `pendo.initialize`. The Sequential SDK fills them from `sequential.account(id, traits)`. Group calls from PostHog (`posthog.group`), Mixpanel (`set_group`) and Amplitude (`setGroup`) are not used for accounts yet.
 
@@ -283,15 +283,15 @@ Sessions without an account are counted on one line, never as a row. Accounts an
 | Account | The account's name. An account without a name reads as its id. Under the name are the plan and, for an account with a name, the id. Click the row to open the account's page, with the range of the list. |
 | People active | The people active in the range, "of" all the people of the account, for example "9 of 14". When Sequential cannot count them, it reads "Unavailable". |
 | Sessions | The sessions in the range that carry the account. |
-| Health | "3 sessions with a problem", "No problems" or "Quiet for 4 days". |
+| Health | "3 sessions with an error or a failed request", "No errors or failed requests" or "Quiet for 4 days". |
 | Last 30 days, or for example Since 3 Dec | The sessions of each day in the last 30 days that Sequential keeps, ending today, as a small chart. This column does not change with your range. |
 | Last active | When the account was last active, at any time. |
 
 ### All options on the Accounts list
 
-From 8 November 2026, a headline over the list says, for example, "14 of 143 accounts hit a problem.", "No account hit a problem." or "No account to count." A scope line under it names the range, for example "Last 30 days", or "Since 3 Dec" when Sequential keeps less ([When a range is longer than the data Sequential keeps](/docs/retention-and-deletion#when-a-range-is-longer-than-the-data-sequential-keeps)). It starts with "With this filter" when a plan or a search narrows the list, and it ends with "Only the 10,000 most recently active accounts are counted" when that applies. The sentence that the page showed before is under How counted ▾.
+From 8 November 2026, a headline over the list says, for example, "14 of 100 accounts with sessions had an error or failed request.", "No error or failed request in the 100 accounts with sessions.", "No account had a session." or "No account to count." A line under it counts the accounts that had no session, for example "43 more were quiet: no session in the last 30 days." From 30 December 2026, the share counts only the accounts that had a session in the range. Before, it counted the quiet accounts too. So a higher share from that day does not have to mean more errors. A scope line names the range, for example "Last 30 days", or "Since 3 Dec" when Sequential keeps less ([When a range is longer than the data Sequential keeps](/docs/retention-and-deletion#when-a-range-is-longer-than-the-data-sequential-keeps)). It starts with "With this filter" when a plan or a search narrows the list, and it ends with "Only the 10,000 most recently active accounts are counted" when that applies. A longer sentence, with the share in percent, is under How counted ▾.
 
-Above the list are the filters: the range (7 days, 30 days or 90 days), the plan list and a box. The plan list reads "Every plan". The box reads "Find an account by name or exact id". The plan list shows only when an account has a plan. A change applies a short time after you make it. If Sequential refuses the search or the plan, a message beside the box says why. To filter by health, use Health over the list. Each health shows how many accounts have it, with your range, plan and name filters. All shows how many there are in all. Choose a health to show only those accounts, or All to show all of them again. A line then says what the list shows, for example "Showing the 3 accounts with a problem." The page keeps the range and the filters in its address, so you can share a link to them.
+Above the list are the filters: the range (7 days, 30 days or 90 days), the plan list and a box. The plan list reads "Every plan". The box reads "Find an account by name or exact id". The plan list shows only when an account has a plan. A change applies a short time after you make it. If Sequential refuses the search or the plan, a message beside the box says why. To filter by health, use Health over the list. Each health shows how many accounts have it, with your range, plan and name filters. All shows how many there are in all. Choose a health to show only those accounts, or All to show all of them again. A line then says what the list shows, for example "Showing the 3 accounts with an error or a failed request." The page keeps the range and the filters in its address, so you can share a link to them.
 
 The list shows 50 accounts at a time. Show 50 more shows the next 50. If they do not load, the list says why, with Try again. Above the rows, a line counts the sessions in the range that have no account, for example "11 sessions in the last 7 days carried no account id, so they are in no account here."
 
@@ -313,11 +313,11 @@ Its columns are People, Sessions, Events, Latest event and Last active. Last act
 
 | Health | What it means |
 |---|---|
-| With problems | At least one session of the account in the range had a JavaScript error or a failed request. A request that the page or the browser stopped is not a failure. |
-| No problems | The account had sessions in the range, and none had a problem. |
+| Errors or failed requests | At least one session of the account in the range had an error or a failed request. A request that the page or the browser stopped is not a failure. A struggle alone, or a case about something else, does not count here. |
+| No errors or failed requests | The account had sessions in the range, and none had an error or a failed request. Its people can still be in an open case. |
 | Quiet | The account had no session in the range. "Quiet for 4 days" counts the days since its last activity. |
 
-The list shows the accounts with problems first, the most sessions with problems first. Then it shows the accounts with no problems and the quiet accounts, the most recently active first.
+The list shows the accounts with errors or failed requests first, the most such sessions first. Then it shows the accounts without them and the quiet accounts, the most recently active first.
 
 ### Name and plan
 
@@ -342,8 +342,9 @@ The range alone never empties the list: an account without sessions in the range
 |---|---|---|---|
 | "No account yet." | — | The project has no account. The page also says "Accounts appear once your site sends an account id with its events." | Send an account id with Pendo or with the Sequential SDK's `sequential.account()`. See [Pendo](/docs/pendo) and [Sequential SDK](/docs/sequential). |
 | "No account matches." | — | No account matches your plan or your search. | The page says "Clear the plan or the search to see every account." |
-| "No account hit a problem in the last 7 days." | — | You chose With problems, and no account had a problem in the range. | — |
-| "No account had sessions without a problem in the last 7 days." | — | You chose No problems. | — |
+| "No account had an error or a failed request in the last 7 days." | — | You chose Errors or failed requests, and no account had one in the range. With a plan or a search, the sentence names it. | — |
+| "Every account with sessions had an error or a failed request in the last 7 days." | — | You chose No errors or failed requests, and no account was without them. | — |
+| "No account had a session in the last 7 days." | — | You chose No errors or failed requests, and every account was quiet. | — |
 | "Every account had a session in the last 7 days." | — | You chose Quiet. | — |
 | "No account did this in 7 days." | — | No account had an event that matches What they did in the range. | The page says "Try a longer range, or change what they did." |
 | "Accounts could not be read right now." | — | Sequential could not read the list. The message says when to try again. | Click Try again. |
@@ -364,14 +365,14 @@ A session belongs to the account when one of its events carries the account id.
 | Range | 7 days, 30 days and 90 days. A link from Accounts keeps the range of the list. | — |
 | Facts | Account id, Plan, People, First seen and Last active. | All the data that Sequential keeps |
 | Activity | The account's sessions per day. | The range |
-| This range and the one before | Sessions, People active, Sessions with a problem and People who hit a problem, for both. | The range and the same number of days before, when Sequential keeps them; otherwise the range only (the heading says This range) |
-| People in this account | At most 6 people, the most sessions with a problem first. | All the data that Sequential keeps; the order follows the range |
+| This range and the one before | Sessions, People active, Sessions with an error or a failed request and People who hit an error or a failed request, for both. | The range and the same number of days before, when Sequential keeps them; otherwise the range only (the heading says This range) |
+| People in this account | At most 6 people, the most sessions with an error or a failed request first. | All the data that Sequential keeps; the order follows the range |
 | Cases its people ran into | The cases that the account's people hit, the most people first. | The last 7 days |
 | What your site sent about it | At most 50 account properties, by name. | All the data that Sequential keeps |
 
 ### How an account's page works in detail
 
-The title is the account's name, else its id. From 8 November 2026, a headline under it says, for example, "3 of 7 sessions hit a problem, for 2 people.", "None of the 5 sessions hit a problem.", "No session in this range." or "The counts could not be read right now." A scope line names the range and the active people, for example "Last 30 days · 2 people active". When Sequential keeps less, the range reads, for example, "Since 3 Dec". The sentence that compares the sessions with the same number of days before is under How counted ▾, when Sequential keeps all of those days. All accounts, or the key `u`, goes back to the list with the same range.
+The title is the account's name, else its id. From 8 November 2026, a headline under it says, for example, "3 of 7 sessions had an error or failed request (2 people).", "None of the 5 sessions had an error or a failed request.", "No session in this range." or "The counts could not be read right now." A scope line names the range and the active people, for example "Last 30 days · 2 people active". When Sequential keeps less, the range reads, for example, "Since 3 Dec". The sentence that compares the sessions with the same number of days before is under How counted ▾, when Sequential keeps all of those days. All accounts, or the key `u`, goes back to the list with the same range.
 
 Under the title is Range: 7 days, 30 days and 90 days. A link from Accounts keeps the range of the list. A range is today and the days before it, as UTC days.
 
@@ -388,8 +389,8 @@ When the account has no name and no plan, a note says that your site sends none.
 The cards under the facts:
 
 - Activity: the account's sessions per day in the range. A sentence over the chart gives the total and the busiest day.
-- This range and the one before: a table that compares the range with the same number of days before it. Its columns are, for example, Last 7 days and 7 days before. Its rows are Sessions, People active, Sessions with a problem and People who hit a problem. Under it, a line gives the share, for example "3 of 41 sessions (7.3%) had a JavaScript error or a failed request." See the 41 sessions, or the key `s`, opens Analyse › Sessions with the account's sessions in the range. The 3 with a problem opens only the sessions with a problem. When Sequential does not keep all of the days before, the heading says This range and the table has only the range.
-- People in this account: up to 6 people, from all the data that Sequential keeps. The card lists the same people that the People fact counts. The people with the most sessions with a problem in the range come first, then the most recently seen. A line over the list counts them and the people not seen in the last 7 days, for example "Showing 6 of 14 people, problems first; 3 not seen in the last 7 days." Each row shows the person, their sessions with a problem in the range, and when they were last seen. Click a person to see them in the peek. With no one, it says "No person carries this account yet. People join it when their own events carry its id."
+- This range and the one before: a table that compares the range with the same number of days before it. Its columns are, for example, Last 7 days and 7 days before. Its rows are Sessions, People active, Sessions with an error or a failed request and People who hit an error or a failed request. Under it, a line gives the share, for example "3 of 41 sessions (7.3%) had an error or a failed request." See the 41 sessions, or the key `s`, opens Analyse › Sessions with the account's sessions in the range. The 3 with an error or a failed request opens only those sessions. When Sequential does not keep all of the days before, the heading says This range and the table has only the range.
+- People in this account: up to 6 people, from all the data that Sequential keeps. The card lists the same people that the People fact counts. The people with the most sessions with an error or a failed request in the range come first, then the most recently seen. A line over the list counts them and the people not seen in the last 7 days, for example "Showing 6 of 14 people, errors and failed requests first; 3 not seen in the last 7 days." Each row shows the person, their sessions with an error or a failed request in the range, and when they were last seen. Click a person to see them in the peek. With no one, it says "No person carries this account yet. People join it when their own events carry its id."
 - Cases its people ran into: the cases that the account's people hit in the last 7 days, the most people first. Each row shows the case's number, its title, its kind and page, and how many of the account's people it hit. It also shows "from your server" for a case from your server, when the case was last seen, and "dismissed" for a dismissed case. With none, it says "No case in the last 7 days."
 - What your site sent about it: the newest value of each account property that is not blank, and when it was set. It shows up to 50 properties, by name. A value shows up to 200 characters. With 50, a line says "The first 50 traits, by name." If your app sends none, it says "No account traits. Your site sends them with the account (for example name, company_name and plan)."
 
