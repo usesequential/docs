@@ -81,7 +81,7 @@ Result: From then on, Sequential refuses requests with that key with 401.
 - The ingest key list of the project never shows a server key.
 - Sequential refuses a server key in a request from a browser.
 - When you click Revoke…, Sequential says: "Revoking stops this key at once: every server still sending with it is refused. It cannot be undone."
-- After a revoke: if a Sequential server misses the revoke message, it refuses the key at most 60 seconds later.
+- After a revoke: if a Sequential server misses the revoke message, it can accept the key for up to a minute. In a rare outage of our database it can take up to 15 minutes.
 
 ## Send an event
 

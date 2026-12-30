@@ -41,7 +41,7 @@ The count can be higher than the session counts on other pages. [How Sequential 
 
 - The count is approximate. The usage can be about a minute behind.
 - An organisation can go a little over. Sequential can accept data for up to about 3 minutes after the limit. How much more it accepts depends on your traffic in that time.
-- If Sequential cannot read the count, it keeps its last decision for up to 30 minutes. After that, it accepts data until it can read the count again.
+- If Sequential cannot read the count, it keeps its last decision for up to 30 minutes. After that, it accepts data until it can read the count again. If its whole database does not answer, it uses its last decision for up to 15 minutes. After that, or if it has no recent decision, it refuses the data and asks the sender to try again later.
 
 ### How By project splits the count
 

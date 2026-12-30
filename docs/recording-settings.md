@@ -239,7 +239,7 @@ The captures are in Settings › Recording & data › What a recording carries. 
 | Network requests | Each request's method, URL, status, timing and size. Never its headers or body. |
 | Performance timings | Core Web Vitals and page-load timing, per page load. Web only. |
 
-The server applies your current DevTools settings to every upload. So when you turn a capture off, Sequential stops storing it immediately. This includes data from an older recorder or a mobile app.
+The server applies your current DevTools settings to every upload. So when you turn a capture off, Sequential stops storing it immediately. This includes data from an older recorder or a mobile app. If Sequential cannot tell its other servers of a change, for example because Redis is down, another server can use the earlier settings for a while.
 
 Replays recorded while a capture is off do not show as clean for that kind. They carry no count for it, never a zero. So a filter for sessions with errors or failed requests cannot return them.
 

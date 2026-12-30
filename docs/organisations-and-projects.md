@@ -202,7 +202,7 @@ If someone copies a key, rotate the key, then revoke the old one. The new key is
 
    There is nothing to deploy. Sequential gives them the project's oldest live Session replay key. So they keep using the old key until you revoke it.
 
-   After you revoke it, new page loads switch to the new key within about a minute. Pages that are already open keep sending with the old key, and Sequential refuses it.
+   After you revoke it, new page loads switch to the new key within about a minute. In a rare outage of our database it can take up to 15 minutes. Pages that are already open keep sending with the old key, and Sequential refuses it.
 
 4. When your app sends data with the new key, click **Revoke old key…**.
 
@@ -228,7 +228,7 @@ Result: Sequential refuses anything sent with the key from then on.
 
 ### Rotation edge cases
 
-When you revoke a key, every Sequential server stops accepting it at once. If Sequential cannot tell its other servers, for example because Redis is down, another server can accept the key for up to a minute.
+When you revoke a key, every Sequential server stops accepting it at once. If Sequential cannot tell its other servers, for example because Redis is down, another server can accept the key for up to a minute. In a rare outage of our database it can take up to 15 minutes.
 
 On Settings › Keys:
 
