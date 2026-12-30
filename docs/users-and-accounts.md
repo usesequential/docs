@@ -165,6 +165,8 @@ The title shows the person in the same way as the lists. From 8 November 2026, a
 | What your app sent about them | The person's account and their user properties, at most 50, by name. | All the data that Sequential keeps |
 | Backend activity | The events that your server sent for this person, by event name, at most 20 kinds. Only on the full page, and only with a server event. | The last 30 days that Sequential keeps |
 
+If two people sign in on the same browser and your app does not call `reset()` in between, their activity can be in one session. That session is then under Visits on both people's pages, with the activity of both. To keep them apart, [call reset at sign-out](/docs/identify-users#add-identify-and-reset-to-your-app).
+
 ### How a person's page works in detail
 
 From 8 November 2026, the top of the page has a headline, some rows and a scope line:

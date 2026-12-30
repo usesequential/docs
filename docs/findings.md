@@ -221,7 +221,7 @@ Some cases carry a label:
 
 | Label | What it means | What to do |
 |---|---|---|
-| Likely noise | A label, not a verdict. The case shows a sentence that says why. A case with the label still opens. It stays open until a member dismisses it. | To dismiss many cases like it, see [Likely noise and other labels](#likely-noise-and-other-labels). |
+| Likely noise | A label, not a verdict. The case shows a sentence that says why. A case with the label still opens. | To dismiss many cases like it, see [Likely noise and other labels](#likely-noise-and-other-labels). |
 | Other sites’ code | An error never seen in the own scripts of your site. It is not likely noise. | — |
 | Details hidden by the browser | An error in a script from another origin that was loaded without CORS, so the browser hid its message and stack. It is not likely noise. | To see the real error, add `crossorigin="anonymous"` to that script tag and send an `Access-Control-Allow-Origin` header from that host. |
 
@@ -237,7 +237,7 @@ On a likely-noise case, Dismiss all like this… dismisses the open cases of the
   - `cors_masked`: from 3 November 2026, the "Script error." of the browser: an error in a script from another origin that was loaded without CORS, so the browser hid its message and stack. It can be your own script on another host, such as your CDN. To see the real error, add `crossorigin="anonymous"` to that script tag and send an `Access-Control-Allow-Origin` header from that host. From 19 December 2026, when only browsers sent the error, the title of such a case reads "An error in a script from another origin (the browser hides its details) on <page>". An older case can keep its earlier title.
   - `null`: any other case.
 
-  A case with a `noise` label still opens. It stays open until a member dismisses it. The app shows the `noise` label as "Likely noise". From 3 November 2026, a case with `third_party` shows "Other sites’ code" in its place, with the sentence "An error only in scripts from other sites, a browser extension, or with no script named, or an error because an analytics or ad tool did not load. It is usually harmless, but it matters when your page needs that script, such as a payment or sign-in widget." From 24 November 2026, the sentence names a tool that did not load. Before, it ended "never in your site’s own code." Such a case is not likely noise: the agent prompt and the counts on the Brief keep it. A case with `cors_masked` shows "Details hidden by the browser", with the sentence "The browser hid this error’s message and stack, because the script came from another origin without CORS. It can be your own script on another host, such as your CDN. Add crossorigin="anonymous" to its script tag, with a CORS header on that host, to see the real error." It is not likely noise either.
+  A case with a `noise` label still opens. The app shows the `noise` label as "Likely noise". From 3 November 2026, a case with `third_party` shows "Other sites’ code" in its place, with the sentence "An error only in scripts from other sites, a browser extension, or with no script named, or an error because an analytics or ad tool did not load. It is usually harmless, but it matters when your page needs that script, such as a payment or sign-in widget." From 24 November 2026, the sentence names a tool that did not load. Before, it ended "never in your site’s own code." Such a case is not likely noise: the agent prompt and the counts on the Brief keep it. A case with `cors_masked` shows "Details hidden by the browser", with the sentence "The browser hid this error’s message and stack, because the script came from another origin without CORS. It can be your own script on another host, such as your CDN. Add crossorigin="anonymous" to its script tag, with a CORS header on that host, to see the real error." It is not likely noise either.
 
 ## Mute cases
 
@@ -776,7 +776,7 @@ Sequential looks for five kinds of problems in your events: Error, Failed reques
 | From your server | An error that your server sends with the [backend SDK](/docs/backend-sdk) | Its first occurrence, also when it is in no browser session |
 | When it repeats | A rage click, a dead click, a dead end, or a request that fails with another status, such as 404 | At least 3 sessions, of at least 2 different people, in the last 7 days. For a dead end, the sessions that came back through the browser’s history, not in a loop, count only toward a higher bar. |
 
-Judgments never create a case. Some problems never open a case, for example an error from a browser extension or a request that the page cancelled.
+Judgments never create a case. Some problems never open a case, for example most errors from browser extensions or a request that the page cancelled.
 
 ### How a case opens in detail
 
@@ -801,7 +801,7 @@ Sequential opens a case in one of two ways:
 
 Some problems never open a case, under either rule:
 
-- an error from a browser extension: its stack, frame or message names a `chrome-extension://`, `moz-extension://` or Safari extension address
+- an error from a browser extension: its message, or the topmost script in its stack, names a `chrome-extension://`, `moz-extension://` or Safari extension address. When a built-in function of the browser stands above the extension in the stack, the error can still open a case, with the label Other sites’ code
 - from 1 November 2026, an error only in code that the browser itself puts into the page: its message names `__firefox__` (Firefox for iOS), `__gCrWeb` (Chrome for iOS) or `webkit.messageHandlers`, and its frame names no http or https script, or only the page itself at line 1, such as `global code@https://example.com/:1:20`. From 3 November 2026, it is also an error whose frame names the script of an in-app browser, such as `iabjs://` in the in-app browser of Facebook or Instagram, and no http or https script. On 3 November 2026, Sequential dismissed such a case that was still open, as the last paragraph of this block describes. `list_errors` still lists such an error, with `noise: "browser_injected"`
 - from 24 November 2026, an error that only says that an analytics or ad tool is missing: its whole message is a ReferenceError for `_AP_tracker` (AffiliatePort), `sznIVA` (Seznam retargeting) or `pintrk` (the Pinterest tag), such as `pintrk is not defined` or `Can't find variable: pintrk`. The visitor's browser or an ad blocker stopped that tool from loading. Another error in the code of that tool still counts.
 - an error or a request on an ad, analytics or tag host, such as Google Analytics, Google Tag Manager, Hotjar or Segment. Payment and sign-in services are not on that list, and neither is the API of your own app: their failed requests count as usual. From 3 November 2026, the list also has the logging and remote config hosts of Firebase, the tag of Pinterest, and the paths `/rmkt/` and `/pagead/` on `www.google.com`. From 1 December 2026, the list also has AppLovin and Smartlook, for requests only: an error in their scripts still counts.

@@ -125,6 +125,10 @@ Sequential reads the id that each SDK already sends, so use that SDK's own calls
 | Pendo | `visitor.id` in `pendo.initialize`, plus `account.id` for the account | Pendo's own handling. Sequential reads the `visitor.id` on each event. |
 | Smartlook | `smartlook('identify', identifier, props)` | `smartlook('anonymize')` |
 
+In a native iOS or Android app with PostHog's SDK, always call `reset` at sign-out. Without it, the SDK ignores the identify call for the next person, and their activity counts for the person before.
+
+With PostHog's React Native SDK, also call `reset` at sign-out. Without it, visits from before the first person signed in can move to the next person who signs in.
+
 ### What becomes user properties in each SDK
 
 | SDK | What becomes user properties |
