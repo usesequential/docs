@@ -151,6 +151,7 @@ Result: The page counts again after each change. The table shows one row for eac
 
 - The filter and the window select the conversions. Each person counts one time, at the first matching event in the window.
 - Then Sequential reads the person's visits before that event, as for a funnel. See [How Sequential credits a person](#how-sequential-credits-a-person).
+- From 30 December 2026, for projects with many visitors, breakdowns by a person's first campaign source, medium or name answer faster.
 - The six fields read the same values as these funnel choices:
 
 | Field | The same as |

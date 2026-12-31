@@ -107,10 +107,10 @@ The judge does not open cases. Sequential checks the events for problems every 1
 
 Never a case:
 
-- an error from a browser extension
+- most errors from browser extensions
 - an error only in code that the browser itself puts into the page (from 1 November 2026)
 - a known browser notice that is not an error of the site
-- an error or request on a known ad, analytics or tag host
+- a request to a known ad, analytics or tag host, and most errors in its scripts
 - a request that the page or the browser stopped
 
 See [Cases](/docs/findings).
