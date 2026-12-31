@@ -40,6 +40,10 @@ A change is one thing that your company changed, or one thing that changed aroun
 
 6. Click **Record the change**.
 
+   **If you leave the form before that**
+
+   The browser asks: "Leave without saving your edits?" Click Cancel to stay and keep what you typed. OK leaves without it. The same question comes when you leave a change that you are editing, also with Cancel or Escape.
+
 Result: The page of the change opens. For a member who records an admins-only change, see [If the change is for owners and admins only](#if-the-change-is-for-owners-and-admins-only).
 
 ## What Changes is

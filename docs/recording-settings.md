@@ -91,6 +91,7 @@ From 8 November 2026, some settings show their help in parts: one line, rows of 
 | "You are a member: you can read these settings; owners and admins change them." | For members and viewers | An example: the line that a member sees on the greyed-out form. | — |
 | "The project is archived, so nothing is recorded whatever these say." | — | The project is archived. | — |
 | "3 unsaved changes" | The bottom bar | An example: the bar counts your unsaved changes. Open it to see each change. | To undo all unsaved changes before you save, click Discard. |
+| "Leave without saving your edits?" | The browser, when you leave the page with unsaved edits, or switch the project | Your edits to the settings, or to the name of the project, are not saved yet. | To stay and keep your edits, click Cancel. OK leaves without them. |
 | "Web recording is off: the saved Blocked elements selector isn't valid in browsers ("div:nope" is not a valid CSS selector). No web session is recorded until it is fixed under Privacy and masking." | The top of the page, only while Record sessions and Web are on | An example: a saved Masked text or Blocked elements selector is not valid in your browser. | — |
 
 For the selector fields, see [Masking and redaction](/docs/masking-and-redaction).
