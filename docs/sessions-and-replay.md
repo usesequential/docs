@@ -198,6 +198,7 @@ The keys of the player on the session page:
 - From 9 December 2026, when the speed buttons have the focus, ←, →, Home and End change the speed. They do not move in the recording.
 - When the tab AI reading or Around this session has the focus, press ← or → to open the other tab. Press Home or End to open the first or the last tab.
 - The ? list leaves out a key that you cannot use now, such as a key of a hidden part of the page.
+- You can turn off the shortcuts that are a single key, such as Space, J or F. See [Turn letter shortcuts off](/docs/search-or-jump-to#turn-letter-shortcuts-off).
 
 ### Missing parts of a recording
 

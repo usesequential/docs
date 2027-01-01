@@ -27,6 +27,21 @@ A click on the search button at the top of the rail also opens it. Then type. Yo
 | Enter | Open the result that is highlighted |
 | Tab | Stays in the search field while Ask or jump is open |
 
+### Turn letter shortcuts off
+
+Many pages of the app have shortcuts that are a single key, such as J, / or the space bar. If you press them by accident, or if you use voice control, you can turn them off:
+
+1. Press ?, or open Ask or jump and choose Keyboard shortcuts.
+2. Turn Letter shortcuts off.
+
+The same switch is in Settings › Your profile, under Keyboard shortcuts.
+
+- Off stops every shortcut that is one letter, digit or sign, also with Shift, the pairs that start with G, and the space bar for play and pause. The app then hides the hints for these keys.
+- Enter, Esc, the arrow keys and keys with Cmd or Ctrl work either way. So ⌘K still opens Ask or jump, but / and ? do nothing.
+- In most lists, J and K select a row, and the arrow keys do not. With the switch off, use Tab to go to a row and Enter to open it.
+- The choice is for this browser only, in all your projects. In a private window, it ends when you close the window.
+- It is for the app. On the help pages of our website, / still opens the search.
+
 ## What it shows
 
 A page, a section, a saved view, a project or a command matches when each typed word is in its name or in other words for it. Upper and lower case are ignored. For example, "findings" finds Problems, and "theme" finds the theme command.
@@ -71,7 +86,7 @@ When you type, the list shows these groups, in this order:
 
 ### All commands
 
-Commands: New funnel, Invite people, Get more sessions, Help for this page, Send feedback to Sequential, a theme command, Open the Tallyfox demo or Leave the demo, and Sign out. The theme command is the one not in use now: Switch to light theme or Switch to dark theme. New funnel opens an empty funnel in Analyse › Funnels.
+Commands: New funnel, Invite people, Get more sessions, Help for this page, Keyboard shortcuts, Send feedback to Sequential, a theme command, Open the Tallyfox demo or Leave the demo, and Sign out. The theme command is the one not in use now: Switch to light theme or Switch to dark theme. New funnel opens an empty funnel in Analyse › Funnels. Keyboard shortcuts opens the list of the keys you can use now.
 
 ## Find a case
 
