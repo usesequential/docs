@@ -6,7 +6,7 @@
 >
 > - An organisation holds your teammates, roles, invitations, two-factor requirement and audit log. Roles apply to every project in it.
 > - Use separate projects for production and staging, and for unrelated products.
-> - Ingest keys are public: anyone who copies one can send data. Server keys are secret.
+> - Ingest keys are public: anyone who copies one can send data and read the project's recording settings, but not your analytics. Server keys are secret.
 > - To replace a key, rotate it, deploy the new key, then revoke the old one. Always keep one live Session replay key.
 > - You can undo an archive but not a delete. A project delete permanently deletes the project's events within 14 days with the default schedule.
 

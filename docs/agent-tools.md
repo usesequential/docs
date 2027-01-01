@@ -8,6 +8,7 @@
 > - An owner or admin creates the project access token (`sq_pat_…`) in Settings › Connected agents.
 > - claude.ai ([Connect claude.ai](/docs/connect-claude-ai)) and Claude Code ([Connect Claude Code](/docs/connect-claude-code)) can also connect with a sign-in.
 > - 20 tools write data. Every other tool changes no data, except `get_fix_brief`: with `findings:link`, it records that the case was handed off. `ask_sessions` also spends the project's daily agent allowance.
+> - No tool changes a project's settings, keys or members. Two tools come close: `propose_rubric` only proposes edits to the questions, and an owner or admin applies them. `create_mute_rule` makes a mute rule at once; people see it in Settings › Case rules and can remove it.
 >
 > What an agent receives, and what Sequential removes from it: [Privacy overview › Access tokens and agents](/docs/privacy-overview#access-tokens-and-agents).
 
