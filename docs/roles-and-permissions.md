@@ -8,7 +8,8 @@
 > - A viewer is not read-only: they can use Copy brief and check the judge. From 11 November 2026, a viewer reads the answers that Ask, Judge this recording now and judging steps in words already gave, but cannot start a new one.
 > - The Ask and Judge this recording now allowances are per project: one teammate can use all the team's daily allowance.
 > - You cannot suspend a teammate. To end their access, remove them.
-> - Removal or a lower role can end claude.ai connections and stop project access tokens (`sq_pat_…`); leaving can stop tokens too.
+> - When a teammate is removed or leaves, the agent connections that they made end at once. A lower role ends the connections that can do more than the new role allows.
+> - When an owner or admin is removed, leaves or becomes a member or viewer, the project access tokens (`sq_pat_…`) that they made or adopted stop working within about a week, unless an owner or admin adopts them. See [Agents and tokens when a role changes](#agents-and-tokens-when-a-role-changes).
 
 ## What each role can do
 
@@ -184,7 +185,12 @@ Only owners and admins can change roles.
 
 4. Click **Make …** with the name of the role, for example **Make admin**.
 
+5. For a lower role, read the question: it says which agent connections stop and, for an owner or admin, what happens to their project access tokens. Then click **Make …** again, or **Keep as …** to change nothing.
+
 Result: A message confirms the change. The new role applies from the teammate's next request, and they do not need to sign out. The app reads their role again when they come back to its tab, or when they reload the page.
+
+- When you make another owner an admin, there is no question.
+- If you lower your own role, the question always shows. You cannot change your role back yourself.
 
 ### What the People list shows
 
@@ -268,9 +274,9 @@ An owner or an admin can invite you again. While Who may invite is Every member,
 
 | When | What happens |
 |---|---|
-| A teammate is removed | Sequential ends the claude.ai connections that they made. |
-| A teammate becomes a viewer | Sequential ends each of their connections that holds Ask, fix links or proposals. From 10 November 2026, it also ends each of their connections that records releases. From 20 December 2026, it also ends each of their connections that has Journal notes. Giving the role back does not bring an ended connection back. |
-| An admin becomes a member | Their claude.ai connections stay, except a connection with `changes:read_sensitive`. Sequential ends that connection. A member keeps every other scope of a connection. |
+| A teammate is removed or leaves | Sequential ends the agent connections that they made. To stop their project access tokens sooner than in the last row, revoke them in Settings › Agents & tokens of each project. |
+| A teammate becomes a viewer | Sequential ends each of their connections that holds Ask, fix links, reviews of cases or proposals. From 10 November 2026, it also ends each of their connections that records releases. From 20 December 2026, it also ends each of their connections that has Journal notes. Giving the role back does not bring an ended connection back. |
+| An owner or admin becomes a member | Their claude.ai connections stay, except a connection that has `changes:read_sensitive` or can propose changes for the whole organisation. Sequential ends that connection. A member keeps every other scope of a connection. Giving the role back does not bring an ended connection back. |
 | The creator of a project access token (`sq_pat_…`) leaves, is removed, is no longer an owner or admin, or their account is deleted | From 20 October 2026, Sequential marks the token. It stops working 7 days after the mark, unless an owner or admin adopts it: Adopt… on Settings › Agents & tokens, or the API. Owners and admins get an email. The token also stops exporting. |
 
 ### Project access tokens and connections by role
@@ -281,7 +287,7 @@ More about the rules in Agents and tokens when a role changes:
 - The mark. From 20 October 2026, Sequential marks the token. Its `exports:write` and `changes:read_sensitive` stop at once, and from 11 November 2026 also its `ask:use`. If it can write organisation-wide changes, that stops at once too. The owners and admins get an email. See [Limits and defaults](/docs/limits).
 - A token with `exports:write` exports only while the teammate who created it is an owner or admin. Sequential checks this at each export call. If that teammate is now a member or viewer, or left the organisation, the call gets 403 `export_creator_not_admin`.
 - The exports that a token with `exports:write` already made stay, and the other owners and admins can still download them. To export with a token again, an owner or admin creates a new token. See [Export your data](/docs/export-your-data#use-the-api-with-an-access-token).
-- When an admin or a member becomes a viewer, Sequential ends each claude.ai connection that they made in this organisation and that has `ask:use`, `findings:link`, `insights:propose`, `changes:propose`, `changes:read_sensitive`, from 10 November 2026 `releases:write` or, from 20 December 2026, `journal:use`. Full access and Read and ask have `ask:use`, and so does Custom with "Ask the judge" ticked. See [Connect claude.ai](/docs/connect-claude-ai). For `changes:read_sensitive`, see [Who sees a change](/docs/changes#who-can-see-and-do-what).
+- When an owner, an admin or a member becomes a viewer, Sequential ends each claude.ai connection that they made in this organisation and that has `ask:use`, `findings:link`, `findings:review`, `insights:propose`, `changes:propose`, `changes:read_sensitive`, from 10 November 2026 `releases:write` or, from 20 December 2026, `journal:use`. Full access and Read and ask have `ask:use`, and so does Custom with "Ask the judge" ticked. See [Connect claude.ai](/docs/connect-claude-ai). For `changes:read_sensitive`, see [Who sees a change](/docs/changes#who-can-see-and-do-what).
 
 Project access tokens:
 
