@@ -7,7 +7,7 @@
 > - **Who can:** Owners, admins and members ([Roles and permissions](/docs/roles-and-permissions)). From 11 November 2026, a viewer reads answers already given, but cannot start a new Ask: "Asking about sessions needs a member role or higher; a viewer can read answers already asked." Funnel, retention and people questions run for a viewer as before. A viewer's question that the judge reads still runs: an answer asked before comes back, and the page shows that sentence as a note. For staff who view as a customer, a question that the judge reads does not run: "Viewing as a customer is read-only: judging spends the customer’s allowance, so it is not offered here." An agent needs the scope `ask:use` ([Ask from an agent](#ask-from-an-agent)).
 > - **Before you start:** Session ids, [readable events](#what-it-needs) and, to watch a match, a recording. For a description, judging set up on your Sequential server.
 > - **You get:** For a description: the likely matches among up to 200 sessions of the last 7 days that the judge reads, surest first.
-> - **Know this:** A description finds sessions. It does not count them. For "how many", type a funnel line, or use [Funnels](/docs/funnels).
+> - **Know this:** A description finds sessions. It does not count people, compare periods or name a cause. For "how many", type a funnel line, or use [Funnels](/docs/funnels).
 > - **Know this:** A short or empty list does not mean that nothing like it happened. Check the headline first.
 
 > **Key facts**
@@ -27,16 +27,32 @@ Type one line.
 | An email, or "find" or "who is" and a name, such as "find Amara" | A person | Up to 8 people whose name, email or account matches, seen in the last 7 days |
 | Anything else, 3–200 characters | A description of sessions | The sessions of the last 7 days whose events show it |
 
-Ask reads your line this way when you ask in Ask or jump (⌘K), or from an Ask link. In Ask or jump, type at least 3 characters. The row "Ask the judge across sessions" shows your line. Press Enter, or click the row. The Answer panel opens at the right of the page. An Ask line on a page, such as "Ask about this week" on the Brief, always sends your line to the judge, as a description of sessions.
+Ask reads your line this way when you ask in Ask or jump (⌘K), or from an Ask link. In Ask or jump, type at least 3 characters. The row "Ask the judge across sessions" shows your line. Press Enter, or click the row. The Answer panel opens at the right of the page. An Ask line on a page, such as "Ask about this week" on the Brief, always reads your line as a description of sessions.
 
 - Funnel: put arrows (→ or ->) between the steps. "funnel A, B, C" also works. A step that starts with "/" is a page. Any other step is an event name. A funnel has at most 10 steps.
 - Retention: name the days in the line, for example "retention on day 3 and day 30". Without days, Ask uses day 1, 7, 14 and 28.
+
+### Questions that Ask cannot answer
+
+From 1 January 2027, Ask recognises some questions in English that it cannot answer. It does not run them at once. The Answer panel says "Ask finds sessions that show something. From a question like this, it can’t count people, compare periods or name a cause." It has a link to a page that fits better:
+
+| The question starts with, for example | The link |
+|---|---|
+| "How many", "How much", "What share" | Count in Funnels |
+| "Where do people go", "Where did they stop" | See the paths in Flows |
+| "Why", or "What" with "most often" or "in common" | See the open cases |
+| "Did", with a release, a version or a fix | See the changes |
+
+- Ask reads nothing and uses no allowance until you click **Look for sessions anyway**. Then the judge reads your line as a description of sessions.
+- Every other line runs at once, also a description with such words in it. For example: "Couldn't find how much delivery costs".
+- An answer that you saved before runs as before.
 
 ### Funnel, retention and person lines
 
 - If fewer than 20 people reached the first step in the last 7 days, Ask also reads the last 30 days that Sequential keeps. It shows those days when they have more people at the first step.
 - A funnel in Ask has no time limit between the steps. A later step counts at any time up to now. So people who reached the first step late had less time for the next ones, and the shares of the later steps can be lower than over a longer period.
 - If your app sent no event with the name of a step, the answer says "Your app sent no event called …". It can also ask "Did you mean …?" with the closest name.
+- Retention: from 1 January 2027, a line under the answer says how Ask read your line: "Read as: do new people come back? Everyone is counted, your team too." Your team counts also when Hide our team is on.
 - Person: people search reads names, emails and accounts. If it finds nobody, click Ask the judge about “…” instead to send the line to the judge.
 - Open in Analyse opens a funnel or a retention answer in Analyse. A funnel opens with the days of the answer, and with a conversion window of the same number of days. When the answer left your team out, Your team › Leave out your team is on there too. Open these sessions in Analyse lists the sessions where every step of a funnel happened, in any order.
 - When Hide our team is on, in Problems › Judged sessions or People, a description and a funnel leave your team's sessions out. A funnel answer then says how many people it left out, with the same line as Analyse › Funnels, for example "Leaves out 3 people marked as your team who did step 1."
@@ -61,7 +77,7 @@ Ask reads your line this way when you ask in Ask or jump (⌘K), or from an Ask 
 
    Result: The session opens in the peek, at its moment.
 
-Each answer stays in the Answer panel, newest first. Ask keeps answers only while the tab is open. To keep an answer from Ask or jump, or from an Ask link, click **Save**. The panel then says "Saved to Analyse › Saved", and the answer shows in Analyse › Saved. There, **Ask again** runs the line again. To ask more, click **Ask a follow-up**. When an answer fails, it can show **Try again**.
+Each answer stays in the Answer panel, newest first. Ask keeps answers only while the tab is open. To keep an answer from Ask or jump, or from an Ask link, click **Save**. The panel then says "Saved to Analyse › Saved", and the answer shows in Analyse › Saved. There, **Ask again** runs the line again. To ask more, click **Ask another question** (before 1 January 2027, Ask a follow-up). Ask does not know your earlier lines, so write the whole description again. When an answer fails, it can show **Try again**. From 1 January 2027, the panel closes when you follow a link in it.
 
 ### What it needs
 
@@ -77,6 +93,7 @@ A link to `/ask?q=` and your line asks that line when someone opens it. For exam
 
 - Then Ask removes the question from the page address, so Back does not ask again.
 - The link carries only the question. The recipient's selected project applies.
+- A question that Ask recognises as one it cannot answer shows the note first, and nothing runs until you click.
 - Unless a saved answer matches, a description in the link starts a new run on the allowance.
 
 ## Write a good description
@@ -103,17 +120,17 @@ Examples of behaviour that Ask can find:
 
 | You see | What it tells you |
 |---|---|
-| The headline, for example "3 of 200 sessions match, 2 more were close." | How many sessions the judge read. Check it before you trust an empty or short list. |
-| The line under the headline, for example "5 of 8 matching sessions point to the same moment: “Apply code”." | Where the matches point: the event that the judge picked in more than half of them. When no event has more than half, the line names the most common one, for example "The matching sessions point to different moments. The most common is “Apply code”, in 3 of 8." A moment that Sequential does not name, such as a click on an element whose text it hides, is not counted. With fewer than 2 counted matches, there is no such line. |
-| Open cases these sessions hit | Up to 3 open cases that the matching sessions belong to, most matches first, for example "F-2 · pay is not a function · 5 people in the last 7 days · 3 of the 8 matching sessions". Click one to open the case. The number of people is the case's own, over the last 7 days, not the people among the matches. When the newest sessions are not counted yet, when the window starts before the last 30 UTC days, today included (only those days are looked at), or when the project has more than 500 open cases (only the 500 seen most recently are looked at), the list says so, even when it finds no case, and a case can be missing. Otherwise, with no open case, or when Sequential could not read the cases, there is no list. |
+| The headline, for example "3 of 200 sessions match. 9 more may match, and 2 were close." | How many sessions the judge read, and how many of them match, may match or were close. Check it before you trust an empty or short list. |
+| The line under the headline, for example "5 of 8 sessions with a named moment point to the same one: “Apply code”." | Where the matches point: the event that the judge picked in more than half of them. When no event has more than half, the line names the most common one, for example "The sessions found point to different moments. The most common is “Apply code”, in 3 of the 8 with a named moment." A moment that Sequential does not name, such as a click on an element whose text it hides, is not counted. With fewer than 2 counted sessions, there is no such line. |
+| Open cases these sessions hit | Up to 3 open cases that the sessions found belong to, the case with the most of them first, for example "F-2 · pay is not a function · 5 people in the last 7 days · 3 of the 8 sessions found". Click one to open the case. The number of people is the case's own, over the last 7 days, not the people among the matches. When the newest sessions are not counted yet, when the window starts before the last 30 UTC days, today included (only those days are looked at), or when the project has more than 500 open cases (only the 500 seen most recently are looked at), the list says so, even when it finds no case, and a case can be missing. Otherwise, with no open case, or when Sequential could not read the cases, there is no list. |
 | A match | The judge's confidence that the session shows what you described. It is not how similar the session is. |
-| The first cards | The matches that the judge rated at least 70 % likely |
-| Less certain | The matches from 40 % to 70 %. Below 40 %, the cut-off, Ask lists no session. |
+| The first cards | The matches that the judge rated at least 70 % likely. The headline says that these match |
+| Less certain | The matches from 40 % to 70 %. The headline says that these may match. Below 40 %, the cut-off, Ask lists no session. |
 | The moment: the event name, then "at" and the time | The event that the judge picked. Click the card to open the session at that moment. |
 | "Answered from the judge’s earlier reading." | A saved answer |
 | Show all and the number | Ask shows 6 cards at first. Click it to see the rest. |
 
-The near-miss and too-short counts show only when they are above 0. So an empty list with "more were close" means that the judge read sessions and none matched well enough.
+The near-miss and too-short counts show only when they are above 0. So an empty list with, for example, "2 were close" means that the judge read sessions and none matched well enough.
 
 ### What a session card shows
 
@@ -147,8 +164,10 @@ In detail:
 
 What the headline numbers mean:
 
+- From 1 January 2027, the headline counts the sessions that match apart from the ones that may match. Before, it counted both as matches.
+- "No clear match. 9 of 200 sessions may match." means that the judge rated no session at least 70 % likely.
 - In "3 of 200 sessions match", 200 is the number of sessions that the judge judged. Ask skips sessions with fewer than 3 readable events.
-- Near misses, for example ", 2 more were close" in the headline: the judge read these sessions, but their match was below the cut-off: at least 20 % and less than 40 % (0.2 to 0.4). The headline counts them. Ask does not list them.
+- Near misses, for example "2 more were close." in the headline: the judge read these sessions, but their match was below the cut-off: at least 20 % and less than 40 % (0.2 to 0.4). The headline counts them. Ask does not list them.
 - Too short to judge, for example "2 sessions were too short to judge." or "1 session was too short to judge.": the judge did not read these sessions.
 - Not every session read: a note under the headline gives N of M sessions in the last 7 days. It shows when the last 7 days have more candidates than one batch of up to 200 sessions. N is the sessions that the judge read, M the number of candidates. If M is 2,000, Ask may have left out older sessions of the last 7 days.
 - The judge reads the sessions that Ask put first: with background judging on, the ones that Problems › Judged sessions ranks highest, then the newest.
@@ -177,7 +196,7 @@ Sequential trims long sessions to 255 events. It keeps errors, rage clicks, dead
 
 | Message | What it means | What to do |
 |---|---|---|
-| "None of N sessions match." | The judge rated no searched session likely enough to show. This is not proof that nothing like it happened. | Check the headline. Then try other words. |
+| "Ask found no session that shows this in the N it read. That does not prove that it never happened." | The judge rated no session that it read likely enough to show. With one session, the message is "Ask read 1 session, and it does not clearly show this." | Check the headline. Then try other words. |
 | "There was no session to read in the last 7 days." | The judge read no session. No session of the last 7 days had enough events to judge. | See [What it needs](#what-it-needs). |
 | "The judge has used today's reading budget for this project. It resets …" | The project's daily Ask allowance is used up, or this run would go over it. It resets at midnight UTC. The "It resets …" message shows the time in your local time. | — |
 | "The judge is not set up on this server, so it cannot read sessions." | Judging is not configured on your Sequential server. No setting in the app changes that. A funnel line, or a person's name or email, works without the judge. | Ask the person who runs the server. |
