@@ -41,6 +41,14 @@ Changed: the API key and `serverUrl`.
 amplitude.init('YOUR_AMPLITUDE_INGEST_KEY', { serverUrl: 'https://api.usesequential.com/2/httpapi' });
 ```
 
+> **Amplitude and Sequential at the same time**
+>
+> After this change, your events go to Sequential instead of Amplitude. Sequential does not send them on to Amplitude.
+>
+> Do not run Amplitude’s SDK and the Sequential SDK (`sequential.js`) side by side. Run only one SDK that sends to Sequential. If Amplitude’s SDK still sends to Amplitude, we have not tested the two together.
+>
+> Use one SDK: point Amplitude’s SDK at Sequential, as on this page, or remove it and install the [Sequential SDK](/docs/sequential).
+
 > **If visitors can refuse tracking, keep their choice**
 >
 > The Amplitude SDK stores the choice of a visitor (`setOptOut(true)`) in a cookie whose name contains the start of the API key. With a new key, it does not find an old refusal, and it sends events for a visitor who refused.

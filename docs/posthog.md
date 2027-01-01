@@ -42,6 +42,19 @@ posthog.init('YOUR_POSTHOG_INGEST_KEY', { api_host: 'https://api.usesequential.c
 
 Do not add a second posthog-js or a second `posthog.init`: change the one you have. A tag-manager template has fields for the project token and `api_host`. Keep the other options you pass, for example `person_profiles` and `capture_pageview`, with one exception: if you set `flags_api_host`, `asset_host` or `rewriteRequestPath`, remove it, because it can send requests to another server than `api_host`.
 
+> **PostHog and Sequential at the same time**
+>
+> After this change, your events go to Sequential instead of PostHog. Sequential does not send them on to PostHog.
+>
+> Do not run both side by side, PostHog’s SDK and the Sequential SDK (`sequential.js`):
+>
+> - If both send to Sequential, each page view counts twice, under two identities.
+> - If posthog-js still sends to PostHog, this does not work with Sequential’s session replay: the recording of a visit is then not in the same session as its events.
+>
+> Use one SDK: point PostHog’s SDK at Sequential, as on this page, or remove it and install the [Sequential SDK](/docs/sequential).
+>
+> A second, named `posthog.init` for the other address does not help: in our test, the second one missed a page view when the page changed without a reload. If both SDKs are on a page, a visitor’s refusal counts only for the SDK that you tell. So tell both.
+
 > **If visitors can refuse tracking, keep their choice**
 >
 > posthog-js stores the choice of a visitor (`opt_out_capturing()`, `opt_in_capturing()`) under a name that contains the project token. With a new token, it does not find an old refusal, and it sends events for a visitor who refused.

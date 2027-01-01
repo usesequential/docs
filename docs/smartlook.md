@@ -53,6 +53,14 @@ import smartlook from 'smartlook-client';
 smartlook.init('YOUR_SMARTLOOK_INGEST_KEY', { relayProxyUrl: 'https://api.usesequential.com' });
 ```
 
+> **Smartlook and Sequential at the same time**
+>
+> After this change, your events go to Sequential instead of Smartlook. Sequential does not send them on to Smartlook.
+>
+> Do not run Smartlook’s SDK and the Sequential SDK (`sequential.js`) side by side. Run only one SDK that sends to Sequential. If Smartlook’s SDK still sends to Smartlook, we have not tested the two together.
+>
+> Use one SDK: point Smartlook’s SDK at Sequential, as on this page, or remove it and install the [Sequential SDK](/docs/sequential).
+
 ### Content-Security-Policy
 
 Only if the site sets a Content-Security-Policy. Add these origins to the directives it already has; do not replace them.

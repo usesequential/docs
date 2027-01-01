@@ -11,7 +11,14 @@
 
 > **Before you switch**
 >
-> Running it alongside a vendor SDK is not supported. They are separate sources with separate keys, so every page view would be counted twice, under two identities. Remove the vendor SDK and the recorder on its own (`/rec/recorder.js/…`): see [Replacing a vendor SDK or the recorder on its own](#replacing-a-vendor-sdk-or-the-recorder-on-its-own).
+> Do not run the Sequential SDK and a vendor SDK, such as PostHog, side by side on a page:
+>
+> - If both send to Sequential, they are separate sources with separate keys. So page views can count twice, under two identities.
+> - If the vendor SDK still sends to the vendor, this does not work with Sequential’s session replay: the recording of a visit is then not in the same session as its events. We tested this with PostHog, not with the SDKs of other vendors.
+>
+> Use one SDK at a time. Keep the vendor SDK and point it at Sequential ([Install Sequential](/docs/install) has a page for each), or remove it and the recorder on its own (`/rec/recorder.js/…`): see [Replacing a vendor SDK or the recorder on its own](#replacing-a-vendor-sdk-or-the-recorder-on-its-own).
+>
+> If both are on a page, a visitor’s refusal counts only for the SDK that you tell. So tell both.
 
 ## Install
 

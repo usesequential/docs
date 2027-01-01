@@ -6,7 +6,7 @@
 >
 > - Most limits count per project. Some count per person, per network address or per server. The row says so.
 > - Daily allowances per project: 5,000,000 input tokens for background judging. Ask in the app: 2,000,000. Ask from an agent: 2,000,000.
-> - The daily allowances reset at midnight UTC. The app does not show the allowances or how much of them is used.
+> - The daily allowances reset at midnight UTC. The app shows no number, neither for an allowance nor for how much of it is used. It does say [when background judging has used up its allowance](#daily-allowances).
 > - [Some lists](#lists-and-reports) stop at 10,000 rows and do not say so. Narrow the dates or add a condition.
 > - Some values look like limits, but Sequential does not apply them. See [Values that are not enforced](#values-that-are-not-enforced).
 >
@@ -318,7 +318,14 @@ Values are input tokens per project per UTC day. All reset at midnight UTC.
 | Screening visitor text for agents | 300,000. Server default | New visitor text in an agent's answer reads `{"withheld": "not screened"}`. This includes a token's GET `/api/findings/:n/verification` and the verdict reasons in a token's cases list or one case. See [Privacy at a glance](/docs/privacy-overview). |
 | Checking the text that agents write: the reasons of `review_finding` and `review_session`, and rubric proposals | 250,000. Set on the live server; the code's default is 50,000 | `review_finding` and `review_session` refuse with "The text check could not run. Nothing was stored. Try again later." The same message shows when the check fails for another reason. |
 
-From 15 October 2026, for an organisation in its first 30 days, unless Sequential support set its limits, background judging is 500,000 and Ask in the app 200,000 input tokens per project per UTC day. If Sequential cannot read the organisation's age, it uses these smaller values.
+From 15 October 2026, for an organisation in its first 30 days, unless Sequential support set its limits, background judging is 500,000 and Ask in the app 200,000 input tokens per project per UTC day. If Sequential cannot read the organisation's age, it uses these smaller values. Sequential support can also set another value for the background judging of one project.
+
+For background judging, the app says in two places that today's allowance is used up, and that judging goes on after 00:00 UTC:
+
+- Settings › Recording & data, at Background judging, while it is on.
+- Problems › Judged sessions, in the line under the title, while sessions wait to be read.
+
+If Sequential cannot tell, the app says nothing about it. So a missing sentence does not prove that some of the allowance is left.
 
 From 15 October 2026, a Sequential server also has one daily ceiling for all its projects together: 20,000,000 input tokens per UTC day by default. When the server reaches it, every allowance above reads as used up until midnight UTC. The same happens when the operator turns all AI spend off, or when Sequential cannot read the ceiling's count.
 

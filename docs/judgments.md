@@ -265,7 +265,7 @@ Sequential tries again later when the judge cannot answer: a rate limit, a serve
 
 ### What happens when the daily allowance runs out?
 
-When the background allowance runs out, background judging stops until the allowance resets at midnight UTC. Then it judges the newest sessions first, until the allowance runs out again.
+When the background allowance runs out, background judging stops until the allowance resets at midnight UTC. Then it judges the newest sessions first, until the allowance runs out again. The app says when it is used up: see [Daily allowances](/docs/limits#daily-allowances).
 
 From 5 November 2026, Sequential does not try the waiting sessions again every hour. A waiting session whose last event becomes more than 7 days old is not judged.
 

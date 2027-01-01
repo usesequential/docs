@@ -31,6 +31,14 @@ mixpanel.init('YOUR_MIXPANEL_INGEST_KEY', { api_host: 'https://api.usesequential
 
 Keep every other option you pass. If the init reads the token from an environment variable, change the variable instead of the code.
 
+> **Mixpanel and Sequential at the same time**
+>
+> After this change, your events go to Sequential instead of Mixpanel. Sequential does not send them on to Mixpanel.
+>
+> Do not run Mixpanel’s SDK and the Sequential SDK (`sequential.js`) side by side. Run only one SDK that sends to Sequential. If Mixpanel’s SDK still sends to Mixpanel, we have not tested the two together.
+>
+> Use one SDK: point Mixpanel’s SDK at Sequential, as on this page, or remove it and install the [Sequential SDK](/docs/sequential).
+
 > **If visitors can refuse tracking, keep their choice**
 >
 > The Mixpanel SDK stores the choice of a visitor (`opt_out_tracking()`, `opt_in_tracking()`) under a name that contains the project token. With a new token, it does not find an old refusal, and it sends events for a visitor who refused.
