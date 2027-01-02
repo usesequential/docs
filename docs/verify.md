@@ -20,14 +20,24 @@ For a mobile app, see [Mobile apps: Check it works](/docs/mobile#check-it-works)
 | You see | It means |
 |---|---|
 | 200 / 204 | Accepted. |
-| 401 `unknown_ingest_key` | The key is wrong, revoked, or belongs to another source. A PostHog key only works with PostHog, a replay key only with the recorder, and so on. |
+| 401 `unknown_ingest_key` | The key is wrong, revoked, or belongs to another source. A PostHog key only works with PostHog, a replay key only with the recorder, and so on. Or the project is archived, or it was a trial that nobody claimed in time. |
 | 403 `Bot traffic not allowed` | The request looked automated: a headless browser, curl, a server-side SDK. Test in a normal browser. To send events from your own server, use the [backend SDK](/docs/backend-sdk). |
 | 403 `replay disabled for tenant` | Session replay is switched off for the project. |
 | 413 | The request was too large: over 1 MB for most event requests, or over the per-session replay size. |
 | 429 with `Retry-After` | The project went over a rate limit: 20,000 events a minute, or the replay upload limit. The Sequential SDK and the recorder wait, then send again. See [Limits](/docs/limits). |
-| Blocked, no status | The page’s Content-Security-Policy refused it. See the CSP section of the SDK’s page. |
+| Blocked, no status | An ad blocker or the page’s Content-Security-Policy stopped it. Try a browser without extensions. For the policy, see the CSP section of the SDK’s page. |
 
 Something else: see [Troubleshooting Sequential](/docs/troubleshooting).
+
+## In a phone app
+
+When Sequential refuses the key, an app with a PostHog SDK often shows no error.
+
+1. Turn on `debug` in the SDK’s settings (in React Native, on `PostHogProvider`), then run the app.
+2. Look in the log for `401` or `unknown_ingest_key`. If you find one of them, check the key and the address (`host`).
+3. Open the app again and do something in it. Events that were sent with a refused key do not arrive later.
+
+On Android and in React Native, the log can show a warning about a reverse proxy. A refused key causes the same warning.
 
 ## Check session replay
 

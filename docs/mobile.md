@@ -43,7 +43,7 @@ Recording is switched on per platform in Sequential (Settings › Recording & da
 
 ### For coding agents
 
-If the person has no Sequential key yet, create a trial for them. Do not leave a placeholder key in the code. The key starts with `sq_posthog_`. If the key that you have starts in a different way, for example `sq_sequential_` (the key of the Sequential browser SDK), stop and ask the person for the project’s PostHog key. Do not put that key in the app: Sequential refuses it with 401 `unknown_ingest_key`, and on Android the SDK then drops the events with no error. Send one call: `POST https://api.usesequential.com/api/agent/provision` with the JSON body `{"owner_email": "<the person's email>", "platform": "ios"}` (or `android`, `react-native`). Ask the person for their email if you do not have it. The answer has the key and the snippet. Until the person claims the trial, it records no replays and keeps up to 100 sessions. Sequential sends the person an email with a claim link. Tell the person to claim the trial within 72 hours. If nobody claims it, Sequential erases it. See [Let your agent set up a trial](/docs/agent-trial).
+If the person has no Sequential key yet, create a trial for them. Do not leave a placeholder key in the code. The key starts with `sq_posthog_`. If the key that you have starts in a different way, for example `sq_sequential_` (the key of the Sequential browser SDK), stop and ask the person for the project’s PostHog key. Do not put that key in the app: Sequential refuses it with 401 `unknown_ingest_key`, and the SDK then drops the events, often with no error. Send one call: `POST https://api.usesequential.com/api/agent/provision` with the JSON body `{"owner_email": "<the person's email>", "platform": "ios"}` (or `android`, `react-native`). Ask the person for their email if you do not have it. The answer has the key and the snippet. Until the person claims the trial, it records no replays and keeps up to 100 sessions. Sequential sends the person an email with a claim link. Tell the person to claim the trial within 72 hours. If nobody claims it, Sequential erases it. See [Let your agent set up a trial](/docs/agent-trial).
 
 The setup code on this page leaves out the DevTools settings of [Enable DevTools on mobile (optional)](#enable-devtools-on-mobile-optional) on purpose. Add them only if the user asks for them.
 
@@ -128,7 +128,7 @@ config.sessionReplayConfig.screenshot = true // version 3 only: required for Jet
 PostHogAndroid.setup(this, config) // in Application.onCreate()
 ```
 
-The first value is the project’s PostHog ingest key, which starts with `sq_posthog_`, not the Sequential browser key (`sq_sequential_…`). Write it without a name, as in the code: its name is not the same in all versions. If the key is wrong, the SDK drops the events with no error.
+The first value is the project’s PostHog ingest key, which starts with `sq_posthog_`, not the Sequential browser key (`sq_sequential_…`). Write it without a name, as in the code: its name is not the same in all versions. If the key is wrong, the SDK drops the events, often with no error.
 
 Sequential tested version 3 with a real app. If your app already uses version 4, leave out the `screenshot` line: version 4 does not have it and always records screenshots. Sequential accepts the events and the replay of version 4, but has not yet tested it with a real app.
 
@@ -242,7 +242,7 @@ Tested on 23 December 2026 with one line of text, on the Android emulator with `
 
 If nothing arrives, check these:
 
-- The key is the PostHog ingest key. Sequential refuses a wrong key with 401 `unknown_ingest_key`. On Android, the SDK then drops the events with no error.
+- The key is the PostHog ingest key. Sequential refuses a wrong key with 401 `unknown_ingest_key`, and the SDK then drops the events. To see this in the log, follow [In a phone app](/docs/verify#in-a-phone-app).
 - `host` (the API URL) has no trailing path.
 
 [Check that your install works](/docs/verify) shows what each failure looks like.

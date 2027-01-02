@@ -110,14 +110,15 @@ These look like faults, but they are not:
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| 401 `unknown_ingest_key` | The key is mistyped, revoked or for another source. Or the project is archived. | Copy that SDK's key from Settings › Setup or Settings › Keys. If archived, an owner or admin clicks "Unarchive and take data again" under Settings › Recording & data › The project. |
+| 401 `unknown_ingest_key` | The key is mistyped, revoked or for another source. Or the project is archived, or it was a trial that nobody claimed in time. | Copy that SDK's key from Settings › Setup or Settings › Keys. If archived, an owner or admin clicks "Unarchive and take data again" under Settings › Recording & data › The project. For a trial, see [Agent trials](/docs/agent-trial). |
+| A phone app sends nothing and shows no error | The key can be wrong. | Turn on `debug` in the SDK's settings and look in the log. See [In a phone app](/docs/verify#in-a-phone-app). |
 | Pendo requests get 401 | Your own Pendo API key is not registered. | An owner or admin pastes the apiKey under Pendo API key on Settings › Keys and clicks Register. See [Pendo](/docs/pendo). |
 | 403 `Bot traffic not allowed` | The request looked automated. | Test in a normal browser. |
 | 403 `origin_not_allowed` | The project has a list of allowed origins, and this site is not on it. | An owner or admin adds the site under Allowed sites, in Settings › Recording & data › Who may send data. |
 | 429 `rate_limited` | The project sent more than its event rate limit, 20,000 events a minute. | Send fewer events. |
 | 503 `overloaded` | The Sequential server had too much work, or its database did not answer. | Nothing to change. |
 | Console shows `[sequential] the script tag has no data-key — no events will be sent.`, or says that `data-api` is missing | The tag misses an attribute, so the SDK does nothing. | Copy the snippet again from Settings › Setup. See [Sequential SDK](/docs/sequential). |
-| Requests blocked, no status | Your Content-Security-Policy. | Allow the hosts your SDK's install page lists. |
+| Requests blocked, no status | An ad blocker, or your Content-Security-Policy. | Try a browser without extensions. In the policy, allow the hosts your SDK's install page lists. |
 | One browser sends nothing (Sequential SDK) | It remembers `sequential.optOut()`, in the `__sq_opt` key. | Call `sequential.optIn()`, for example from your consent banner. |
 | Amplitude events never arrive | Batching (`useBatch`) is on. Today, batched requests do not reach Sequential. | Turn batching off. See [Amplitude](/docs/amplitude). |
 | Settings › Setup says "receiving", but Analyse › Events is empty | Wrong project or window. | Fix both. For today's events, see ["Dates differ by one day"](#dates-differ-by-one-day). |
