@@ -178,7 +178,7 @@ Ask an agent that has `analytics:read`: "Is Sequential dropping or refusing any 
 | `trial_origin_locked`, `trial_replay_after_claim`, `trial_session_cap` | refused data because the trial project is not claimed: it accepts only local development, it records no mobile replay, or it reached its session limit | Claim the trial project. See [Agent trials](/docs/agent-trial) |
 | `billing_limit_reached` | refused data because the organisation was over its monthly session allowance | Recording of new sessions starts again when the monthly allowance resets. Settings › Organisation shows the day when the count starts again |
 | `replay_disabled` | refused recordings because session replay is off for the project or its platform | Turn on session replay, or stop the SDK from recording |
-| `bot` | refused data from a browser that says it is a bot or runs headless, such as an automated test, a crawler or a script. It counts a request only when the request has a known ingest key. It does not store the user agent. It does not count Pendo requests or PostHog's mobile replay uploads | Test in a normal browser window |
+| `bot` | refused automated traffic: an automated test, a crawler, a script, a page preview, or Meta's own servers loading your pages. It counts a request only when the request has a known ingest key. It does not store the user agent. It does not count Pendo requests or PostHog's mobile replay uploads | Test in a normal browser window |
 | `too_large`, `event_too_large` | refused recording uploads over a size limit | Flush the recorder more often, or mask or block large elements |
 | `rate_limited` | refused recording uploads over the project's replay rate limit | Record fewer sessions, or mask large elements |
 | `replay_upload_lost` | from 23 October 2026: dropped replay uploads in the browser before they were sent. The recorder held the most failed uploads that it keeps for a retry, during an outage or on a page that records faster than it can send | Nothing to change if it was during an outage. If it repeats, lower the replay sample rate or mask large elements, so that each upload is smaller |
@@ -250,7 +250,7 @@ Other causes are in [Session replay settings in detail](#session-replay-settings
 |---|---|---|
 | A recording stops partway, with a 413 on `/rec/` | Largest recording (default 25 MB) or one upload too large. | Raise Largest recording under Settings › Recording & data › Recording. |
 | A recording stops partway, with no 413 | Longest recording (default 60 minutes). | Raise Longest recording under Settings › Recording & data › Recording. |
-| A recording has gaps, with 429 responses | The project, or one IP address, reached the upload rate limit of 50 MB a minute. | Lower Share of sessions recorded on busy projects. |
+| A recording has gaps, with 429 responses | The project reached its upload rate limit of 100 MB a minute, or one IP address reached its limit of 50 MB a minute. | Lower Share of sessions recorded on busy projects. |
 | A session does not play from Analyse › Sessions or Problems › Judged sessions | The Recording column, or the card in Problems › Judged sessions, says why. | Look up what it says in ["What the Recording column says"](#what-the-recording-column-says). |
 | A replay from a phone shows the page wider than the phone's screen | In a recording from before 24 December 2026, some browsers gave a larger width when something on the page was wider than the screen. | An older recording cannot be corrected. Newer recordings keep the width that the page had on the phone. |
 | A part of the timeline is dashed and empty, and the player says "A part of this recording is missing" | Some pieces of the recording did not arrive or were refused. | Usually nothing can bring the part back. See [Missing parts of a recording](/docs/sessions-and-replay#missing-parts-of-a-recording). |
@@ -339,9 +339,9 @@ Upload and retention limits:
 
 - Caps: when a cap is reached, recording ends for the rest of that page. "Too large" means over the server's upload limit. To keep uploads smaller, block heavy regions with `data-rr-block`.
 - Server upload limit: one upload can be at most 5 MB, unless whoever runs your Sequential server changed it.
-- Upload rate limit: 50 MB a minute for the project, which all its people share.
-- Rate limit: the 50 MB a minute limit applies unless your server sets another value.
-- Upload rate limit per IP address: the 50 MB a minute limit also applies to each IP address. So testers on one office network share it.
+- Upload rate limit: 100 MB a minute for the project, which all its people share.
+- Upload rate limit per IP address: 50 MB a minute for each IP address. So testers on one office network share it.
+- Rate limits: these two limits apply unless your server sets other values.
 - Retries: after a 429, the recorder retries after the time that the answer asks for, or after 30 seconds when the answer gives none. It keeps only its last 5 waiting uploads.
 - When a recording stops playing: the number of days is Recordings under How long data is kept, on Settings › Recording & data. For a new project, it is 30. After it, the Recording column of Analyse › Sessions shows "Expired".
 - Missing recording: the recording and your events do not share a session id. [Sessions](/docs/sessions) explains how ids are matched. The list stops showing a recording a fixed number of days after its last activity.

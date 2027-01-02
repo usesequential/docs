@@ -374,6 +374,12 @@ A snippet that you copied before 9 October 2026 has no `account` in its stub. Wi
 - If your project has a list of allowed origins and the website is not on it, Sequential refuses the events with 403 `origin_not_allowed`. The SDK then stops sending for the rest of that page load and writes one warning to the console: "[sequential] Events refused: this website is not on the project's allowed websites (origin_not_allowed). This page sends no more events." The next page load tries again.
 - If the project sends more than 20,000 events a minute, Sequential refuses the batch with 429. The SDK waits for the time that Sequential gives (1 to 300 seconds), and keeps the refused batch and new events, at most 100. Then it sends them again, once. See [Limits](/docs/limits).
 
+### What happens while a visitor has no connection?
+
+- Events wait in the page’s memory. The SDK tries to send them 3 times within a few seconds. Then it drops them.
+- The recorder keeps the 5 newest uploads that failed. That covers about 50 seconds on a calm page, and less on a busy one. After a longer time, the recording has a gap.
+- What still waits when the visitor closes the page can be lost.
+
 ### Why did page-view counts go down in October 2026?
 
 From 9 October 2026: before this date, the SDK recorded a page view after every `pushState`, `replaceState` and `popstate`, also when the page did not change. Thus many single-page apps got duplicate page views. From this date, page-view counts on those sites go down. Funnels and flows with page-view steps change too: repeated steps on the same page go away, and the conversion between page steps can go up. The judge also sees fewer repeated page views. Sequential does not change older events, so a chart that spans this date shows a step down on it.

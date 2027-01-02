@@ -281,6 +281,15 @@ What Sequential does with PostHog (mobile) traffic:
 - On 18 October 2026, Sequential tested the iOS text-field redaction with a real SwiftUI app on the iOS simulator: it stored a typed card number and an email as `[redacted]`.
 - On 6 November 2026, Sequential tested posthog-ios 3.93.6 with a test app: see [If the iOS replay is all black](#if-the-ios-replay-is-all-black).
 
+### What happens while the phone has no connection?
+
+PostHog’s mobile SDKs keep events and recordings on the phone and send them later. Both stay when the app closes. On Android, they are in the app’s cache, so clearing the cache deletes them.
+
+- Events: up to 1,000 by default. Above that, the oldest go first. Sequential shows each event at the time when it happened, not when it arrived.
+- Recordings: up to 1,000 recorded parts, apart from the events. Above that, the oldest go first. So after a long time without a connection, the beginning of the recording can be missing.
+- On Android, the connection alone does not send the waiting parts of a recording. They go out when the app records new screens or goes to the background.
+- The first start after the install needs a connection to record. An app in React Native that starts without a connection may not record until its next start with one. Events do not need this.
+
 ## Screens are pages
 
 From 6 November 2026, Sequential uses the screen name of a mobile app as the page of each event that has no URL. PostHog’s mobile SDKs send no URL. They send the name of the last screen (`$screen_name`) with each event. The page is `/` and the name, for example `/Checkout`.

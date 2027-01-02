@@ -108,7 +108,7 @@ For a project access token (`sq_pat_…`) or an agent:
 |---|---|---|
 | One upload from a website | 5 MB before compression. Server default | Sequential refuses it. The recorder stops for that page. |
 | One upload from a mobile app | 5 MB compressed, 20 MB decompressed. One event in it: 5 MB after Sequential compresses it. Server default | Sequential refuses it. |
-| Upload volume | 50 MB a minute per project. 50 MB a minute per network address. Server default | Sequential refuses uploads until the minute ends. Long overloads leave gaps. |
+| Upload volume | 100 MB a minute per project. 50 MB a minute per network address. Server default | Sequential refuses uploads until the minute ends. Long overloads leave gaps. |
 | Storing an upload for replay | At most 2 seconds to store it. Server default | Refused with 503: "The replay upload could not be stored right now. Retry the same block shortly." `Retry-After` is 30 seconds. A retried block is stored once. |
 | When a new recording can be played | Sequential collects uploads in 5-minute periods. It prepares each period 30 seconds after the period ends. Server default | You can play a recording only when all its uploads are ready. Until then, a session card shows "Ready by 14:05", with a time, and the player shows "The recording is still being put together. It should be ready by 14:05." From 22 November 2026, the player plays the recording by itself when it is ready. The time is at most about 6.5 minutes after the last upload. |
 

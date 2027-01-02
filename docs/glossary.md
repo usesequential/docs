@@ -238,7 +238,7 @@ A judgment stores one probability for each of these:
 - Moment: Examples are a struggle or a drop-off. In Problems › Judged sessions, a card shows its moment, such as "Struggled at 0:42". Moments from the AI reading, under the player, go to it.
 - Near miss: The app counts it in the first line of the answer, for example "3 of 120 sessions match. 2 more were close." An agent gets it as `near_misses`. Its match is at least 0.2 and less than 0.4. If an answer has no results but has near misses, the judge read sessions and none matched. This is true in the app and for an agent.
 - Not judgeable: Such a session has fewer than 3 events that the judge can read. The app shows the count under the answer, for example "2 sessions were too short to judge." An agent gets it as `not_judgeable`.
-- Not measured (case): The case says why. For example, "Four weeks after 1.4.2, too few sessions came to tell whether it worked."
+- Not measured (case): The case says why. For example, "Four weeks after 1.4.2, there were too few sessions to tell whether it worked."
 - Organisation: It holds your members' roles, invitations, the two-factor requirement and the audit log.
 - Policy version: It goes up by one each time someone saves the recording settings. After a save, Settings › Recording & data says, for example, "Saved as version 4."
 - Project: It has its own ingest keys, data, recording settings and questions. Every report shows one project at a time: the one picked in the project switcher at the top of the left rail.
