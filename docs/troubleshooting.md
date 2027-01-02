@@ -239,7 +239,7 @@ Owners and admins change each project's recording settings under Settings › Re
 |---|---|---|
 | No recordings at all | Record sessions is off, the platform is off under Record on, or the project is archived. | Turn on Record sessions, or select the platform under Record on, for example iOS. For a React Native or Flutter app, select both iOS and Android. Click Save changes. If archived, see the 401 row in [No events arrive](#no-events-arrive). |
 | A website with PostHog, Mixpanel, Amplitude or Pendo records nothing | Their web recorders do not send to Sequential. | Add Sequential's recorder. See [Session replay (web)](/docs/session-replay). |
-| A page with a `data-opt-out` attribute on any script tag records nothing | Sequential’s recorder treats `data-opt-out` on any script tag of the page as an opt-out, until `sequential.optIn()` or `sequentialReplay.optIn()` runs. | After consent, call `sequential.optIn()` if the page has the Sequential SDK, or `sequentialReplay.optIn()` if it has only the recorder tag. |
+| A page with a `data-opt-out` attribute on any script tag records nothing | Sequential’s recorder treats `data-opt-out` on any script tag of the page as an opt-out, until the page opts in. | On each page after consent, call `sequential.optIn()` if the page has the Sequential SDK, or run `(window.sequentialReplay = window.sequentialReplay || []).push('optIn')` if it has only the recorder tag. |
 | Only some sessions are recorded | Share of sessions recorded is below 100 %. | Raise Share of sessions recorded to record every session. |
 
 Other causes are in [Session replay settings in detail](#session-replay-settings-in-detail).

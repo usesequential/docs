@@ -61,6 +61,8 @@ Use the recorder on its own only if the site already sends events with PostHog, 
 
 Add this to every page you want to replay, in the `<head>` or before `</body>`. In a single-page app, add it once, to the HTML shell (`index.html`, `app.html`, the root layout). It keeps recording across client-side navigation.
 
+Before `</body>`, your page appears without waiting for the recorder. If your site asks for consent, add `data-opt-out` to the tag, and push `'optIn'` on each page where the visitor has agreed: see [With PostHog, Mixpanel, Amplitude or Pendo](/docs/privacy-overview#with-posthog-mixpanel-amplitude-or-pendo).
+
 ```html
 <script src="https://api.usesequential.com/rec/recorder.js/YOUR_REPLAY_INGEST_KEY"></script>
 ```
