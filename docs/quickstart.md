@@ -129,8 +129,8 @@ Under that, one line says where the step stands. The step can also show a messag
 
 | Message | What it means | What to do |
 |---|---|---|
-| "Waiting for an event from the Sequential tag. Open your site in a browser with the snippet in place." The line names the source of the tab you chose. For PostHog, Mixpanel, Amplitude and Smartlook it ends "Open your site or app with the snippet in place." | Nothing from that source shows yet. | — |
-| "Waiting for an event from your server (Backend SDK). Send one with the snippet in place." | On Your server (Backend SDK): nothing from your server shows yet. | — |
+| "Waiting for an event from the Sequential tag. Open your site in a browser with the snippet in place." The line names the source of the tab you chose. For PostHog, Mixpanel, Amplitude and Smartlook it ends "Open your site or app with the snippet in place." | Nothing from that source shows yet. | Open your site in a normal browser. After two minutes with nothing, the step shows a link to help and, for most sources, the usual causes. See [Check your install](/docs/verify). |
+| "Waiting for an event from your server (Backend SDK). Send one with the snippet in place." | On Your server (Backend SDK): nothing from your server shows yet. | Send an event. After two minutes with nothing, the step links to [Backend SDK](/docs/backend-sdk). |
 | "Waiting for a recording. Open your site in a browser with the snippet in place." | On the Replay only tab: no new recording yet. | — |
 | "Requests with this project's key for … reached Sequential …. Events can take a minute to show." | Requests with the key arrived in the last 2 minutes, and no event from them is stored yet. | Wait a minute. |
 | "! Requests with this project's key for … reached Sequential …, and none of their events has been stored since you opened this step." | Requests arrive, but Sequential stores nothing from them. A line under it gives the refusal and its fix, or the likely causes. | Do what that line says. |
